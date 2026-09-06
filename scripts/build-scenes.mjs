@@ -54,6 +54,20 @@ async function getAudioDurationInFrames(audioRelativePath) {
 }
 
 function buildBackground(entry, kenBurnsIndex) {
+  // Kurzgesagt scenes draw their own stage in code — no image asset at all.
+  // See docs/SKILL-KURZGESAGT.md for what each field does.
+  if (entry.sky) {
+    const background = { type: "kurzgesagt", sky: entry.sky };
+    if (entry.stars !== undefined) background.stars = entry.stars;
+    if (entry.wedges !== undefined) background.wedges = entry.wedges;
+    if (entry.glow !== undefined) background.glow = entry.glow;
+    if (entry.focus) background.focus = entry.focus;
+    if (entry.ground) background.ground = entry.ground;
+    if (entry.groundHeightPercent) background.groundHeightPercent = entry.groundHeightPercent;
+    if (entry.groundColor) background.groundColor = entry.groundColor;
+    if (entry.figures !== undefined) background.figures = entry.figures;
+    return background;
+  }
   if (entry.image) {
     const kenBurns =
       entry.kenBurns ?? KEN_BURNS_ROTATION[kenBurnsIndex % KEN_BURNS_ROTATION.length];
@@ -73,6 +87,17 @@ function buildBackground(entry, kenBurnsIndex) {
 function buildOverlays(entry) {
   const overlays = [...(entry.overlays ?? [])];
 
+  // Kurzgesagt chrome — title pill on top, year badge top-left, source
+  // citation bottom-right.
+  if (entry.titlePill) {
+    overlays.push({ type: "pill", text: entry.titlePill, variant: "title", accentColor: entry.accentColor });
+  }
+  if (entry.yearBadge) {
+    overlays.push({ type: "pill", text: entry.yearBadge, variant: "year" });
+  }
+  if (entry.source) {
+    overlays.push({ type: "pill", text: entry.source, variant: "source", delayFrames: 20 });
+  }
   if (entry.chapterTitle) {
     overlays.push({
       type: "chapterTitle",
@@ -88,6 +113,10 @@ function buildOverlays(entry) {
     const captionOverlay = { type: "caption", text: entry.caption };
     // dodge baked-in text in the image (see "captionPosition" in the manifest)
     if (entry.captionPosition) captionOverlay.position = entry.captionPosition;
+    // Kurzgesagt scenes default to outlined type — a dark caption plate over a
+    // gradient sky is exactly the thing that look avoids.
+    const variant = entry.captionVariant ?? (entry.sky ? "stroke" : undefined);
+    if (variant) captionOverlay.variant = variant;
     overlays.push(captionOverlay);
   }
 

@@ -1,5 +1,6 @@
 import { AbsoluteFill, OffthreadVideo, staticFile } from "remotion";
 import { KenBurnsImage } from "./KenBurnsImage";
+import { KurzgesagtBackdrop } from "./kurzgesagt/KurzgesagtBackdrop";
 import type { Background as BackgroundType } from "../scenes/types";
 
 const resolveSrc = (src: string) =>
@@ -11,6 +12,22 @@ export const Background: React.FC<{
 }> = ({ background, durationInFrames }) => {
   if (background.type === "color") {
     return <AbsoluteFill style={{ backgroundColor: background.color }} />;
+  }
+
+  if (background.type === "kurzgesagt") {
+    return (
+      <KurzgesagtBackdrop
+        sky={background.sky}
+        stars={background.stars}
+        wedges={background.wedges}
+        glow={background.glow}
+        focus={background.focus}
+        ground={background.ground}
+        groundHeightPercent={background.groundHeightPercent}
+        groundColor={background.groundColor}
+        figures={background.figures}
+      />
+    );
   }
 
   if (background.type === "video") {

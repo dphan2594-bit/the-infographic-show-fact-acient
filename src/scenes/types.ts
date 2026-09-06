@@ -1,3 +1,8 @@
+import type { SkyName } from "../theme/kurzgesagt";
+import type { GroundVariant } from "../components/kurzgesagt/GroundSilhouette";
+import type { Mood } from "../components/kurzgesagt/Character";
+import type { MotifShape } from "../components/kurzgesagt/Motif";
+
 export type KenBurnsDirection =
   | "zoom-in"
   | "zoom-out"
@@ -23,7 +28,27 @@ export type Background =
       letterboxColor?: string;
     }
   | { type: "video"; src: string }
-  | { type: "color"; color: string };
+  | { type: "color"; color: string }
+  /**
+   * Fully code-drawn Kurzgesagt stage — no image asset needed. A vertical
+   * gradient between two saturated hues plus the depth devices from
+   * docs/SKILL-KURZGESAGT.md (light wedges, star field, silhouette band).
+   */
+  | {
+      type: "kurzgesagt";
+      /** preset name from src/theme/kurzgesagt.ts, or a custom pair */
+      sky: SkyName | { from: string; to: string };
+      stars?: boolean;
+      wedges?: boolean;
+      glow?: boolean;
+      /** where the light comes from, in percent of frame */
+      focus?: { x: number; y: number };
+      ground?: GroundVariant;
+      groundHeightPercent?: number;
+      groundColor?: string;
+      /** 0-2 standing silhouette figures on the horizon */
+      figures?: number;
+    };
 
 /**
  * Motion graphics entrance style — matches the "làm bằng CapCut" replacements
@@ -79,6 +104,8 @@ export type Overlay =
       text: string;
       /** anchor the caption bar to the top instead of the bottom, to dodge baked-in text in the image */
       position?: "top" | "bottom";
+      /** "bar" = dark plate (flat explainer), "stroke" = outlined type (Kurzgesagt) */
+      variant?: "bar" | "stroke";
     }
   | ({
       /** checklist / comparison grid — each item pops or slides in with a stagger delay */
@@ -107,7 +134,49 @@ export type Overlay =
       y: number;
       /** frames between each step's entrance, default 12 */
       staggerFrames?: number;
-    };
+    }
+  | ({
+      /** Kurzgesagt chrome: title pill (top), year badge (top-left), source citation (bottom-right) */
+      type: "pill";
+      text: string;
+      variant?: "title" | "year" | "source";
+      accentColor?: string;
+    } & EntranceProps)
+  | ({
+      /** the house character — one flat body hue, face rig driven by `mood` */
+      type: "character";
+      x: number;
+      y: number;
+      size?: number;
+      mood?: Mood;
+      bodyColor?: string;
+      beakColor?: string;
+      flip?: boolean;
+    } & EntranceProps)
+  | ({
+      /** dark rounded panel with chunky rounded bars — the style guide's data device */
+      type: "statPanel";
+      title?: string;
+      bars: { label: string; value: number; color?: string; suffix?: string }[];
+      x?: number;
+      y?: number;
+      widthPercent?: number;
+      /** value mapped to a full-width bar, defaults to the largest value */
+      max?: number;
+      staggerFrames?: number;
+    } & EntranceProps)
+  | ({
+      /** flat vector prop: planet, sun, millet stalk, sparkle */
+      type: "motif";
+      shape: MotifShape;
+      x: number;
+      y: number;
+      size?: number;
+      color?: string;
+      accentColor?: string;
+      /** degrees per frame for rings/rays/orbits */
+      spin?: number;
+    } & EntranceProps);
 
 export type SceneTransition =
   | { type: "fade"; durationInFrames?: number }

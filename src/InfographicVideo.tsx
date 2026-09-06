@@ -6,7 +6,7 @@ import { wipe } from "@remotion/transitions/wipe";
 import type { TransitionPresentation } from "@remotion/transitions";
 import type { Scene as SceneType, SceneTransition } from "./scenes/types";
 import { Scene } from "./components/Scene";
-import { PostFx } from "./components/PostFx";
+import { PostFx, type PostFxPreset } from "./components/PostFx";
 
 const DEFAULT_TRANSITION_FRAMES = 12;
 
@@ -36,10 +36,13 @@ const resolveTransition = (
   };
 };
 
-export const InfographicVideo: React.FC<{ scenes: SceneType[] }> = ({ scenes }) => {
+export const InfographicVideo: React.FC<{ scenes: SceneType[]; postFx?: PostFxPreset }> = ({
+  scenes,
+  postFx,
+}) => {
   return (
     <AbsoluteFill style={{ backgroundColor: "black" }}>
-      <PostFx>
+      <PostFx preset={postFx}>
         <TransitionSeries>
           {scenes.flatMap((scene, i) => {
             const transition = i === 0 ? null : resolveTransition(scene.transitionIn);

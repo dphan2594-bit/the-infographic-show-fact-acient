@@ -41,5 +41,28 @@
     "letterboxColor": "#F3EEE1",
     "captionBar": { "color": "#F3EEE1", "heightPercent": 14, "position": "bottom" },
     "transitionIn": { "type": "fade" }
+  },
+  {
+    "id": "kurzgesagt-example",
+    "motion": "animate",
+    "archetype": "Kurzgesagt — sân khấu vẽ hoàn toàn bằng code, không cần file ảnh",
+    "sky": "deepSpace",
+    "stars": true,
+    "wedges": true,
+    "glow": true,
+    "focus": { "x": 50, "y": 36 },
+    "ground": "hills",
+    "groundHeightPercent": 24,
+    "figures": 2,
+    "yearBadge": "9.000 NĂM TRƯỚC",
+    "titlePill": "CUỘC DI CƯ",
+    "source": "Nguồn: thay bằng nguồn thật của bạn",
+    "audio": "audio/scene-05-kurzgesagt.mp3",
+    "caption": "Nền, nhân vật và số liệu đều vẽ bằng code — phụ đề tự dùng kiểu viền.",
+    "overlays": [
+      { "type": "motif", "shape": "planet", "x": 50, "y": 36, "size": 460, "color": "#7C4DFF", "accentColor": "#FFC93C" },
+      { "type": "character", "x": 50, "y": 70, "size": 400, "mood": "curious", "bodyColor": "#35A7FF", "delayFrames": 14 }
+    ],
+    "transitionIn": { "type": "fade" }
   }
 ]

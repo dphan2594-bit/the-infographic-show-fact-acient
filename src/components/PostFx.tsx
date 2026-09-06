@@ -46,8 +46,26 @@ export const FilmGrain: React.FC<{ opacity?: number }> = ({ opacity = 0.045 }) =
   );
 };
 
-/** Full post-processing stack: subtle contrast/saturation grade + vignette + grain. */
-export const PostFx: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export type PostFxPreset = "cinematic" | "clean";
+
+/**
+ * "cinematic" — subtle contrast/saturation grade + vignette + grain, the
+ * flat-explainer finish that lifts photographic AI art.
+ *
+ * "clean" — grade only. The Kurzgesagt look forbids grain and vignette
+ * (docs/SKILL-KURZGESAGT.md): the gradient sky *is* the mood, and film dirt on
+ * top of it reads as a mistake rather than as production value.
+ */
+export const PostFx: React.FC<{ children: React.ReactNode; preset?: PostFxPreset }> = ({
+  children,
+  preset = "cinematic",
+}) => {
+  if (preset === "clean") {
+    return (
+      <AbsoluteFill style={{ filter: "saturate(1.04)" }}>{children}</AbsoluteFill>
+    );
+  }
+
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ filter: "contrast(1.06) saturate(1.12)" }}>

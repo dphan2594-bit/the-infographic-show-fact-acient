@@ -181,7 +181,60 @@ npx remotion render Infographic out/video.mp4
 (`remotion.config.ts` tự đọc biến này nếu có.) Ở môi trường khác có thể tải được
 Chrome bình thường thì bỏ qua bước này.
 
+## Phong cách Kurzgesagt (vẽ 100% bằng code)
+
+Ngoài phong cách "Flat Vector Explainer" ở trên, repo có sẵn phong cách thứ hai:
+**Kurzgesagt** — nền gradient dọc 2 màu bão hoà, vật thể vector phẳng, nhân vật tròn
+có "diễn xuất", **không cần file ảnh AI nào**. Toàn bộ khung hình dựng bằng React/SVG
+nên sửa được từng chi tiết và animate ngay trong Remotion.
+
+Xem style guide đầy đủ: [`docs/SKILL-KURZGESAGT.md`](docs/SKILL-KURZGESAGT.md).
+
+```console
+npm run dev              # chọn composition "Kurzgesagt" để xem demo
+npx remotion render Kurzgesagt out/kurzgesagt.mp4
+```
+
+```
+src/theme/kurzgesagt.ts             # SKIES, PALETTE, TYPE, CHROME + mix/shade/tint
+src/fonts.ts                        # nạp Baloo 2 (subset vietnamese + latin) từ public/fonts
+src/components/kurzgesagt/
+  KurzgesagtBackdrop.tsx            # gradient + glow + sao + nêm sáng + dải silhouette
+  Character.tsx                     # nhân vật chim, rig mặt theo mood (happy/curious/worried/excited)
+  Motif.tsx                         # đạo cụ phẳng: planet | sun | seed | sparkle
+src/components/overlays/
+  PillOverlay.tsx                   # pill tiêu đề / badge năm / nguồn trích dẫn
+  StatPanelOverlay.tsx              # bảng tối + thanh bar mọc dần theo spring
+src/scenes/kurzgesagt-sample.ts     # demo 5 scene, cũng là bản tham chiếu sống của style guide
+```
+
+Trong manifest, một scene Kurzgesagt chỉ cần trường `sky` (thay cho `image`/`video`):
+
+```json
+{
+  "id": "hook",
+  "sky": "deepSpace",
+  "stars": true,
+  "wedges": true,
+  "ground": "hills",
+  "figures": 2,
+  "yearBadge": "9.000 NĂM TRƯỚC",
+  "audio": "audio/scene-01.mp3",
+  "caption": "Phụ đề tự dùng kiểu chữ viền, không cần dải nền tối.",
+  "overlays": [
+    { "type": "character", "x": 50, "y": 70, "mood": "curious", "bodyColor": "#35A7FF" }
+  ]
+}
+```
+
+Font Baloo 2 đã được commit sẵn trong `public/fonts` (render không cần mạng). Nếu cần lấy lại:
+
+```console
+npm run fonts:sync
+```
+
 ## Docs
 
 - Style guide ảnh AI: [`docs/SKILL-FLAT-EXPLAINER.md`](docs/SKILL-FLAT-EXPLAINER.md)
+- Style guide Kurzgesagt: [`docs/SKILL-KURZGESAGT.md`](docs/SKILL-KURZGESAGT.md)
 - Remotion fundamentals: https://www.remotion.dev/docs/the-fundamentals
