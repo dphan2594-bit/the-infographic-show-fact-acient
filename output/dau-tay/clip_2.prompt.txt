@@ -1,0 +1,21 @@
+Tạo hoạt ảnh tăng trưởng thực tế cực kỳ chi tiết của cây dâu tây bằng cách sử dụng frame_2.png làm khung hình đầu tiên và frame_3.png làm khung hình cuối cùng. Tạo hoạt ảnh liên tục giữa chúng và dừng chính xác ở khung hình cuối cùng được cung cấp.
+
+Thời lượng: chính xác 8 giây. Tỷ lệ khung hình: 9:16 dọc.
+
+KHÓA MÁY ẢNH TĨNH: Máy ảnh hoàn toàn đứng yên trong suốt tám giây. Không thu phóng, lùi lại, lia máy, nghiêng máy, xoay quanh trục, quay, điều chỉnh khung hình, thay đổi tiêu cự, chuyển động cầm tay, rung lắc hoặc chuyển động ống kính.
+
+KHÓA MÔI TRƯỜNG: Giữ nguyên chính xác chậu đất nung, vị trí chậu, mực đất, bề mặt gỗ, phông nền vườn, độ sâu trường ảnh, khung hình, ống kính, độ phơi sáng và bố cục từ cả hai khung hình được cung cấp. Không có gì trong môi trường di chuyển hoặc thay đổi.
+
+KHÓA ÁNH SÁNG: Duy trì cùng một ánh sáng mặt trời vàng ấm áp buổi sáng từ phía trên bên trái trong suốt toàn bộ đoạn phim. Cường độ ánh sáng, nhiệt độ màu, vị trí vùng sáng và hướng bóng đổ phải không đổi. Không tạo hiệu ứng chuyển đổi ngày đêm, ánh sáng mặt trời di chuyển, bóng đổ nhanh, bình minh, hoàng hôn, ánh trăng, bầu trời thay đổi, nhấp nháy, chớp tắt, thay đổi độ phơi sáng hoặc biến dạng ánh sáng.
+
+QUÁ TRÌNH SINH TRƯỞNG: Đầu chồi cong hình móc câu tiếp tục đội lên, thân chồi dài ra đều đặn từ 4 milimét tới 1,8 centimét. Khi đã đủ cao, đoạn cong duỗi thẳng dần theo một chuyển động xoay chậm cho tới khi thân đứng thẳng hoàn toàn. Hai lá mầm còn úp vào nhau bắt đầu tách ra: trước hết hé một khe hẹp, rồi xoay mở dần sang hai bên như hai cánh nhỏ cho đến khi xòe ngang hoàn toàn, mỗi lá rộng 4 milimét, mép nhẵn không răng cưa. Màu chuyển dần từ trắng ngà sang xanh lục non khi lá mở ra, gốc thân ngả hồng nhẹ. Đất quanh gốc bị đẩy nhô lên và giữ nguyên các vết nứt.
+
+Chỉ có cây thay đổi. Chậu, mặt đất, phông nền, máy ảnh, bóng và ánh sáng vẫn hoàn toàn tĩnh lặng. Tránh gió làm lay động; lá chỉ chuyển động khi cần thiết cho sự phát triển của chính chúng.
+
+CHẤT LƯỢNG CHUYỂN ĐỘNG: Sự phát triển sinh học được tăng tốc mượt mà với các giai đoạn trung gian chân thực. Không có hiện tượng nổ đột ngột, sinh sản, thay thế đối tượng, chuyển cảnh mờ dần, hòa tan, các hạt ma thuật, lấp lánh, lỗi biến hình, kéo giãn đàn hồi, chuyển động dẻo, biến dạng chất lỏng, hô hấp của thực vật, xung nhịp, hình học không ổn định hoặc chuyển tiếp nhân tạo. Đây là hoạt ảnh tăng trưởng được quay bằng camera tĩnh, không phải là hoạt ảnh tua nhanh với ánh sáng thay đổi. Đoạn phim nên tạo cảm giác như một cây đang phát triển bên trong một bức ảnh macro hoàn toàn tĩnh. Sự phát triển diễn ra đều đặn suốt tám giây, không dồn vào đầu và không chững lại ở giữa.
+
+Giữ nguyên tư thế ở khung hình cuối cùng trong nửa giây cuối cùng.
+
+ÂM THANH: Tiếng đất sột soạt rất khẽ khi thân chồi vươn lên, tiếng lá mầm tách mở mềm và hữu cơ. Âm thanh khu vườn tự nhiên yên tĩnh bên dưới. Không có nhạc, lời dẫn chuyện, lời nói, giọng nói, hiệu ứng âm thanh kịch tính hoặc tiếng chim hót ồn ào.
+
+Không có văn bản, logo, chú thích, đường viền hoặc hình mờ.
