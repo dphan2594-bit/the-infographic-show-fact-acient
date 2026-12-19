@@ -514,7 +514,7 @@ window.DirectorTimeline = { setTime, duration: DUR, fps: FPS, totalFrames: Math.
 
 // ---------------------------------------------------------------- cover frames (packaging): window.cover(k, text)
 const elCover = document.getElementById("cover"), elX = document.getElementById("xmark");
-window.cover = (k, text) => {
+window.cover = (k, text, opts = {}) => {
   elX.style.display = "none";
   if (k === 0) { // Quan Vũ with the red X — "not X" reversal
     setTime(4.0); HELM.visible = false; const L = LOC.doanh; place(guanyu, L, 0.4, 3.6, 0); guanyu.resetPose(); guanyu.setFace("cold_glare");
@@ -523,6 +523,24 @@ window.cover = (k, text) => {
     setTime(LT(10) + 2.0); const L = LOC.co; tag.visible = false; marker.visible = false; camera.fov = 46; camera.position.set(L.x - 2.2, 4.4, 9.5); camera.lookAt(L.x, 1.3, 2.2);
     showMarker(0, 0.9);
   }
+  else if (k === 2) { // novel vs history, side by side before the gate (thumbnail)
+    setTime(LT(13) + 0.3); const L = LOC.doanh, wide = W > H; qmark.visible = false; tag.visible = false; BOARD.visible = false; CUP.visible = false;
+    const gx = wide ? -1.25 : -0.5, tx = wide ? 1.25 : 0.55, zz = 6.2;
+    place(guanyu, L, gx, zz, 0.35); guanyu.resetPose(); guanyu.setFace("shock");
+    place(tkFoot, L, tx, zz, -0.35); tkFoot.resetPose(); tkFoot.applyMeleeStrike(0.28); tkFoot.setFace("smirk"); scarfOn(tkFoot);
+    TABLE.visible = false; HELM.visible = false;
+    camera.fov = wide ? 36 : 40; camera.position.set(L.x, 1.15, zz + (wide ? 4.0 : 5.6)); camera.up.set(0, 1, 0); camera.lookAt(L.x, wide ? 2.5 : 3.2, zz - 4);
+  } else if (k === 3) { // Tổ Mậu hiding in the grass, cavalry circling the scarf-log behind (thumbnail)
+    setTime(LT(10) + 2.0); const L = LOC.co, wide = W > H; tag.visible = false; marker.visible = false;
+    zmFoot.setFace("smirk"); dlFoot.root.visible = false; dlFoot.shadow.visible = false; { const zx = wide ? 2.2 : 1.9, zz2 = 5.0; place(zmFoot, L, zx, zz2, 0.75, hy(L, zx, zz2) - (wide ? 0.8 : 0.62)); zmFoot.resetPose(); zmFoot.shadow.visible = false; }
+    camera.fov = wide ? 44 : 50;
+    camera.position.set(L.x + 3.0, 1.05, 7.4); camera.up.set(0, 1, 0); camera.lookAt(L.x + (wide ? 1.0 : 0.95), wide ? 1.45 : 1.75, 2.6);
+    showMarker(0, 0.9);
+  }
   camera.aspect = W / H; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); scene.updateMatrixWorld();
+  if (opts.plate) { elCap.innerHTML = ""; elCover.style.display = "none"; composer.render(); return; }
+  const elThumb = document.getElementById("thumb");
+  if (opts.abs) { elCap.innerHTML = ""; elCover.style.display = "none"; elX.style.display = "none"; elThumb.innerHTML = text; elThumb.style.display = "block"; composer.render(); return; }
+  elThumb.style.display = "none";
   elCap.innerHTML = ""; elCover.innerHTML = text; elCover.style.display = "flex"; composer.render();
 };

@@ -20,10 +20,10 @@ Fact Tam quốc dựng bằng skill rickclips-pro-3d. Theo *Tam quốc chí* (Ng
 
 ## Tệp
 - `ai-chem-hoa-hung.mp4`: bản đăng, 720×1280, 30 fps, H.264 + AAC 48 kHz, −14 LUFS, không có khung đen
-- `cover-0-quan-vu.jpg`, `cover-1-khuc-go.jpg`: ảnh bìa 1080×1920
+- `thumbnails/`: 3 ảnh bìa dọc 1080×1920 (A, B, C) và 2 ảnh ngang 1280×720 (A, B); cách dùng ghi trong `SEO.md`
 - `ai-chem-hoa-hung.srt`: phụ đề tiếng Việt theo từng câu
 - `SEO.md`: tiêu đề A/B, mô tả, chương, thẻ, bình luận ghim
-- `source/`: mã cảnh (Three.js, camera dùng `camDirector.js` có sẵn trong `templates/`), mốc giọng (`voice.json`), lời (`lines.json`), nhạc nền (`mk_bed.py`)
+- `source/`: `thumb_jobs.py` dựng lớp chữ cho ảnh bìa (`CW=1280 CH=720 node cover.mjs "$(python3 thumb_jobs.py w)"`, bỏ `CW`/`CH` và dùng `v` cho ảnh dọc); mã cảnh (Three.js, camera dùng `camDirector.js` có sẵn trong `templates/`), mốc giọng (`voice.json`), lời (`lines.json`), nhạc nền (`mk_bed.py`)
 
 ## Dựng lại
 Chép `source/` thành thư mục `ep/` nằm trong bộ `templates/` của skill rickclips-pro-3d, chạy `npm i` ở `templates/`, rồi:
