@@ -14,7 +14,11 @@ import { LOOKS } from "../../lookkit.js";
 import { inkOutline } from "../../ink.js";
 import { RIG } from "../../StickmanRig.js";
 import { paintedSky, contactShadow } from "../../kit/light.ts";
-import { makeSparkBurst } from "../../hanArch.js";
+import { makeSparkBurst, buildCurvedRoof, addWindowRow, makePlaqueMat, CRIMSON_LACQUER_M, GOLD_M, WHITE_TRIM_M, GLASS_PANE_M, addM, makeWarBanner, makeHanCarriage } from "../../hanArch.js";
+import { makeTent } from "../../worldkit.js";
+import { makeStoneMat } from "../../textures.js";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { makePath, EASE, makeDirector } from "../../camDirector.js";
 import { mulberry } from "../../textures.js";
 import VOICE from "./voice.json";
 import LINES from "./lines.json";
@@ -27,6 +31,7 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const fract = (x) => x - Math.floor(x);
 
 // bright daylight look (v7.7 AVENUE_LOOK values: saturation under 1, cool lift, high exposure)
+LOOKS.golden_epic = { ...LOOKS.golden_epic, exposure: 1.0, bloom: [0.24, 0.5, 1.2] };
 LOOKS.bright = { ...LOOKS.ricks, exposure: 1.24, sat: 0.86, con: 1.04, lift: [0.55, 0.72, 1.0], liftAmt: 0.06, tint: [1, 1, 1], tintAmt: 0, vig: 0.08, grain: 0, paper: 0, bloom: [0.16, 0.4, 1.15], sunMul: 1.0, hemiMul: 1.25, fogMul: 1.1, sky: { day: ["#3d7fd0", "#cfe3f5"] } };
 
 // ---------------------------------------------------------------- renderer / post
@@ -62,7 +67,7 @@ const hideNear = (g, test) => g.children.forEach((c) => { const p = c.position; 
 
 // --- coalition camp: table, warm cup, story board
 const dg = LOC.doanh.group;
-hideNear(dg, (x, z) => Math.abs(x) < 7 && z > 2 && z < 25);
+hideNear(dg, (x, z) => Math.abs(x) < 10.5 && z > -28 && z < 28);   // clear the avenue (and open the rear palisade toward the pass)
 const std = (hex, r = 0.6, m = 0) => new THREE.MeshStandardMaterial({ color: hex, roughness: r, metalness: m });
 const TABLE = new THREE.Group(); TABLE.position.set(0, 0, 6); dg.add(TABLE);
 { const top = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.08, 0.9), std(0x6b3a22, 0.45)); top.position.y = 0.8; TABLE.add(top);
@@ -100,10 +105,10 @@ function boardTex(state) {
   txt("1.  QUAN VŨ", 310, 118);
   if (state >= 1) { x.strokeStyle = "#d61f1f"; x.lineWidth = 22; x.lineCap = "round"; x.beginPath(); x.moveTo(100, 318); x.lineTo(800, 300); x.stroke(); }
   if (state >= 2) { txt("2.  TÔN KIÊN", 520, 118, "#14532d"); x.strokeStyle = "#16a34a"; x.lineWidth = 30; x.lineCap = "round"; x.lineJoin = "round"; x.beginPath(); x.moveTo(800, 520); x.lineTo(850, 575); x.lineTo(950, 445); x.stroke(); }
-  if (state >= 1) { x.save(); x.translate(700, state >= 2 ? 330 : 470); x.rotate(-0.22); x.strokeStyle = "#d61f1f"; x.lineWidth = 14; x.strokeRect(-260, -70, 520, 140); x.font = "900 86px Nunito, DejaVu Sans, sans-serif"; x.textAlign = "center"; x.fillStyle = "#d61f1f"; x.fillText("TIỂU THUYẾT", 0, 6); x.restore(); }
+  if (state >= 1) { x.save(); x.translate(state >= 2 ? 650 : 640, state >= 2 ? 660 : 470); x.rotate(-0.12); x.strokeStyle = "#d61f1f"; x.lineWidth = 12; x.strokeRect(-250, -62, 500, 124); x.font = "900 70px Nunito, DejaVu Sans, sans-serif"; x.textAlign = "center"; x.fillStyle = "#d61f1f"; x.fillText("TIỂU THUYẾT", 0, 6); x.restore(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return (BOARD_TEX[state] = t);
 }
-const BOARD = new THREE.Group(); BOARD.position.set(-2.6, 0, 5.2); BOARD.rotation.y = 0.32; dg.add(BOARD);
+const BOARD = new THREE.Group(); BOARD.position.set(-2.4, 0, 3.4); BOARD.rotation.y = 0.35; dg.add(BOARD);
 const boardFace = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.63), new THREE.MeshStandardMaterial({ map: boardTex(0), roughness: 0.85 }));
 { boardFace.position.set(0, 1.75, 0.06); BOARD.add(boardFace); const fr = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.82, 0.1), std(0x5a3a1e, 0.8)); fr.position.set(0, 1.75, 0); BOARD.add(fr);
   for (const s of [-1, 1]) { const leg = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.7, 0.12), std(0x4a2a18)); leg.position.set(s * 1.05, 1.35, -0.06); BOARD.add(leg); }
@@ -113,9 +118,60 @@ const setBoard = (s) => { boardFace.material.map = boardTex(s); boardFace.materi
 // rolling helmet (Hoa Hùng's, in the novel scene)
 const HELM = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.34, 12), std(0x4b5563, 0.35, 0.6)); HELM.castShadow = true; dg.add(HELM); HELM.visible = false;
 
+// --- BIG HERO: Tỵ Thủy Quan, a 36 m pass gatehouse at the end of the coalition camp avenue (the novel stages the Hoa Hùng duel here)
+const GATE_Z = -48;
+const plaqueTex = () => labelTex("TỴ THỦY QUAN", { w: 1024, h: 266, size: 170, fg: "#facc15", stroke: "#1a0d0c", bg: "#1a0d0c" });
+const PLAQUE_M = new THREE.MeshStandardMaterial({ map: plaqueTex(), emissive: 0x332200, roughness: 0.5 });
+const PASS = new THREE.Group(); PASS.position.set(0, 0, GATE_Z); dg.add(PASS);
+{
+  const wallStone = makeStoneMat(0x8f8a80, 6, 3, { roughness: 0.74 }), rampStone = makeStoneMat(0x9c968a, 3, 2), palaceWallM = makeStoneMat(0x9e3229, 3, 1, { roughness: 0.55 });
+  const RB = (w, h, d, r = 0.1) => new RoundedBoxGeometry(w, h, d, 2, r);
+  addM(PASS, RB(30, 12, 10.2, 0.22), wallStone, [-19.2, 6, 0]); addM(PASS, RB(30, 12, 10.2, 0.22), wallStone, [19.2, 6, 0]);
+  addM(PASS, RB(8.8, 4, 10.2, 0.18), wallStone, [0, 10, 0]);
+  addM(PASS, RB(68, 0.42, 10.6, 0.04), WHITE_TRIM_M, [0, 12.05, 0]);
+  addM(PASS, RB(9.4, 0.42, 0.55, 0.04), GOLD_M, [0, 8.1, 4.95]);
+  for (const side of [-1, 1]) { const pv = new THREE.Group(); pv.position.set(side * 4.15, 0, 3.8); PASS.add(pv);   // closed crimson doors, gold studs
+    addM(pv, RB(4.15, 8, 0.32, 0.04), CRIMSON_LACQUER_M, [-side * 2.08, 4, 0]);
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) addM(pv, new THREE.SphereGeometry(0.13, 8, 6), GOLD_M, [-side * (0.65 + c * 0.92), 1.6 + r * 1.35, 0.18], [0, 0, 0], false); }
+  for (let mx = -32; mx <= 32; mx += 2.5) { if (Math.abs(mx) < 12.8) continue; addM(PASS, RB(1.45, 1.45, 0.85, 0.05), rampStone, [mx, 12.9, 4.65]); }
+  addM(PASS, RB(25.2, 1.25, 0.65, 0.05), WHITE_TRIM_M, [0, 12.85, 4.7]);
+  addM(PASS, RB(22.4, 7, 8, 0.14), palaceWallM, [0, 15.7, -0.4]); addM(PASS, RB(23, 0.32, 8.5, 0.04), WHITE_TRIM_M, [0, 12.4, -0.4]);
+  addWindowRow(PASS, 15.6, 3.62, 6, 3.2, 1.35, 2.35, WHITE_TRIM_M, GLASS_PANE_M, 1);
+  for (let cx = -10.5; cx <= 10.5; cx += 3.5) addM(PASS, new THREE.CylinderGeometry(0.36, 0.4, 7.2, 12), CRIMSON_LACQUER_M, [cx, 15.8, 4.05]);
+  const r1 = buildCurvedRoof(28.5, 13.4, 3.6, 0x1f4e5f, 1.25); r1.position.set(0, 19.4, 0); PASS.add(r1);
+  addM(PASS, RB(12, 3.1, 0.35, 0.06), PLAQUE_M, [0, 17.5, 4.3], [0, 0, 0], false);
+  addM(PASS, RB(16.4, 5.4, 6.2, 0.12), palaceWallM, [0, 24.2, -0.3]); addM(PASS, RB(17.8, 0.85, 7.2, 0.04), WHITE_TRIM_M, [0, 21.9, -0.3]);
+  addWindowRow(PASS, 24.3, 2.82, 5, 2.8, 1.15, 1.95, WHITE_TRIM_M, GLASS_PANE_M, 1);
+  const r2 = buildCurvedRoof(21.8, 10.8, 3.2, 0x1f4e5f, 1.05); r2.position.set(0, 27, -0.2); PASS.add(r2);
+  addM(PASS, RB(11.2, 4.2, 4.8, 0.1), palaceWallM, [0, 31, -0.3]); addWindowRow(PASS, 31, 2.12, 3, 2.8, 1.05, 1.65, WHITE_TRIM_M, GLASS_PANE_M, 1);
+  const r3 = buildCurvedRoof(15.6, 8.4, 3.4, 0x24596b, 0.98); r3.position.set(0, 33.2, -0.3); PASS.add(r3);
+  for (const bx of [-23.5, 23.5]) { addM(PASS, RB(7, 5.8, 7.2, 0.12), wallStone, [bx, 15.1, 0.4]); addM(PASS, RB(6, 3.4, 6, 0.1), palaceWallM, [bx, 19.5, 0.4]);
+    addWindowRow(PASS, 19.5, 3.42, 2, 2.4, 0.95, 1.35, WHITE_TRIM_M, GLASS_PANE_M, 1); const br = buildCurvedRoof(9.2, 9.2, 2.5, 0x1f4e5f, 0.78); br.position.set(bx, 21.3, 0.4); PASS.add(br); }
+  // Đổng Trác's black banners on the battlements
+  for (const bx of [-30, -16, 16, 30]) { const b = makeWarBanner("ĐỔNG", "#1f1624", "#c084fc", 2.2); b.position.set(bx, 12.3, 4.4); PASS.add(b); }
+  // the pass: steep ridges climbing away on both sides of the wall
+  const rockM = makeStoneMat(0x7d7a70, 4, 4, { roughness: 0.9 }), rockM2 = makeStoneMat(0x6c6f66, 4, 4, { roughness: 0.9 });
+  const ridge = [[-44, 0, 26, 30], [-60, -8, 30, 46], [-78, -16, 26, 38], [44, 0, 26, 32], [61, -6, 30, 48], [80, -18, 28, 36], [-50, -30, 34, 58], [52, -32, 36, 60]];
+  ridge.forEach(([x, z, r, h], i) => { const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7, 3), i % 2 ? rockM : rockM2); m.position.set(x, h / 2 - 1, z); m.rotation.y = i * 0.9; m.castShadow = true; m.receiveShadow = true; m.userData.noInk = true; PASS.add(m); });
+  PASS.traverse((o) => { if (o.isMesh) { o.receiveShadow = true; o.userData.noInk = true; } });
+}
+// the coalition avenue: tents, lords' banners and honour guards lining the road from the camp gate to the table
+const AVE = new THREE.Group(); dg.add(AVE);
+{
+  const ar = mulberry(77), lords = [["TÀO", "#1e2a4a"], ["VIÊN", "#713f12"], ["TÔN", "#7a1612"], ["LƯU", "#14532d"], ["KHỔNG", "#4c1d95"], ["HÀN", "#7f1d1d"], ["BÀO", "#0f4c5c"]];
+  for (const side of [-1, 1]) {
+    for (const z of [22, 16, 10, 3, -4, -11, -18, -25]) { const t = makeTent(ar, { hex: [0xe6d9bd, 0xd6c7ad, 0xcbb994][Math.floor(ar() * 3)], trim: 0x8a2424 }); t.position.set(side * 7.2, 0, z); t.rotation.y = side * P / 2 + (ar() - 0.5) * 0.3; AVE.add(t); }
+    [19, 13, 7, 0, -7, -14, -21].forEach((z, i) => { const [txt, bg] = lords[(i + (side > 0 ? 3 : 0)) % lords.length]; const b = makeWarBanner(txt, bg, "#facc15", 1.55); b.position.set(side * 4.5, 0, z); b.rotation.y = side > 0 ? P : 0; AVE.add(b); });
+  }
+  const car = makeHanCarriage(0xb31919, 0x1d5b6e, 0.95); car.position.set(3.1, 0.05, 6.6); car.rotation.y = P * 0.5; AVE.add(car);
+  AVE.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.userData.noInk = true; } });
+}
+const GUARDS = [["wei", -3.3, 15, P / 2], ["yuan", 3.3, 15, -P / 2], ["shu", -3.3, -13, P / 2], ["han", 3.3, -13, -P / 2]].map(([f, x, z, ry], i) => {
+  const a = makeArmy({ faction: f, unit: "spear", rows: 2, cols: 4, spacing: [1.2, 1.3], seed: 20 + i }); a.group.position.set(x, 0, z); a.group.rotation.y = ry; dg.add(a.group); return a; });
+
 // --- Lương Đông / Dương Nhân: ground year signs
 const groundSign = (loc, text, z, col, x0 = 0, w0 = 8) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w0, w0 / 4), new THREE.MeshBasicMaterial({ map: labelTex(text, { fg: col, w: 2048, h: 512, size: 300 }), transparent: true, depthWrite: false })); m.rotation.x = -P / 2; m.position.set(x0, loc.heightAt(x0, z) + 0.25, z); loc.group.add(m); m.visible = false; return m; };
-const sign190 = groundSign(LOC.luong, "190 · LƯƠNG ĐÔNG", 12, "#fde68a", 0.5, 10.5), sign191 = groundSign(LOC.duong, "191 · DƯƠNG NHÂN", 2, "#fde68a", 1.3, 7.5);
+const sign190 = groundSign(LOC.luong, "190 · LƯƠNG ĐÔNG", 16, "#fde68a", 2.0, 10.5), sign191 = groundSign(LOC.duong, "191 · DƯƠNG NHÂN", 21, "#fde68a", 1.3, 7.5); sign191.rotation.z = P;
 
 // --- the burnt pillar in the long grass
 const co = LOC.co, cog = co.group, PIL = V(0, co.heightAt(0, 2), 2);
@@ -132,7 +188,7 @@ const PILLAR = new THREE.Group(); PILLAR.position.copy(PIL); cog.add(PILLAR);
   const ash = new THREE.Mesh(new THREE.CircleGeometry(0.9, 18), new THREE.MeshStandardMaterial({ color: 0x2b2420, roughness: 1, transparent: true, opacity: 0.75, depthWrite: false })); ash.rotation.x = -P / 2; ash.position.y = 0.04; PILLAR.add(ash);
   PILLAR.traverse((o) => { if (o.isMesh) o.castShadow = true; }); inkOutline(shaft, { width: RIG.inkWidth, min: 2, max: 5, color: "#0e0a0c" }); }
 const PIL_TOP = V(PIL.x, PIL.y + 1.86 + 0.14, PIL.z);
-const GRASS_HOLES = [[3.5, 6.25, 1.9], [-0.75, 1.0, 0.7], [-1.3, 6.6, 0.8], [0.3, 2.6, 0.45], [3.2, 0.35, 1.0]];
+const GRASS_HOLES = [[3.5, 6.25, 1.9], [-0.75, 1.0, 0.7], [-1.3, 6.6, 0.8], [0.3, 2.6, 0.45], [3.2, 0.35, 1.0], [4.3, 3.2, 1.1], [3.6, 1.4, 0.9], [1.9, 4.3, 0.95], [3.0, 3.7, 1.1]];
 // long grass (instanced, kept off the camera spots by a hole around them)
 { const n = 2600, geo = new THREE.ConeGeometry(0.04, 1, 4); geo.translate(0, 0.5, 0);
   const im = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 }), n); const D = new THREE.Object3D(), col = new THREE.Color(), r = mulberry(55);
@@ -165,8 +221,8 @@ function makeRing(n, seed) {
   const a = makeArmy({ faction: "dong", unit: "cavalry", rows: 1, cols: n, seed }); scene.add(a.group); a.group.visible = false;
   a.group.children.forEach((c) => { if (!c.isInstancedMesh) c.visible = false; c.traverse((o) => (o.frustumCulled = false)); });
   const meshes = a.group.children.filter((c) => c.isInstancedMesh); const D = new THREE.Object3D();
-  return { group: a.group, set(t, cx, cy, cz, r, w, a0, walk = 1) { a.group.visible = true;
-    for (let k = 0; k < n; k++) { const ang = a0 + (k / n) * P * 2 + w * t, x = cx + Math.cos(ang) * r, z = cz + Math.sin(ang) * r, dir = Math.sign(w) || 1;
+  return { group: a.group, set(t, cx, cy, cz, r, w, a0, walk = 1, dirO = 0) { a.group.visible = true;
+    for (let k = 0; k < n; k++) { const ang = a0 + (k / n) * P * 2 + w * t, x = cx + Math.cos(ang) * r, z = cz + Math.sin(ang) * r, dir = dirO || Math.sign(w) || 1;
       D.position.set(x, cy + Math.abs(Math.sin(t * 6 * walk + k)) * 0.06 * walk, z); D.rotation.set(0, Math.atan2(-Math.sin(ang) * dir, Math.cos(ang) * dir), 0); D.scale.setScalar(1); D.updateMatrix(); meshes.forEach((m) => m.setMatrixAt(k, D.matrix)); }
     meshes.forEach((m) => (m.instanceMatrix.needsUpdate = true)); } };
 }
@@ -229,145 +285,195 @@ function cam(L, p0, l0, p1, l1, u, fov0 = 46, fov1 = fov0, roll = 0, t = 0) { co
   const dx = DRIFT * 0.015 * Math.sin(t * 2.3), dy = DRIFT * 0.012 * Math.sin(t * 3.1 + 1);
   camera.position.set(L.x + lerp(p0[0], p1[0], k) + dx, lerp(p0[1], p1[1], k) + dy, lerp(p0[2], p1[2], k));
   camera.up.set(Math.sin(roll), Math.cos(roll), 0); camera.lookAt(L.x + lerp(l0[0], l1[0], k), lerp(l0[1], l1[1], k), lerp(l0[2], l1[2], k)); camera.fov = lerp(fov0, fov1, k); }
-const shake = (amp, t) => { camera.position.x += Math.sin(t * 53) * amp; camera.position.y += Math.sin(t * 61 + 1) * amp; };
+let SHAKE = 0, MARKER_AUTO = 0;
+const shake = (amp) => { SHAKE = Math.max(SHAKE, amp); };
 const flash = (a, rgb = "255,248,230") => (elFlash.style.background = `rgba(${rgb},${clamp(a)})`);
 const popK = (age) => (age < 0 ? 0 : age < 0.12 ? 0.6 + 0.5 * (age / 0.12) : age < 0.2 ? 1.1 - 0.1 * ((age - 0.12) / 0.08) : 1);
 const tkZ = (t) => lerp(0, 26, clamp((t - LT(5)) / (LT(6) - LT(5))));
 
 // ---------------------------------------------------------------- shots (absolute seconds, timed to the voice lines)
+// v2: characters are continuous functions of t inside each camera segment, so EPISODE_DIRECTOR paths can run across beats.
 const SH = [];
 const shot = (t0, t1, loc, time, look, fn) => SH.push({ t0, t1, loc, time, look, fn });
-// L0a: the warm cup, Quan Vũ walking in from the gate (the novel: ink wash)
-shot(0, 2.35, "doanh", "day", "ink_wash", (u, t, L) => { updSteam(t); place(guanyu, L, lerp(5.2, 3.0, u), lerp(13.5, 9.6, u), -2.63); guanyu.applyWalk(t * 6.5, 0.9); guanyu.setFace("cold_glare");
-  cam(L, [-0.45, 1.0, 4.85], [0.28, 0.95, 6.18], [-0.38, 1.0, 5.1], [0.3, 0.97, 6.18], u, 40, 35, 0.03, t); });
-// L0b: low hero — Quan Vũ strides past, Hoa Hùng down behind him, his helmet rolling at the lens
-shot(2.35, LT(1), "doanh", "day", "ink_wash", (u, t, L) => { updSteam(t); place(guanyu, L, 0.45, lerp(11.2, 9.8, u), P); guanyu.applyWalk(t * 6.5, 0.8); guanyu.setFace("cold_glare");
-  place(huaxiong, L, -1.4, 16.5, 0.4); huaxiong.applyKnockdown(1); huaxiong.setFace("shock"); huaxiong.hatGroup.visible = false;
-  HELM.visible = true; const hz = lerp(15.6, 12.2, easeOut(u)); HELM.position.set(lerp(-1.1, -0.4, u), 0.24, hz); HELM.rotation.set(P / 2, 0, -hz * 2.6);
-  cam(L, [-0.4, 0.62, 7.2], [0.45, 1.75, 10.4], [1.5, 0.85, 7.6], [0.4, 1.8, 10], u, 46, 44, -0.05, t); });
-// L1a: freeze — "Chỉ có một vấn đề"
-shot(LT(1), LT(1) + 1.35, "doanh", "day", "ink_wash", (u, t, L) => { DRIFT = 0; place(guanyu, L, 0.45, 9.6, P); guanyu.resetPose(); guanyu.setFace(u < 0.42 ? "deadpan" : "shock");
-  flash((1 - clamp(u / 0.12)) * 0.8); const z = u < 0.42 ? 0 : easeOut(clamp((u - 0.42) / 0.18));
-  cam(L, [0.45, 1.86, 7.4], [0.45, 1.8, 9.6], [0.45, 1.86, 7.4], [0.45, 1.8, 9.6], 0, lerp(36, 26, z)); });
-// L1b: the story board — Quan Vũ struck off, TIỂU THUYẾT stamp
-shot(LT(1) + 1.35, LT(2), "doanh", "day", "ink_wash", (u, t, L) => { updSteam(t); setBoard(u < 0.3 ? 0 : 1); const age = (t - (LT(1) + 1.35)) - 0.3 * (LT(2) - LT(1) - 1.35);
-  cam(L, [-0.45, 1.8, 11.9], [-2.6, 1.72, 5.2], [-0.8, 1.76, 10.8], [-2.6, 1.74, 5.2], u, 42, 40, 0, t); if (age > 0 && age < 0.25) shake(0.04 * (1 - age / 0.25), t); });
-// L2a: colour returns — Tôn Kiên, red headscarf, the Wu army behind him
-shot(LT(2), LT(2) + 2.25, "duong", "day", "bright", (u, t, L) => { place(tkFoot, L, 0, 4, 0.12); tkFoot.resetPose(); tkFoot.setArms([-0.2, -0.16, -0.02], [-0.1, -0.06, 0.1], [0.2, -0.16, -0.02], [0.1, -0.06, 0.1]); tkFoot.setFace("cold_glare"); scarfOn(tkFoot); flutter(t, 0.5);
-  army(wuSpear, L, 0, -2.5, 0, t); army(dongSpear, L, 0, -30, 0, t); flash((1 - clamp(u / 0.1)) * 0.9);
-  cam(L, [1.4, 0.45, 8.4], [0, 1.95, 4], [2.0, 0.95, 7.3], [0, 2.05, 4], u, 46, 44, 0.06, t); });
-// L2b: "cha của Tôn Quyền" — the kid beside him
-shot(LT(2) + 2.25, LT(3), "duong", "day", "bright", (u, t, L) => { place(tkFoot, L, -0.15, 4, 0.18); tkFoot.resetPose(); tkFoot.setArms([-0.2, -0.16, -0.02], [-0.1, -0.06, 0.1], [0.12, -0.16, 0.06], [0.28, -0.32, 0.06]); tkFoot.setFace("deadpan"); scarfOn(tkFoot); flutter(t, 0.5);
-  place(kidQuan, L, 0.75, 4.35, -0.12); kidQuan.resetPose(); kidQuan.setArms([-0.1, -0.24, 0.02], [-0.14, -0.48, 0.08], [0.16, 0.06, 0.04], [0.2, 0.3 + Math.sin(t * 12) * 0.05, 0.04]); kidQuan.setFace("deadpan");
-  army(wuSpear, L, 0, -2.5, 0, t); showTag("TÔN QUYỀN", V(L.x + 0.45, 1.72, 4.35), 0.95, "#fde68a", popK(t - LT(2) - 2.45));
-  cam(L, [0.35, 1.25, 8.0], [0.3, 1.25, 4.1], [0.35, 1.3, 7.4], [0.3, 1.25, 4.1], u, 44, 40, 0, t); });
-// L3: one year earlier — push into the red scarf
-shot(LT(3), LT(4), "luong", "overcast", "steel_cold", (u, t, L) => { place(tkFoot, L, 0, 0, 0); tkFoot.resetPose(); tkFoot.setFace(u < 0.6 ? "deadpan" : "panic"); scarfOn(tkFoot); flutter(t, 0.8);
-  const h = headTop(tkFoot).y; flash((1 - clamp(u / 0.12)) * 0.85);
-  if (u < 0.55) showTag("1 NĂM TRƯỚC", V(L.x + 0.08, h + 0.62, 0), 1.3, "#fde68a", popK(t - LT(3) - 0.15));
-  if (u > 0.62) showMarker(t, 0.55, popK(t - LT(3) - 0.62 * (LT(4) - LT(3))));
-  cam(L, [0.7, h - 0.25, 4.1], [0, h - 0.3, 0], [0.32, h - 0.05, 1.45], [0, h - 0.12, 0], u, 44, 40, 0.04, t); });
-// L4: 190 · Lương Đông — the Wu line routed, Dong cavalry rolling over the field
-shot(LT(4), LT(5), "luong", "overcast", "steel_cold", (u, t, L) => { sign190.visible = true; const k = u;
-  army(wuRout, L, 0, lerp(2, 8, k), 0, t * 2.4); army(dongCav2, L, -2, lerp(-26, -15, k), 0, t); army(dongCav, L, 14, lerp(-20, -11, k), -0.3, t); dustAt(L, 0, lerp(-18, -10, k), 0.28);
-  cam(L, [7, 22, 36], [0, 0, 5], [4, 8.5, 27], [0, 0.5, 7], u, 50, 50, 0.05, t); });
-// L5a: Tôn Kiên gallops at the lens, the cavalry behind him
-shot(LT(5), LT(5) + 2.1, "luong", "overcast", "steel_cold", (u, t, L) => { const z = tkZ(t); ride(hTK, L, 0, z, 0, t); tkRide.setFace("panic"); scarfOn(tkRide); flutter(t, 1.2);
-  army(dongCav, L, 0.5, z - 8, 0, t); dustAt(L, 0, z - 9, 0.26);
-  cam(L, [1.7, 2.0, z + 6.6], [0, 1.9, z], [1.4, 2.2, z + 5.8], [0, 2.0, z], u, 48, 46, 0.12, t); });
-// L5b: over the Dong leader's shoulder — "KHĂN ĐỎ" marker pops over his head
-shot(LT(5) + 2.1, LT(6), "luong", "overcast", "steel_cold", (u, t, L) => { const z = tkZ(t); ride(hTK, L, 0, z, 0, t); tkRide.setFace("panic"); scarfOn(tkRide); flutter(t, 1.2);
-  const zl = z - 6.5; ride(hDL, L, -1.7, zl, 0.05, t + 0.3); dlRide.setFace("cold_glare"); dlRide.setArms(REINS[0], REINS[1], [0.18, 0.12, 0.2], [0.14, 0.32, 0.5]);
-  army(dongCav, L, 0, zl - 4.5, 0, t); dustAt(L, 0, zl - 5, 0.26);
-  showMarker(t, 1.15, popK(t - LT(5) - 2.5));
-  cam(L, [-0.15, 3.0, zl - 4.4], [0, 2.0, z + 1], [-0.1, 2.9, zl - 4.0], [0, 2.0, z + 1], u, 42, 40, -0.08, t); });
-// L6: side tracking — he unties the scarf and hands it to Tổ Mậu
-shot(LT(6), LT(7), "luong", "overcast", "steel_cold", (u, t, L) => { const z = lerp(26, 42, u); ride(hTK, L, 0, z, 0, t); ride(hZM, L, 1.7, z + 0.4, 0, t + 0.21);
-  const k = clamp((u - 0.22) / 0.5), kk = ease(k);
-  if (k <= 0) { scarfOn(tkRide); tkRide.setFace("cold_glare"); zmRide.setFace("deadpan"); }
-  else if (k >= 1) { scarfOn(zmRide); tkRide.setFace("smirk"); zmRide.setFace(u > 0.88 ? "deadpan" : "shock"); }
+const lerpArm = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
+
+// ===== SEGMENT A — the novel (ink): flycam to the Big Hero, hero shot, freeze, the board =====
+const qvZ = (t) => Math.min(-6.2 + 2.2 * t, 4.43);
+function novelCamp(t, L) {
+  updSteam(t, t < LT(1) || t > LT(1) + 1.6); GUARDS.forEach((a) => a.update(t));
+  place(huaxiong, L, -1.4, -7.6, 0.4); huaxiong.applyKnockdown(1); huaxiong.setFace("shock"); huaxiong.hatGroup.visible = false;
+  HELM.visible = true; const hk = easeOut(clamp((t - 2.35) / 2.3)), hz = lerp(-6.9, 2.6, hk); HELM.position.set(lerp(-1.1, -0.35, hk), 0.24, hz); HELM.rotation.set(P / 2, 0, -hz * 2.6);
+}
+// A0 + A1: one shot function 0 → LT2 (the camera does the cutting)
+shot(0, LT(2), "doanh", "day", "ink_wash", (u, t, L) => { novelCamp(t, L);
+  place(guanyu, L, 0.4, qvZ(t), 0); guanyu.setFace("cold_glare");
+  if (t < LT(1)) guanyu.applyWalk(t * 6.5, 0.9); else { guanyu.resetPose(); guanyu.setFace(t < LT(1) + 0.57 ? "deadpan" : "shock"); }
+  if (t >= LT(1) && t < LT(1) + 0.12) flash((1 - (t - LT(1)) / 0.12) * 0.8);
+  const tb = LT(1) + 1.35 + 0.5; setBoard(t < tb ? 0 : 1); const age = t - tb; if (age > 0 && age < 0.25) shake(0.035 * (1 - age / 0.25), t); });
+
+// ===== SEGMENT B — history: Tôn Kiên (Dương Nhân, bright) → K1 through the red scarf → one year earlier (Lương Đông) =====
+const ARMS_A = [[-0.2, -0.16, -0.02], [-0.1, -0.06, 0.1], [0.2, -0.16, -0.02], [0.1, -0.06, 0.1]], ARMS_B = [[-0.2, -0.16, -0.02], [-0.1, -0.06, 0.1], [0.12, -0.16, 0.06], [0.28, -0.32, 0.06]];
+shot(LT(2), LT(3), "duong", "day", "bright", (u, t, L) => { place(tkFoot, L, 0, 4, 0.12); tkFoot.resetPose();
+  const kq = ease(clamp((t - LT(2) - 2.25) / 0.3)); tkFoot.setArms(...lerpArm(ARMS_A.flat(), ARMS_B.flat(), kq).reduce((a, v, i) => (i % 3 ? a[a.length - 1].push(v) : a.push([v]), a), []));
+  tkFoot.setFace(t < LT(2) + 2.25 ? "cold_glare" : "deadpan"); scarfOn(tkFoot); flutter(t, 0.5);
+  army(wuSpear, L, 0, -2.5, 0, t); army(dongSpear, L, 0, -30, 0, t); flash((1 - clamp((t - LT(2)) / 0.1)) * 0.9);
+  if (t >= LT(2) + 2.25) { place(kidQuan, L, 0.75, 4.35, -0.12); kidQuan.root.scale.setScalar(0.6 * Math.max(0.05, popK(t - LT(2) - 2.25))); kidQuan.resetPose();
+    kidQuan.setArms([-0.1, -0.24, 0.02], [-0.14, -0.48, 0.08], [0.16, 0.06, 0.04], [0.2, 0.3 + Math.sin(t * 12) * 0.05, 0.04]); kidQuan.setFace("deadpan");
+    if (t < LT(3) - 0.75) showTag("TÔN QUYỀN", V(L.x + 0.45, 1.72, 4.35), 0.95, "#fde68a", popK(t - LT(2) - 2.45)); } });
+shot(LT(3), LT(5), "luong", "overcast", "steel_cold", (u, t, L) => { place(tkFoot, L, 0, 0, 0); tkFoot.resetPose(); scarfOn(tkFoot); flutter(t, 0.8);
+  tkFoot.setFace(t < LT(3) + 2.1 ? "deadpan" : "panic"); if (t > LT(3) + 2.1) tkFoot.headPivot.rotation.y = Math.sin((t - LT(3)) * 4) * 0.5;
+  const h = headTop(tkFoot).y;
+  if (t > LT(3) + 1.0 && t < LT(3) + 2.2) showTag("1 NĂM TRƯỚC", V(L.x + 0.08, h + 0.62, 0), 1.3, "#fde68a", popK(t - LT(3) - 1.0));
+  if (t > LT(3) + 2.25 && t < LT(4) + 0.6) showMarker(t, 0.55, popK(t - LT(3) - 2.25));
+  if (t >= LT(4)) { const k = (t - LT(4)) / (LT(5) - LT(4)); sign190.visible = true;
+    army(wuRout, L, -6.5, lerp(3, 10, k), 0, t * 2.4); army(dongCav2, L, -2, lerp(-26, -14, k), 0, t); army(dongCav, L, 14, lerp(-20, -10, k), -0.3, t); dustAt(L, 0, lerp(-18, -9, k), 0.28); } });
+
+// ===== SEGMENT C — the chase (one 10 s R9 tracking path in Tôn Kiên's moving frame), then the escape =====
+const zChase = (t) => (t - LT(5)) * 5.4;
+const HAND0 = LT(6) + 0.22 * (LT(7) - LT(6)), HAND1 = LT(6) + 0.72 * (LT(7) - LT(6));
+shot(LT(5), LT(7) + 2.4, "luong", "overcast", "steel_cold", (u, t, L) => {
+  const z = zChase(t), fu = clamp((t - LT(7)) / 2.4), k = ease(fu);
+  const xT = -7 * k, xZ = 1.7 + 3 * k, zZ = z + 0.4 + fu * 4;
+  ride(hTK, L, xT, z, -0.9 * Math.sin(P * clamp(fu * 1.4)), t); ride(hZM, L, xZ, zZ, 0.2 * k, t + 0.21);
+  const lx = lerp(-1.7, xZ - 1.4, k), lz = lerp(z - 6.5, zZ - 6.5, k); ride(hDL, L, lx, lz, 0.05 + 0.2 * k, t + 0.3); dlRide.setFace("cold_glare"); dlRide.setArms(REINS[0], REINS[1], [0.18, 0.12, 0.2], [0.14, 0.32, 0.5]);
+  army(dongCav, L, lerp(0.5, xZ, k), lerp(z - 11, zZ - 11, k), 0.2 * k, t); dustAt(L, lerp(0.5, xZ, k), lerp(z - 12, zZ - 12, k), 0.24);
+  const kk = ease(clamp((t - HAND0) / (HAND1 - HAND0)));
+  if (t < HAND0) { scarfOn(tkRide); tkRide.setFace(t < LT(6) ? "panic" : "cold_glare"); zmRide.setFace("deadpan"); }
+  else if (t >= HAND1) { scarfOn(zmRide); tkRide.setFace("smirk"); zmRide.setFace(t > LT(7) ? "panic" : t > LT(6) + 0.88 * (LT(7) - LT(6)) ? "deadpan" : "shock"); }
   else { const a = headTop(tkRide), b = headTop(zmRide); const p = a.clone().lerp(b, kk); p.y += Math.sin(P * kk) * 0.55; scarfWorld(p); SCARF.rotation.z = -kk * P * 2; tkRide.setFace("smirk"); zmRide.setFace("shock");
     tkRide.setArms(REINS[0], REINS[1], [0.2, 0.1 + 0.1 * Math.sin(P * kk), 0.12], [0.22 + kk * 0.3, 0.36, 0.2]); }
-  flutter(t, 1.2); showMarker(t, 0.75);
-  army(dongCav, L, 0.5, z - 11, 0, t); dustAt(L, 0.5, z - 12, 0.24);
-  cam(L, [-5.4, 2.1, z + 1.6], [0.9, 1.9, z], [-5.2, 2.0, z + 1.2], [0.9, 1.9, z], u, 42, 42, 0.05, t); });
-// L7a: top-down fork — the whole cavalry follows the red scarf, Tôn Kiên peels off left
-shot(LT(7), LT(7) + 2.4, "luong", "overcast", "steel_cold", (u, t, L) => { const k = ease(u);
-  ride(hTK, L, -k * 7, 44 + u * 9, -0.9 * Math.sin(P * clamp(u * 1.4)) , t); scarfOn(zmRide); flutter(t, 1.2); tkRide.setFace("smirk"); zmRide.setFace("panic");
-  ride(hZM, L, 1.7 + k * 3, 44.4 + u * 13, 0.2 * k, t + 0.21); army(dongCav, L, 1.7 + k * 3, 33 + u * 13, 0.2 * k, t); dustAt(L, 2 + k * 3, 32 + u * 13, 0.22);
-  showMarker(t, 1.8);
-  cam(L, [-1.5, 30, 63 + u * 5], [-1.5, 0, 49 + u * 6], [-1.5, 30, 63 + u * 5], [-1.5, 0, 49 + u * 6], 0, 52, 52, 0, t); });
-// L7b: Tôn Kiên alone on the short cut — escaped
+  flutter(t, 1.2);
+  if (t > LT(5) + 2.0) MARKER_AUTO = Math.max(0.001, popK(t - LT(5) - 2.0)); });
 shot(LT(7) + 2.4, LT(8), "luong", "overcast", "steel_cold", (u, t, L) => { const z = lerp(58, 66, u); ride(hTK, L, -14, z, -0.15, t); tkRide.setFace("smirk"); tkRide.hatGroup.visible = true;
   army(dongCav, L, 10, z - 2, 0.25, t); dustAt(L, 9, z - 4, 0.2);
-  cam(L, [-12.8, 1.0, z + 5.6], [-14, 2.0, z], [-12.4, 1.1, z + 4.8], [-14, 2.0, z], u, 46, 44, -0.1, t); });
-// L8a: Tổ Mậu runs on foot through the grass toward a burnt post
-shot(LT(8), LT(8) + 1.7, "co", "day", "bright", (u, t, L) => { const z = lerp(11, 3.6, u), x = lerp(1.6, 0.75, u); place(zmFoot, L, x, z, P - 0.1); zmFoot.applyCharge(t * 9); zmFoot.setFace("panic"); scarfOn(zmFoot); flutter(t, 1);
-  ring1.set(t, L.x, hy(L, 0, 14), 26, 0.01, 0, 0); ring1.group.visible = false;
-  army(dongCav, L, 1, 28 - u * 3, P, t); dustAt(L, 1, 26, 0.18);
-  cam(L, [3.0, 2.0, z + 4.4], [0.2, 1.4, 1.8], [2.5, 1.9, z + 3.6], [0.2, 1.5, 1.8], u, 46, 44, 0.06, t); });
-// L8b: he hangs the scarf on the post
-shot(LT(8) + 1.7, LT(8) + 3.6, "co", "day", "bright", (u, t, L) => { place(zmFoot, L, 0.62, 2.72, Math.atan2(-0.62, -0.72)); zmFoot.resetPose(); zmFoot.setFace("panic"); zmFoot.gear.right && (zmFoot.gear.right.visible = false);
-  const k = ease(clamp((u - 0.15) / 0.5)); zmFoot.setArms([-0.16, 0.05, 0.2], [-0.12, 0.32 * (1 - k) + 0.1, 0.36], [0.16, 0.05 + 0.1 * k, 0.2], [0.12, 0.36, 0.34]);
-  if (k <= 0) scarfOn(zmFoot); else { const a = headTop(zmFoot), p = a.lerp(V(L.x + PIL_TOP.x, PIL_TOP.y, PIL_TOP.z), k); p.y += Math.sin(P * k) * 0.25; scarfWorld(p); }
-  flutter(t, 0.6); cam(L, [3.4, 1.7, 0.2], [0.3, 1.7, 2.35], [3.1, 1.65, 0.45], [0.3, 1.75, 2.35], u, 44, 42, 0, t); });
-// L8c: …and dives flat in the grass
-shot(LT(8) + 3.6, LT(9), "co", "day", "bright", (u, t, L) => { scarfWorld(V(L.x + PIL_TOP.x, PIL_TOP.y, PIL_TOP.z)); flutter(t, 0.4);
-  place(zmFoot, L, 1.9, 4.3, P * 0.62); zmFoot.applyKnockdown(easeOut(clamp(u * 2.2))); zmFoot.setFace(u < 0.5 ? "panic" : "deadpan"); zmFoot.gear.right && (zmFoot.gear.right.visible = false);
-  cam(L, [3.6, 0.42, 6.4], [1.4, 0.45, 3.6], [3.4, 0.4, 6.1], [1.2, 0.55, 3.4], u, 46, 44, 0.04, t); });
-// L9a: the cavalry rings the post — round after round (counter escalates)
-shot(LT(9), LT(9) + 1.9, "co", "day", "bright", (u, t, L) => { scarfWorld(V(L.x + PIL_TOP.x, PIL_TOP.y, PIL_TOP.z)); flutter(t, 0.4);
-  const y0 = hy(L, 0, 2); ring1.set(t, L.x, y0, 2, lerp(12, 8.5, u), 0.7, 0); ring2.set(t, L.x, y0, 2, lerp(9, 6.2, u), -0.85, 0.4);
-  const n = 1 + Math.min(2, Math.floor(u * 3)); showTag(`VÒNG ${n}`, V(L.x, PIL_TOP.y + 2.6, 2), 3.6, "#fde68a", popK(t - LT(9) - (n - 1) * 1.9 / 3));
-  const a = 0.5 + u * 0.9; cam(L, [Math.sin(a) * 15, 14, 2 + Math.cos(a) * 15], [0, 0.6, 2], [Math.sin(a) * 15, 14, 2 + Math.cos(a) * 15], [0, 0.6, 2], 0, 48, 48, 0, t); });
-// L9b: the leader tiptoes in — over the pillar's "shoulder"
-shot(LT(9) + 1.9, LT(10), "co", "day", "bright", (u, t, L) => { scarfWorld(V(L.x + PIL_TOP.x, PIL_TOP.y, PIL_TOP.z));
-  const y0 = hy(L, 0, 2); ring1.set(t, L.x, y0, 2, 8.5, 0.12, 0, 0.3); ring2.set(t, L.x, y0, 2, 6.2, -0.15, 0.4, 0.3);
-  const z = lerp(7.2, 4.6, u); place(dlFoot, L, 0.45, z, P); dlFoot.applyWalk(t * 3, 0.45); dlFoot.torso.rotation.x = 0.32; dlFoot.setFace("cold_glare"); dlFoot.gear.right && (dlFoot.gear.right.visible = true);
-  cam(L, [-0.75, 1.75, 0.9], [0.4, 1.55, 5.5], [-0.7, 1.72, 1.1], [0.4, 1.5, 5.2], u, 44, 42, 0.03, t); });
-// L10a: crash zoom on his face — it's a log
-shot(LT(10), LT(10) + 1.4, "co", "day", "bright", (u, t, L) => { scarfWorld(V(L.x + PIL_TOP.x, PIL_TOP.y, PIL_TOP.z)); DRIFT = 0.5;
-  const y0 = hy(L, 0, 2); ring1.set(0, L.x, y0, 2, 8.5, 0, 0, 0); ring2.set(0, L.x, y0, 2, 6.2, 0, 0.4, 0);
+  cam(L, [-12.8, 1.0, z + 5.6], [-14, 2.0, z], [-12.4, 1.1, z + 4.8], [-14, 2.0, z], u, 46, 44, -0.06, t); });
+
+// ===== SEGMENT D — the burnt pillar: one 8.6 s path from the run to the over-pillar shot, then crash zoom + deadpan hold =====
+const HANG0 = LT(8) + 1.7, DIVE0 = LT(8) + 3.6, RING1 = LT(9) + 1.9, RYH = Math.atan2(-0.62, -0.72) + P * 2;
+const ringAng = (t, w1, w2) => w1 * (clamp(t, LT(9), RING1) - LT(9)) + w2 * (clamp(t, RING1, LT(10)) - RING1);
+const pilTop = (L) => V(L.x + PIL_TOP.x, PIL_TOP.y, PIL_TOP.z);
+function zuMaoField(t, L) {
+  if (t < HANG0) { const k = (t - LT(8)) / 1.7; place(zmFoot, L, lerp(1.6, 0.62, k), lerp(11, 2.72, k), P - 0.12); zmFoot.applyCharge(t * 9); zmFoot.setFace("panic"); scarfOn(zmFoot); }
+  else if (t < DIVE0) { const u = (t - HANG0) / (DIVE0 - HANG0); place(zmFoot, L, 0.62, 2.72, lerp(P - 0.12, RYH, ease(clamp(u / 0.18)))); zmFoot.resetPose(); zmFoot.setFace("panic"); if (zmFoot.gear.right) zmFoot.gear.right.visible = false;
+    const k = ease(clamp((u - 0.15) / 0.5)); zmFoot.setArms([-0.16, 0.05, 0.2], [-0.12, 0.32 * (1 - k) + 0.1, 0.36], [0.16, 0.05 + 0.1 * k, 0.2], [0.12, 0.36, 0.34]);
+    if (k <= 0) scarfOn(zmFoot); else { const a = headTop(zmFoot), p = a.lerp(pilTop(L), k); p.y += Math.sin(P * k) * 0.25; scarfWorld(p); } }
+  else { const u = (t - DIVE0) / (LT(9) - DIVE0), m = clamp(u / 0.4); scarfWorld(pilTop(L)); if (zmFoot.gear.right) zmFoot.gear.right.visible = false;
+    if (u < 0.4) { place(zmFoot, L, lerp(0.62, 1.9, m), lerp(2.72, 4.3, m), lerp(RYH, 0.68 + P * 2, ease(clamp(m * 3)))); zmFoot.applyCharge(t * 9); zmFoot.setFace("panic"); }
+    else { place(zmFoot, L, 1.9, 4.3, lerp(0.68, P * 0.62, ease(clamp((u - 0.4) / 0.2)))); zmFoot.applyKnockdown(easeOut(clamp((u - 0.4) / 0.3))); zmFoot.setFace(u < 0.75 ? "panic" : "deadpan"); } }
+}
+shot(LT(8), LT(10), "co", "day", "bright", (u, t, L) => {
+  if (t < LT(9)) zuMaoField(t, L);
+  else { scarfWorld(pilTop(L)); place(zmFoot, L, 1.9, 4.3, P * 0.62); zmFoot.applyKnockdown(1); zmFoot.setFace("deadpan"); if (zmFoot.gear.right) zmFoot.gear.right.visible = false; }
+  flutter(t, t < DIVE0 ? 0.8 : 0.4);
+  const y0 = hy(L, 0, 2);
+  if (t < LT(9)) { army(dongCav, L, 1, lerp(30, 19, clamp((t - LT(8)) / (LT(9) - LT(8)))), P, t); dustAt(L, 1, lerp(28, 17, clamp((t - LT(8)) / (LT(9) - LT(8)))), 0.18); }
+  else { const kr = ease(clamp((t - LT(9)) / 1.9)), walk = t < RING1 ? 1 : 0.3;
+    ring1.set(t, L.x, y0, 2, lerp(22, 8.5, kr), 0, ringAng(t, 0.45, 0.1), walk, 1); ring2.set(t, L.x, y0, 2, lerp(19, 6.2, kr), 0, 0.4 + ringAng(t, -0.55, -0.12), walk, -1);
+    const n = 1 + Math.min(2, Math.floor(((t - LT(9)) / 1.9) * 3)); if (t < RING1 + 0.15) showTag(`VÒNG ${n}`, V(L.x, PIL_TOP.y + 2.6, 2), 3.6, "#fde68a", popK(t - LT(9) - (n - 1) * 1.9 / 3));
+    const z = t < RING1 ? 7.6 : lerp(7.6, 4.6, (t - RING1) / (LT(10) - RING1)); place(dlFoot, L, 0.45, z, P);
+    if (t < RING1) { dlFoot.resetPose(); dlFoot.setFace("cold_glare"); } else { dlFoot.applyWalk(t * 3, 0.45); dlFoot.torso.rotation.x = 0.32; dlFoot.setFace("cold_glare"); } } });
+const ringStill = (L) => { const y0 = hy(L, 0, 2); ring1.set(0, L.x, y0, 2, 8.5, 0, ringAng(LT(10), 0.45, 0.1), 0, 1); ring2.set(0, L.x, y0, 2, 6.2, 0, 0.4 + ringAng(LT(10), -0.55, -0.12), 0, -1); };
+shot(LT(10), LT(10) + 1.4, "co", "day", "bright", (u, t, L) => { scarfWorld(pilTop(L)); DRIFT = 0.5; ringStill(L);
   place(dlFoot, L, 0.45, 4.6, P); dlFoot.resetPose(); dlFoot.torso.rotation.x = u < 0.35 ? 0.32 : 0; dlFoot.setFace(u < 0.35 ? "cold_glare" : "shock");
   const h = headTop(dlFoot).y; const z = easeOut(clamp((u - 0.35) / 0.15));
   cam(L, [0.3, h - 0.2, 2.6], [0.45, h - 0.32, 4.6], [0.3, h - 0.2, 2.6], [0.45, h - 0.32, 4.6], 0, lerp(42, 26, z)); });
-// L10b: dead-still hold — a log in a red headscarf, surrounded; Tổ Mậu smirks in the grass
-shot(LT(10) + 1.4, LT(11), "co", "day", "bright", (u, t, L) => { scarfWorld(V(L.x + PIL_TOP.x, PIL_TOP.y, PIL_TOP.z)); DRIFT = 0;
-  const y0 = hy(L, 0, 2); ring1.set(0, L.x, y0, 2, 8.5, 0, 0, 0); ring2.set(0, L.x, y0, 2, 6.2, 0, 0.4, 0);
+shot(LT(10) + 1.4, LT(11), "co", "day", "bright", (u, t, L) => { scarfWorld(pilTop(L)); DRIFT = 0; ringStill(L);
   place(dlFoot, L, 0.95, 3.4, -P * 0.75); dlFoot.resetPose(); dlFoot.setFace("shock");
-  place(zmFoot, L, 1.9, 4.3, P * 0.62); zmFoot.applyKnockdown(1); zmFoot.setFace("smirk"); zmFoot.gear.right && (zmFoot.gear.right.visible = false);
+  place(zmFoot, L, 1.9, 4.3, P * 0.62); zmFoot.applyKnockdown(1); zmFoot.setFace("smirk"); if (zmFoot.gear.right) zmFoot.gear.right.visible = false;
   showMarker(t, 0.6); cam(L, [-1.3, 1.45, 6.6], [0.15, 1.35, 2.3], [-1.3, 1.45, 6.6], [0.15, 1.35, 2.3], 0, 44); });
-// L11a: 191 · Dương Nhân — crane down over the two armies
-shot(LT(11), LT(11) + 1.9, "duong", "day", "golden_epic", (u, t, L) => { sign191.visible = true; army(wuSpear, L, 0, 16, P, t); army(wuCav, L, -12, 18, P, t); army(dongSpear, L, 0, -24, 0, t); army(dongCav2, L, 18, -22, -0.2, t); flash((1 - clamp(u / 0.1)) * 0.7);
-  cam(L, [-7, 19, 28], [0, 0, 6], [-3.5, 6.5, 21], [0, 1, 2], u, 50, 50, -0.06, t); });
-// L11b: Tôn Kiên leads the charge (new red scarf)
-shot(LT(11) + 1.9, LT(12), "duong", "day", "golden_epic", (u, t, L) => { const z = lerp(10, 0, u); ride(hTK, L, 0, z, P, t, "gallop", 1.9); tkRide.setFace("angry"); scarfOn(tkRide); flutter(t, 1.2); tkRide.setArms(REINS[0], REINS[1], [0.2, 0.1, 0.1], [0.16, 0.42, 0.28]);
-  army(wuCav, L, 0, z + 4.5, P, t); dustAt(L, 0, z + 6, 0.24); army(dongSpear, L, 0, -18, 0, t);
-  cam(L, [1.9, 1.25, z - 6.6], [0, 2.0, z], [1.6, 1.35, z - 5.6], [0, 2.1, z], u, 46, 48, 0.14, t); shake(0.02, t); });
-// L12: the strike — Hoa Hùng goes down
+
+// ===== SEGMENT E — Dương Nhân (golden): crane down into the charge, the strike, K4 banner wipe to the empty camp =====
+const zCharge = (t) => 24 - (t - LT(11)) * 5.7;
+shot(LT(11), LT(12), "duong", "day", "golden_epic", (u, t, L) => { const z = zCharge(t); flash((1 - clamp((t - LT(11)) / 0.1)) * 0.7);
+  if (t < LT(11) + 2.4) sign191.visible = true;
+  ride(hTK, L, 0, z, P, t, "gallop", 1.9); tkRide.setFace("angry"); scarfOn(tkRide); flutter(t, 1.2); tkRide.setArms(REINS[0], REINS[1], [0.2, 0.1, 0.1], [0.16, 0.42, 0.28]);
+  army(wuCav, L, 0, z + 4.5, P, t); dustAt(L, 0, z + 6, 0.24); army(wuSpear, L, -11, 16, P, t); army(dongSpear, L, 0, -20, 0, t); army(dongCav2, L, 18, -22, -0.2, t);
+  if (t > LT(11) + 2.6) shake(0.015, t); });
 shot(LT(12), LT(13), "duong", "day", "golden_epic", (u, t, L) => { place(tkFoot, L, 0, 0, P); tkFoot.resetPose(); tkFoot.applyMeleeStrike(clamp(u * 1.25)); tkFoot.setFace("angry"); scarfOn(tkFoot); flutter(t, 0.8);
   place(huaxiong, L, 0, -1.7, 0); huaxiong.resetPose(); huaxiong.hatGroup.visible = true; if (u < 0.45) { huaxiong.applyParry(0.6); huaxiong.setFace("angry"); } else { huaxiong.applyKnockdown(easeOut(clamp((u - 0.45) / 0.35))); huaxiong.setFace("shock"); }
   army(dongSpear, L, 0, -14, 0, t); army(wuSpear, L, 0, 12, P, t);
-  if (u > 0.42 && u < 0.62) { spark.visible = true; spark.position.set(L.x, 1.6, -0.95); spark.scale.setScalar(0.5 + (u - 0.42) * 3); flash((0.62 - u) * 4); shake(0.06, t); }
-  cam(L, [6.2, 1.15, -0.95], [0, 1.3, -0.85], [5.6, 1.2, -0.7], [0, 1.3, -0.85], u, 44, 42, 0.08, t); });
-// L13a: and Quan Vũ? — alone in the empty camp
-shot(LT(13), LT(13) + 1.5, "doanh", "day", "bright", (u, t, L) => { place(guanyu, L, 0.4, 12, 0.3); guanyu.resetPose(); guanyu.headPivot.rotation.y = Math.sin(t * 3) * 0.6; guanyu.setFace("deadpan");
-  setBoard(1); qmark.visible = true; qmark.position.set(L.x + 0.4, 3.6 + Math.sin(t * 5) * 0.08, 12); qmark.scale.setScalar(1.3 * popK(t - LT(13) - 0.1));
-  cam(L, [3.8, 4.2, 19.5], [0.4, 1.5, 11.5], [3.2, 3.6, 18], [0.4, 1.6, 11.5], u, 46, 42, 0.04, t); });
-// L13b: the board again — Tôn Kiên ✓ added
-shot(LT(13) + 1.5, LT(14), "doanh", "day", "bright", (u, t, L) => { setBoard(u < 0.35 ? 1 : 2); updSteam(t);
-  const age = t - (LT(13) + 1.5) - 0.35 * (LT(14) - LT(13) - 1.5); if (age > 0 && age < 0.25) shake(0.035 * (1 - age / 0.25), t);
-  cam(L, [-0.5, 1.8, 11.9], [-2.6, 1.74, 5.2], [-0.8, 1.76, 10.8], [-2.6, 1.74, 5.2], u, 42, 40, 0, t); });
-// L14a: back to the warm cup — that's the novel
-shot(LT(14), LT(14) + 2.0, "doanh", "day", "ink_wash", (u, t, L) => { updSteam(t); flash((1 - clamp(u / 0.12)) * 0.8);
-  showTag("TIỂU THUYẾT", V(L.x + 0.3, 1.07, 6.18), 0.22, "#ef4444", popK(t - LT(14) - 0.75));
-  cam(L, [-0.5, 1.02, 4.85], [0.28, 0.98, 6.18], [-0.35, 1.0, 5.2], [0.28, 1.0, 6.18], u, 40, 36, 0.03, t); });
-// L14b: Tôn Kiên takes the cup — the head was his
-shot(LT(14) + 2.0, DUR + 0.5, "doanh", "day", "golden_epic", (u, t, L) => { setBoard(2); place(tkFoot, L, 0.2, 5.25, 0); tkFoot.resetPose(); tkFoot.setFace(u < 0.3 ? "deadpan" : "smirk"); scarfOn(tkFoot); flutter(t, 0.4); tkFoot.gear.right && (tkFoot.gear.right.visible = false);
+  if (u > 0.42 && u < 0.62) { spark.visible = true; spark.position.set(L.x, 1.6, -0.95); spark.scale.setScalar(0.5 + (u - 0.42) * 3); flash((0.62 - u) * 4); shake(0.06, t); } });
+const TB2 = LT(13) + 1.5 + 0.35 * (LT(14) - LT(13) - 1.5);
+shot(LT(13), LT(14), "doanh", "day", "bright", (u, t, L) => { updSteam(t); GUARDS.forEach((a) => a.update(t));
+  place(guanyu, L, 1.4, 8.8, 0.3); guanyu.resetPose(); guanyu.headPivot.rotation.y = Math.sin(t * 3) * 0.6; guanyu.setFace("deadpan");
+  if (t < LT(13) + 1.8) { qmark.visible = true; qmark.position.set(L.x + 1.4, 3.5 + Math.sin(t * 5) * 0.08, 8.8); qmark.scale.setScalar(1.3 * popK(t - LT(13) - 0.15)); }
+  setBoard(t < TB2 ? 1 : 2); const age = t - TB2; if (age > 0 && age < 0.25) shake(0.035 * (1 - age / 0.25), t); });
+
+// ===== SEGMENT F — the cup (ink) → Tôn Kiên takes it, pull back to the Big Hero =====
+shot(LT(14), LT(14) + 2.0, "doanh", "day", "ink_wash", (u, t, L) => { updSteam(t); flash((1 - clamp(u / 0.12)) * 0.8); setBoard(2);
+  showTag("TIỂU THUYẾT", V(L.x + 0.3, 1.07, 6.18), 0.22, "#ef4444", popK(t - LT(14) - 0.75)); });
+shot(LT(14) + 2.0, DUR + 0.5, "doanh", "day", "golden_epic", (u, t, L) => { setBoard(2); GUARDS.forEach((a) => a.update(t)); place(tkFoot, L, 0.2, 5.25, 0); tkFoot.resetPose(); tkFoot.setFace(u < 0.3 ? "deadpan" : "smirk"); scarfOn(tkFoot); flutter(t, 0.4); if (tkFoot.gear.right) tkFoot.gear.right.visible = false;
   const k1 = ease(clamp(u / 0.25)), k2 = ease(clamp((u - 0.25) / 0.25));
   tkFoot.setArms([-0.1, -0.24, 0.02], [-0.14, -0.48, 0.08], [0.14, lerp(-0.2, -0.02, k2), lerp(0.1, 0.16, k2)], [lerp(0.1, 0.06, k2), lerp(-0.4, 0.2, k2), lerp(0.42, 0.22, k2)]);
-  if (k1 > 0.98) { tkFoot.root.updateMatrixWorld(true); const hp = tkFoot.armR.hand.getWorldPosition(new THREE.Vector3()); CUP.position.set(hp.x - L.x, hp.y - 0.05, hp.z); updSteam(t, false); } else updSteam(t);
-  cam(L, [0.65, 1.55, 7.7], [0.2, 1.45, 5.4], [1.9, 2.4, 11.2], [-0.7, 1.5, 5.2], clamp(u * 1.25), 42, 46, 0.03, t); });
+  if (k1 > 0.98) { tkFoot.root.updateMatrixWorld(true); const hp = tkFoot.armR.hand.getWorldPosition(new THREE.Vector3()); CUP.position.set(hp.x - L.x, hp.y - 0.05, hp.z); updSteam(t, false); } else updSteam(t); });
+
+// ---------------------------------------------------------------- EPISODE CAMERA DIRECTOR (camDirector.js; transition codes from transitions-guide.md)
+const _FM = new THREE.Matrix4();
+const fLoc = (id) => () => _FM.makeTranslation(LOC[id].x, 0, 0);
+const capC = (id) => { SCARF.updateWorldMatrix(true, true); return SCARF.children[0].getWorldPosition(new THREE.Vector3()).sub(V(LOC[id].x, 0, 0)); };
+const SCARF_N = V(0, 0.45, 0.89).normalize();
+const scarfP = (id) => () => capC(id).addScaledVector(SCARF_N, 0.305 + 0.075), scarfL = (id) => () => capC(id);
+const hdL = (dx, dy, dz) => () => headTop(tkFoot).sub(V(LOC.luong.x, 0, 0)).add(V(dx, dy, dz));
+const zmRun = (dx, y, dz) => (t) => { const k = clamp((t - LT(8)) / 1.7); return V(lerp(1.6, 0.62, k) + dx, y, lerp(11, 2.72, k) + dz); };
+const zmDive = (e) => (t) => { const u = clamp((t - DIVE0) / (LT(9) - DIVE0)), p = zmFoot.root.position;
+  const trk = V(p.x - LOC.co.x + e, lerp(1.45, 0.42, clamp((u - 0.35) / 0.4)), p.z); return V(0.3, 1.75, 2.35).lerp(trk, ease(clamp(u / 0.3))); };
+const seg = (loc, o) => ({ path: makePath({ frame: fLoc(loc), ...o }) });
+const EPISODE_DIRECTOR = makeDirector([
+  // A0  flycam dive over the coalition avenue toward the Big Hero (Tỵ Thủy Quan) — hard cut at 2.35 s
+  seg("doanh", { t0: 0, t1: 2.35, ease: "in2", pos: [[0.8, 30, 52], [0.6, 19, 38], [0.7, 9.5, 24.5], [1.0, 4.6, 15.8]], look: [[0, 9, -48], [0, 7.5, -34], [0, 5, -14], [0, 3.6, -4]], fov: [56, 52, 48, 46], roll: [-0.07, -0.04, -0.02, 0] }),
+  // A1a 3/4 street-level hero: cup in the foreground, Quan Vũ striding in, the gate looming behind; tilt down onto his face
+  seg("doanh", { t0: 2.35, t1: LT(1), ease: "out2", pos: [[1.9, 0.6, 9.6], [1.0, 0.78, 8.3], [0.2, 1.05, 7.4]], look: [[0.6, 3.4, -8], [0.3, 2.3, -1], [0.4, 1.75, 4.4]], fov: [50, 46, 42], roll: [-0.05, -0.02, 0] }),
+  // A1b freeze + crash zoom ("Chỉ có một vấn đề")
+  seg("doanh", { t0: LT(1), t1: LT(1) + 1.35, drift: 0, ease: (u) => (u < 0.42 ? 0 : EASE.out(clamp((u - 0.42) / 0.18))), pos: [[0.2, 1.05, 7.4], [0.2, 1.05, 7.38]], look: [[0.4, 1.75, 4.4], [0.4, 1.76, 4.4]], fov: [42, 22] }),
+  // A1c R8 whip-zoom out onto the story board as the stamp lands
+  seg("doanh", { t0: LT(1) + 1.35, t1: LT(2), ease: "inout", pos: [[0.2, 1.05, 7.4], [0.0, 1.5, 8.5], [-0.35, 1.78, 9.1]], look: [[0.4, 1.75, 4.4], [-1.2, 1.76, 3.9], [-2.4, 1.75, 3.4]], fov: [22, 34, 40], roll: [0, 0.03, 0] }),
+  // B1a K7 → Dương Nhân: low hero on Tôn Kiên, drift to the kid
+  seg("duong", { t0: LT(2), t1: LT(2) + 3.0, pos: [[1.4, 0.45, 8.4], [1.6, 0.8, 7.9], [0.9, 1.15, 7.6], [0.4, 1.3, 7.5]], look: [[0, 1.95, 4], [0.02, 1.9, 4], [0.2, 1.6, 4.1], [0.3, 1.45, 4.1]], fov: [46, 44, 42, 40], roll: [0.05, 0.03, 0.01, 0] }),
+  // B1b K1 push into the red scarf until it fills the frame
+  seg("duong", { t0: LT(2) + 3.0, t1: LT(3), ease: "in2", drift: 0.3, pos: [[0.4, 1.3, 7.5], [0.22, 1.85, 5.9], scarfP("duong")], look: [[0.3, 1.45, 4.1], [0.12, 1.75, 4.05], scarfL("duong")], fov: [40, 40] }),
+  // B2a …and out of the same scarf one year earlier (Lương Đông)
+  seg("luong", { t0: LT(3), t1: LT(4), ease: "out2", drift: 0.5, pos: [scarfP("luong"), hdL(0.25, 0.1, 1.25), hdL(0.7, -0.15, 3.6), hdL(0.8, -0.2, 4.3)], look: [scarfL("luong"), hdL(0, -0.1, 0), hdL(0, -0.3, 0), hdL(0, -0.32, 0)], fov: [40, 42, 44, 44] }),
+  // B2b crane up to the routed field
+  seg("luong", { t0: LT(4), t1: LT(5), pos: [hdL(0.8, -0.2, 4.3), [3, 6, 13], [5.5, 13, 24], [6, 17, 31]], look: [hdL(0, -0.32, 0), [0, 0.6, 3], [0, 0, 5.5], [0, 0, 6.2]], fov: [44, 48, 50, 50], roll: [0, 0.02, 0.04, 0.04] }),
+  // C1 R9 tracking in Tôn Kiên's frame: at the lens → round to his left flank (cavalry and leader on his tail)
+  { path: makePath({ t0: LT(5), t1: LT(6), frame: (t) => _FM.makeTranslation(LOC.luong.x, 0, zChase(t)),
+      pos: [[-1.0, 1.9, 6.8], [-2.6, 2.1, 5.9], [-4.2, 2.2, 3.8], [-5.1, 2.15, 2.3], [-5.4, 2.1, 1.6]], look: [[0, 1.9, 0], [0.15, 1.9, 0], [0.4, 1.9, 0], [0.7, 1.9, 0], [0.9, 1.9, 0]], fov: [48, 46, 44, 42], roll: [0.03, 0.02, 0.02, 0.03] }) },
+  // C2 locked side tracking for the hand-over
+  { path: makePath({ t0: LT(6), t1: LT(7), ease: "linear", frame: (t) => _FM.makeTranslation(LOC.luong.x, 0, zChase(t)),
+      pos: [[-5.4, 2.1, 1.6], [-5.3, 2.05, 1.4], [-5.2, 2.0, 1.2]], look: [[0.9, 1.9, 0], [0.9, 1.9, 0.05], [0.9, 1.9, 0.1]], fov: [42, 42], roll: [0.03, 0.03] }) },
+  // C3 crane up to top-down: the cavalry forks after the red scarf
+  { path: makePath({ t0: LT(7), t1: LT(7) + 2.4, frame: (t) => _FM.makeTranslation(LOC.luong.x, 0, zChase(t)),
+      pos: [[-5.2, 2.0, 1.2], [-5.5, 7, 7], [-3, 18, 13], [-1.5, 30, 16]], look: [[0.9, 1.9, 0.1], [0, 1.2, 3], [-1.2, 0.3, 5], [-1.5, 0, 6]], fov: [42, 46, 50, 52], roll: [0.03, 0, 0, 0] }) },
+  // D1 K7 → the pillar: track Tổ Mậu's run, arc round as he hangs the scarf, drop into the grass, rise and orbit the rings, descend behind the pillar
+  seg("co", { t0: LT(8), t1: HANG0, ease: "linear", pos: [zmRun(2.0, 2.0, 5.0), zmRun(2.4, 1.8, 3.5)], look: [zmRun(-0.3, 1.35, -2.4), zmRun(-0.27, 1.6, -0.12)], fov: [46, 44] }),
+  seg("co", { t0: HANG0, t1: DIVE0, pos: [[3.0, 1.8, 6.2], [3.7, 1.75, 3.0], [3.3, 1.7, 0.7]], look: [[0.35, 1.6, 2.6], [0.3, 1.7, 2.4], [0.3, 1.75, 2.35]], fov: [44, 42] }),
+  seg("co", { t0: DIVE0, t1: LT(9), pos: [[3.3, 1.7, 0.7], [3.9, 1.25, 2.9], [4.3, 0.75, 5.2]], look: [zmDive(0), zmDive(0.001)], fov: [42, 46, 46], roll: [0, 0.03, 0.04] }),
+  seg("co", { t0: LT(9), t1: RING1, pos: [[4.3, 0.75, 5.2], [5.5, 2.5, 10.0], [7.0, 6.5, 12.5], [10.2, 7.5, 9.6], [11.5, 7.5, 4.8]], look: [zmDive(0), [0.9, 0.7, 3.2], [0.1, 0.6, 2.2], [0.02, 0.6, 2.1], [0.03, 0.6, 2.1]], fov: [46, 48, 48], roll: [0.02, 0, 0] }),
+  seg("co", { t0: RING1, t1: LT(10), pos: [[11.5, 7.5, 4.8], [9.6, 6.2, 5.2], [7.6, 5.1, 5.4], [6.4, 4.6, 5.4]], look: [[0.03, 0.6, 2.1], [0.1, 0.9, 2.8], [0.2, 1.05, 3.2], [0.2, 1.1, 3.4]], fov: [48, 47, 46, 46] }),
+  // E1 K7 → Dương Nhân: crane down over both armies into a hoof-level R9 tracking shot on the charge (in Tôn Kiên's frame)
+  { path: makePath({ t0: LT(11), t1: LT(12), frame: (t) => _FM.makeTranslation(LOC.duong.x, 0, zCharge(t)),
+      pos: [[1.2, 12, -15], [1.5, 7, -11.5], [1.8, 3, -8], [1.9, 1.25, -6.6], [1.6, 1.35, -5.6]], look: [[0, 0.5, 1], [0, 1.0, 0.5], [0, 1.6, 0], [0, 2.0, 0], [0.02, 2.1, 0]], fov: [50, 49, 47, 46, 48], roll: [0, 0, 0.02, 0.04, 0.04] }) },
+  // E2 the strike: behind Hoa Hùng's shoulder (parry) → hard cut side-on (knockdown + spark)
+  seg("duong", { t0: LT(12), t1: LT(12) + 0.75, pos: [[-1.9, 1.35, -5.6], [-1.7, 1.35, -5.3]], look: [[0.25, 1.45, 0], [0.3, 1.5, 0]], fov: [42, 40], roll: [-0.04, -0.04] }),
+  seg("duong", { t0: LT(12) + 0.75, t1: LT(13), pos: [[6.2, 1.15, -0.95], [5.6, 1.2, -0.7]], look: [[0, 1.3, -0.85], [0, 1.3, -0.8]], fov: [44, 42], roll: [0.05, 0.05] }),
+  // E3 K4 banner wipe → the empty camp: Quan Vũ alone, glide into the board (R8) as Tôn Kiên ✓ is added
+  seg("doanh", { t0: LT(13), t1: LT(14), pos: [[4.4, 4.0, 16.8], [1.2, 2.8, 14.2], [-0.6, 2.0, 11.0], [-0.35, 1.78, 9.1]], look: [[1.4, 1.6, 8.8], [-0.4, 1.65, 6.8], [-2.1, 1.74, 4.0], [-2.4, 1.75, 3.4]], fov: [46, 44, 41, 40] }),
+  // F1 K7 → the warm cup in ink, the Big Hero soft behind it
+  seg("doanh", { t0: LT(14), t1: LT(14) + 2.0, drift: 0, pos: [[0.08, 1.01, 7.3], [0.08, 1.01, 7.29]], look: [[0.28, 0.99, 6.18], [0.28, 0.99, 6.18001]], fov: [38, 38], roll: [0.02, 0.02] }),
+  // F2 Tôn Kiên takes the cup; crane back and up to reveal Tỵ Thủy Quan again
+  seg("doanh", { t0: LT(14) + 2.0, t1: DUR + 0.5, pos: [[0.65, 1.55, 7.7], [1.2, 2.2, 9.6], [2.2, 4.0, 14.5]], look: [[0.2, 1.45, 5.4], [0, 2.2, 0], [-0.3, 4.5, -20]], fov: [42, 46, 52], roll: [0.02, 0.01, 0] }),
+]);
+
+// K4 foreground wipe: a Wu war banner sweeps across the lens (attached to the camera); the set switches at full cover
+const wipeTex = (() => { const c = document.createElement("canvas"); c.width = 640; c.height = 540; const x = c.getContext("2d");
+  const g = x.createLinearGradient(0, 0, 640, 0); g.addColorStop(0, "#5c0f0c"); g.addColorStop(0.5, "#a3201a"); g.addColorStop(1, "#6e130f"); x.fillStyle = g; x.fillRect(0, 0, 640, 540);
+  for (let i = 0; i < 7; i++) { x.fillStyle = `rgba(0,0,0,${0.08 + (i % 2) * 0.06})`; x.fillRect(i * 92 + 30, 0, 26, 540); }
+  x.fillStyle = "#2a1a10"; x.fillRect(0, 0, 34, 540); x.fillStyle = "#facc15"; x.font = "900 40px Nunito, DejaVu Sans, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("TÔN", 330, 273); x.strokeStyle = "#facc15"; x.lineWidth = 5; x.strokeRect(285, 240, 90, 66);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const WIPE = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.42), new THREE.MeshBasicMaterial({ map: wipeTex, transparent: true, opacity: 1, depthTest: false, depthWrite: false, fog: false, toneMapped: false }));
+WIPE.renderOrder = 50; WIPE.position.set(0, 0, -0.3); camera.add(WIPE); WIPE.visible = false;
+const WIPE_T = LT(13);
+const updWipe = (t) => { const k = (t - (WIPE_T - 0.15)) / 0.3; WIPE.visible = k > 0 && k < 1; WIPE.position.x = 0.45 - 0.9 * k; WIPE.rotation.z = 0.06; };
 
 // ---------------------------------------------------------------- per-frame
 function setTime(t) {
@@ -378,7 +484,7 @@ function setTime(t) {
   HORSES.forEach((h) => { h.root.visible = false; h.shadow.visible = false; h.stand(); });
   ARMIES.forEach((a) => (a.group.visible = false)); ring1.group.visible = false; ring2.group.visible = false;
   dust.obj.visible = false; sign190.visible = false; sign191.visible = false; HELM.visible = false; marker.visible = false; tag.visible = false; qmark.visible = false; spark.visible = false; SCARF.visible = false; scene.add(SCARF);
-  CUP.position.copy(CUP_HOME); setBoard(0); elFlash.style.background = "rgba(0,0,0,0)"; camera.up.set(0, 1, 0); DRIFT = 1;
+  CUP.position.copy(CUP_HOME); setBoard(0); elFlash.style.background = "rgba(0,0,0,0)"; camera.up.set(0, 1, 0); DRIFT = 1; SHAKE = 0; MARKER_AUTO = 0;
   // look + lighting
   const LK = applyLook(s.look, { renderer, grade, bloom }), Pt = TIME_PRESETS[s.time] || TIME_PRESETS.day, sk = (LK.sky && LK.sky[s.time]) || SKY[s.time] || SKY.day;
   PAL.skyTop.set(sk[0]); PAL.horizon.set(sk[1]); sky.material.uniforms.uCl.value = 1; sky.position.set(L.x, 0, 0); sky.visible = true;
@@ -386,17 +492,24 @@ function setTime(t) {
   sunDir.set(...Pt.sunOff).normalize(); sun.color.setHex(Pt.sun); if (LK.sunTint) sun.color.lerp(new THREE.Color(LK.sunTint), 0.5); sun.intensity = Pt.sunI * LK.sunMul * (s.time === "overcast" ? 1.5 : 1);
   hemi.color.setHex(Pt.hemiSky); hemi.groundColor.setHex(Pt.hemiGnd).lerp(hemi.color, 0.5); hemi.intensity = Pt.hemiI * 2.3 * LK.hemiMul;
   s.fn(u, t, L);
+  const dir = window.__dbgCam ? null : EPISODE_DIRECTOR.evaluate(t);
+  if (dir) { camera.position.copy(dir.pos); camera.up.set(0, 1, 0); camera.lookAt(dir.look); if (dir.roll) camera.rotateZ(dir.roll); camera.fov = dir.fov; }
+  if (window.__dbgCam) { camera.position.set(...window.__dbgCam.pos); camera.up.set(0, 1, 0); camera.lookAt(...window.__dbgCam.look); camera.fov = window.__dbgCam.fov || 46; }
+  if (SHAKE > 0) { camera.position.x += Math.sin(t * 53) * SHAKE; camera.position.y += Math.sin(t * 61 + 1) * SHAKE; }
+  updWipe(t);
   camera.aspect = W / H; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd); const focus = camera.position.clone().addScaledVector(fwd, 14); focus.y = 0;
   sun.position.copy(focus).addScaledVector(sunDir, 90); sun.target.position.copy(focus); sun.target.updateMatrixWorld();
   scene.fog.near = Math.max(scene.fog.near, 24); scene.fog.far = Math.max(scene.fog.far, 120);
+  if (L === LOC.doanh) { scene.fog.near = Math.max(scene.fog.near, 75); scene.fog.far = Math.max(scene.fog.far, 360); }
+  if (MARKER_AUTO) { SCARF.updateWorldMatrix(true, false); const dd = camera.position.distanceTo(SCARF.getWorldPosition(new THREE.Vector3())); showMarker(t, clamp(dd * 0.085, 0.55, 2.0), MARKER_AUTO); }
   if (L.update) L.update(t, camera);
   if (dust.obj.visible) dust.update(t);
   scene.updateMatrixWorld(); grade.uniforms.uTime.value = t;
   updateCaptions(t);
   composer.render();
 }
-window.__fontsReady = document.fonts.load('900 64px "Nunito"', "Hoa Hùng Tôn Kiên ẩ ố ư").then(() => document.fonts.ready).then(() => { marker.material.map = drawMarker(); marker.material.needsUpdate = true; sign190.material.map = labelTex("190 · LƯƠNG ĐÔNG", { fg: "#fde68a", w: 2048, h: 512, size: 300 }); sign191.material.map = labelTex("191 · DƯƠNG NHÂN", { fg: "#fde68a", w: 2048, h: 512, size: 300 }); Object.keys(BOARD_TEX).forEach((k) => delete BOARD_TEX[k]); for (const k in TEXC) delete TEXC[k]; });
+window.__fontsReady = document.fonts.load('900 64px "Nunito"', "Hoa Hùng Tôn Kiên ẩ ố ư").then(() => document.fonts.ready).then(() => { marker.material.map = drawMarker(); marker.material.needsUpdate = true; sign190.material.map = labelTex("190 · LƯƠNG ĐÔNG", { fg: "#fde68a", w: 2048, h: 512, size: 300 }); sign191.material.map = labelTex("191 · DƯƠNG NHÂN", { fg: "#fde68a", w: 2048, h: 512, size: 300 }); PLAQUE_M.map = plaqueTex(); PLAQUE_M.needsUpdate = true; Object.keys(BOARD_TEX).forEach((k) => delete BOARD_TEX[k]); for (const k in TEXC) delete TEXC[k]; });
 window.DirectorTimeline = { setTime, duration: DUR, fps: FPS, totalFrames: Math.ceil(DUR * FPS), setPlateMode(v) { PLATE = !!v; }, shots: SH.map((s) => [s.t0, s.t1, s.loc]) };
 
 // ---------------------------------------------------------------- cover frames (packaging): window.cover(k, text)
@@ -404,8 +517,8 @@ const elCover = document.getElementById("cover"), elX = document.getElementById(
 window.cover = (k, text) => {
   elX.style.display = "none";
   if (k === 0) { // Quan Vũ with the red X — "not X" reversal
-    setTime(2.3); HELM.visible = false; const L = LOC.doanh; place(guanyu, L, 0.45, 9.8, P); guanyu.resetPose(); guanyu.setFace("cold_glare");
-    camera.fov = 40; camera.position.set(L.x + 0.6, 2.0, 6.6); camera.lookAt(L.x + 0.45, 1.55, 9.8); elX.style.display = "block"; elX.style.top = "62%";
+    setTime(4.0); HELM.visible = false; const L = LOC.doanh; place(guanyu, L, 0.4, 3.6, 0); guanyu.resetPose(); guanyu.setFace("cold_glare");
+    camera.fov = 44; camera.position.set(L.x + 0.9, 1.15, 8.0); camera.up.set(0, 1, 0); camera.lookAt(L.x + 0.3, 2.6, 0); elX.style.display = "block"; elX.style.top = "62%";
   } else if (k === 1) { // a log in a red headscarf, surrounded by cavalry
     setTime(LT(10) + 2.0); const L = LOC.co; tag.visible = false; marker.visible = false; camera.fov = 46; camera.position.set(L.x - 2.2, 4.4, 9.5); camera.lookAt(L.x, 1.3, 2.2);
     showMarker(0, 0.9);
