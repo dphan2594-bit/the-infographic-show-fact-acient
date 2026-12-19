@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ai chém Hoa Hùng</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #0c101c; }
+    #app { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+    canvas { display: block; width: 100%; height: 100%; }
+    #vignette {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 80% 72% at 50% 46%, rgba(0,0,0,0) 55%, rgba(8,6,14,0.22) 100%);
+    }
+    #flash { position: absolute; inset: 0; pointer-events: none; background: rgba(255, 220, 160, 0); }
+    #hud-tag {
+      position: absolute; left: 4vw; top: 3.2vh; display: none; pointer-events: none;
+      background: rgba(12, 18, 32, 0.85); border: 0.45vw solid #f59e0b; border-radius: 1.8vw;
+      padding: 1.1vw 2.6vw; color: #fef3c7;
+      font-family: "DejaVu Sans", "Liberation Sans", sans-serif;
+      font-size: 2.8vw; font-weight: 900; letter-spacing: 0.18vw; text-transform: uppercase;
+      box-shadow: 0 0 3vw rgba(245,158,11,0.38);
+    }
+    #quote-card {
+      position: absolute; left: 7%; right: 7%; top: 15%; display: none; pointer-events: none;
+      background: rgba(12, 16, 28, 0.90); border-left: 1.1vw solid #ef4444; border-radius: 1.8vw;
+      padding: 2.6vw 3.3vw; color: #f8fafc;
+      font-family: "DejaVu Sans", "Liberation Sans", sans-serif;
+      box-shadow: 0 2vw 5vw rgba(0,0,0,0.65);
+    }
+    #quote-card .q-text { font-size: 3.5vw; font-weight: 800; line-height: 1.32; color: #fde68a; }
+    #quote-card .q-src { font-size: 2.4vw; font-weight: 700; color: #94a3b8; margin-top: 1.1vw; text-transform: uppercase; letter-spacing: 0.15vw; }
+    #bubble {
+      position: absolute; display: none; pointer-events: none;
+      width: 11.5vw; height: 11.5vw; border-radius: 50%;
+      background: #fff8e8; border: 0.9vw solid #2a1612;
+      color: #dc2626; font-family: "DejaVu Sans", "Liberation Sans", sans-serif;
+      font-size: 7.4vw; font-weight: 900;
+      align-items: center; justify-content: center;
+      box-shadow: 0 1.5vw 3.3vw rgba(0,0,0,0.5);
+      transform: translate(-50%, -50%);
+    }
+    #cover { position: absolute; left: 0; right: 0; top: 7%; display: none; justify-content: center; text-align: center; pointer-events: none;
+      font-family: "Nunito", "DejaVu Sans", sans-serif; font-weight: 900; font-size: 13.5vw; line-height: 1.0; color: #ffd21f; letter-spacing: -0.02em; }
+    #cover span { -webkit-text-stroke: 2.4vw #0b0b0d; paint-order: stroke fill; text-shadow: 0 1.2vw 0 #0b0b0d, 0 2vw 4vw rgba(0,0,0,0.6); }
+    #cover em { font-style: normal; color: #ffffff; }
+    #xmark { position: absolute; left: 50%; top: 52%; width: 58vw; height: 58vw; transform: translate(-50%, -50%); display: none; pointer-events: none; }
+    #captions {
+      position: absolute; left: 0; right: 0; top: 66.5%;   /* measured: caption centre at ~70% of frame height */
+      display: flex; justify-content: center; pointer-events: none; text-align: center;
+      padding: 0 5%;
+      font-family: "Nunito", "DejaVu Sans", sans-serif;
+      font-size: 8vw; line-height: 1.05; font-weight: 900;   /* measured: cap line ~3-4.5% of frame height */
+      color: #ffffff; letter-spacing: -0.02em;
+    }
+    #captions span {
+      display: inline-block; white-space: nowrap; transform-origin: 50% 60%;
+      -webkit-text-stroke: 1.5vw #0b0b0d;
+      paint-order: stroke fill;
+      text-shadow: 0 0.75vw 0 #0b0b0d, 0 1.2vw 2vw rgba(0,0,0,0.55);
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div id="vignette"></div>
+    <div id="flash"></div>
+    
+    
+    <div id="bubble">!</div>
+    <div id="captions"></div>
+    <div id="cover"></div>
+    <svg id="xmark" viewBox="0 0 100 100"><path d="M12 12 L88 88 M88 12 L12 88" stroke="#0b0b0d" stroke-width="17" stroke-linecap="round"/><path d="M12 12 L88 88 M88 12 L12 88" stroke="#e11d1d" stroke-width="10" stroke-linecap="round"/></svg>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
