@@ -6,6 +6,7 @@
   "license": "UNLICENSED",
   "private": true,
   "dependencies": {
+    "@fontsource/baloo-2": "^6.0.0",
     "@remotion/cli": "4.0.497",
     "@remotion/media-parser": "^4.0.497",
     "@remotion/tailwind-v4": "4.0.497",
