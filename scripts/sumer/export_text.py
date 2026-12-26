@@ -73,7 +73,7 @@ ACTS = [("HOOK", ("s01", "s02")), ("THIẾT LẬP", ("s03", "s04", "s05")), ("C�
         ("CAO TRÀO", ("s10", "s11", "s12", "s13")), ("KẾT MỞ", ("s14", "s15"))]
 
 UPLOAD = """TIÊU ĐỀ
-Thứ Người Sumer Sợ Nhất Không Phải Quân Thù
+Càng tưới, Sumer càng mất mùa
 
 MÔ TẢ (dán thẳng)
 Người Sumer đào kênh dẫn nước, và chính dòng nước đó mang muối vào ruộng. Theo sổ sách đất sét, thu hoạch lúa mạch mất gần hai phần ba. Muối có làm sập cả Sumer không? Giới nghiên cứu vẫn còn cãi nhau.
@@ -105,7 +105,7 @@ CERTAINTY = """[VỮNG]
   Đây là lượng muối đi VÀO, chưa trừ phần bị rửa trôi. Độ mặn lấy theo số đo năm 1955 vì không có số đo thời Sumer. Trên hình có ghi là ước tính.
 
 [CÁCH NÓI]
-- "Sợ nhất" trong tiêu đề là lối nói gợi tò mò, không dựa trên văn bản nào nói người Sumer sợ muối nhất.
+- "Càng tưới càng mất mùa" nói gọn cơ chế nhiễm mặn. Phần muối góp vào chuyện mất mùa thật ở Sumer còn bàn cãi.
 - Mặn ở đồng bằng sông Cửu Long đến từ nước biển, khác cơ chế ở Sumer. Lời thoại nói rõ "bằng một con đường khác"."""
 
 SOURCES = """Mình đọc các nguồn này qua phần trích và tóm tắt khi tra cứu, chưa đọc trọn bản gốc. Nên mở lại bài gốc trước khi tranh luận với người xem.

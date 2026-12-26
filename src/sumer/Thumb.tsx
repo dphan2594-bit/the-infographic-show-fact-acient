@@ -24,7 +24,9 @@ const Grip: React.FC<{ x: number; flip?: boolean }> = ({ x, flip }) => (
   </g>
 );
 
-export const Thumb: React.FC = () => (
+export type ThumbProps = { top: string; topSize: number; bottom: string; bottomSize: number };
+
+export const Thumb: React.FC<ThumbProps> = ({ top, topSize, bottom, bottomSize }) => (
   <AbsoluteFill>
     <svg viewBox="0 0 1080 1920" width="100%" height="100%">
       <Bg
@@ -57,11 +59,11 @@ export const Thumb: React.FC = () => (
       <path d="M-20 1700H1100V1734Q820 1758 540 1736T-20 1734Z" fill="#8E3F85" />
       <Tablet x={540} y={1370} w={900} h={470} r={-1.5}>
         <Cuneiform x={-370} y={-192} w={740} s={1.1} c="#C2713F" seed={2} />
-        <Carved x={0} y={-8} size={150}>
-          NÓ Ở TRONG
+        <Carved x={0} y={-8} size={topSize}>
+          {top}
         </Carved>
-        <Carved x={0} y={150} size={136} c="#C21E3A">
-          BẾP NHÀ BẠN
+        <Carved x={0} y={150} size={bottomSize} c="#C21E3A">
+          {bottom}
         </Carved>
       </Tablet>
       {range(17).map((i) => (
