@@ -198,8 +198,14 @@ Short dọc 53,9 giây "Vua chờ lăng, thợ nghỉ ủ bia", cùng cách làm
 `src/ubia/`, tiếng ở `scripts/ubia/`, phần tổng hợp tiếng và trộn dùng chung `scripts/sumer/`.
 Điểm cắt của cả hình lẫn tiếng nằm trong `src/ubia/cuts.json`.
 
+- `anim.ts`: đường tăng giảm tốc, lò xo, độ trễ của tóc và váy, nhịp nhún theo nhạc
+- `stage.tsx`: máy quay nhiều tầng sâu, các kiểu mở cảnh, hạt bắn
+- `world.tsx`: kho bối cảnh (trời, núi, sông Nile, làng, đền, tường chạm chữ), lớp nào cũng tự nhúc nhích
+- `scenes/`: 25 cảnh; `Video.tsx`: bảng `JOIN`, mỗi chỗ đổi cảnh là một vật ở cảnh trước biến thành cảnh sau
+
 ```console
-npx remotion render UBia out/u-bia.mp4 --image-format=png --pixel-format=yuv420p --color-space=bt709 --crf=15
+npx remotion render UBia out/xem.mp4                                             # xem nhanh, 30 hình/giây
+python3 scripts/ubia/render.py out/tam out/audio/soundtrack.wav out/u-bia.mp4    # bản giao, 60 hình/giây có nhoè chuyển động
 npx remotion still UBiaThumb out/u-bia-bia-1.png --props='{"cover":"bia"}'    # bia, vua, da
 python3 scripts/ubia/export_text.py out
 

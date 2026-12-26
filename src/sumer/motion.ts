@@ -64,7 +64,7 @@ export const lerpColor = (a: string, b: string, p: number) => interpolateColors(
 
 /** Chớp mắt: 1 = mở, ~0.08 = nhắm. Mỗi seed chớp lệch nhịp nhau. */
 export const blink = (t: number, seed = 0, every = 2.7) => {
-  const ph = (t + rnd(seed) * every) % every;
+  const ph = (((t + rnd(seed) * every) % every) + every) % every;
   const c = 0.09;
   return ph < c * 2 ? Math.max(0.08, Math.abs(ph - c) / c) : 1;
 };

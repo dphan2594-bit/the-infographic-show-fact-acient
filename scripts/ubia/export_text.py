@@ -22,18 +22,33 @@ def clock(s):
 
 
 PARTS = [("HOOK", 0, 2), ("THIẾT LẬP", 2, 8), ("CƠ CHẾ", 8, 15), ("CAO TRÀO", 15, 17), ("KẾT MỞ", 17, 19)]
+# mỗi cảnh: vào cảnh bằng gì, rồi thấy gì
 SCENES = dict(
-    brew="Thợ ôm vò bia, phiến đá ghi NGHỈ LÀM: Ủ BIA, bọt trào đúng chữ \"ủ bia\"",
-    boss="Quản đốc gật đầu, chép chữ đỏ Ủ BIA vào sổ", cliff="Công trường LĂNG NHÀ VUA, thợ cầm cốc chuồn trước mặt vua",
-    moon="Đêm trăng, thợ cạn cốc với Khonsu", gap="Hai bạn thợ nhìn chỗ trống của Khonsu", party="Khonsu mở tiệc, chữ đỏ NHÀ CÓ TIỆC",
-    scorpion="Bọ cạp chích, thợ nhảy dựng", wave="Quản đốc xua tay cho nghỉ, sổ thêm chữ BỌ CẠP",
-    slab="Phiến đá thật, biển NĂM 40 ĐỜI RAMSES II", crew="40 người thợ đứng thành hàng, 280 ngày",
-    tomb="Mặt cắt đường hầm lăng, thợ đục đá", ink="Cận cảnh chữ đỏ viết trên từng ngày", lazy="Thợ nằm võng, bong bóng LƯỜI?",
-    wait="Bàn tay chặn KHOAN!, kính lúp soi chữ đỏ", sick="Tường chữ ỐM, biển HƠN 100 LẦN", second="Bục số 2 còn là bóng đen",
-    chief="Sếp hiện ra: LÀM VIỆC RIÊNG CHO SẾP", shout="Quản đốc gọi vọng vào", stone="Thợ khiêng tảng đá GIAO TỚI: THƯ KÝ",
-    scribe="Thư ký Qenherkhepshef toát mồ hôi, chữ đỏ CHO THƯ KÝ", stack="Đá chất cao dần trên đầu thợ",
-    days="280 ô ngày tắt dần, còn 70 ô sáng", king="Vua chờ từ ngày sang đêm, XONG CHƯA?",
-    feast="Vò bia đội vào hội, CHO NGÀY LỄ?", you="Quay lại vò bia, phiến đá BẠN NGHỈ VÌ: để trống")
+    brew="Thợ ôm vò bia trong bếp, phiến đá ghi NGHỈ LÀM: Ủ BIA. Bọt trào đúng chữ \"ủ bia\" rồi dâng kín khung",
+    boss="Bọt tan ra đêm trăng. Quản đốc gật đầu, chép chữ đỏ Ủ BIA vào sổ",
+    cliff="Trăng loé thành mặt trời. Trước cổng LĂNG NHÀ VUA, thợ ném cuốc rồi nhảy vọt đi ngay trước mặt vua",
+    moon="Cú nhảy đi từ ngày sang đêm, đáp xuống quầy bia, cụng ly với Khonsu",
+    gap="Máy lao vào mặt trăng, ra bức tường nắng. Hai bạn thợ ngó dáng nét đứt của KHONSU",
+    party="Khonsu nhảy vào đúng dáng nét đứt, tiệc nổ ra sau lưng, chữ đỏ NHÀ CÓ TIỆC",
+    scorpion="Bọ cạp khổng lồ bò ngang ống kính, kéo theo sa mạc. Con nhỏ chích một phát, thợ vọt lên trời",
+    wave="Máy hất ngược qua tầng mây, thợ văng lên tận sau lưng quản đốc. Sổ thêm chữ BỌ CẠP",
+    slab="Cuốn sổ bay lên, lật thành phiến đá trong bảo tàng, biển NĂM 40 ĐỜI RAMSES II, khoảng 1250 TCN",
+    crew="Nắng loang sau phiến đá, 40 thợ mọc lên đỡ lấy, số chạy tới 280 NGÀY",
+    tomb="Máy chui xuống đất. Đường hầm dài ra theo từng nhát cuốc, phòng mộ mở, xác ướp hé mắt",
+    ink="Cả đường hầm co lại thành giọt mực đỏ trên đầu cọ. Tay viết ba lý do lên ba ngày",
+    lazy="Nét cọ rạch đôi trang giấy, vệt mực căng thành dây võng. Thợ rơi vào võng, bong bóng LƯỜI?",
+    wait="Bàn tay đập vào ống kính: KHOAN! Kính lúp soi từng chữ đỏ",
+    sick="Máy chui qua mặt kính lúp: tường chữ ỐM, biển chạy tới HƠN 100 LẦN, một cái hắt hơi thổi bay sạch chữ",
+    second="Màn khép rồi mở. Bục số 1 là ỐM, bục số 2 còn là bóng đen",
+    chief="Bóng đen nhảy thẳng ra ống kính, hiện nguyên hình ông sếp: LÀM VIỆC RIÊNG CHO SẾP",
+    shout="Máy lia qua cột đá sang đêm. Quản đốc gọi, mỗi chữ cánh cửa rung một cái",
+    stone="Cửa bật mở, máy chui qua cửa. Thợ khiêng tảng đá GIAO TỚI: THƯ KÝ",
+    scribe="Tảng đá ném kín ống kính, rơi rầm xuống bàn thư ký Qenherkhepshef. Chữ đỏ CHO THƯ KÝ bị khoanh lại",
+    stack="Bức tường đổ ra sau thành trời nắng. Đá chất từng tảng trên đầu thợ rồi bật tung",
+    days="Đá vỡ thành 280 ô, bay vào tường, lật đỏ dần, còn 70 ô vàng",
+    king="Ô lịch rơi xuống chân vua. Ngày đêm chạy vèo, cây cọ mọc cao, nhện giăng cửa lăng, XONG CHƯA?",
+    feast="Mặt trời nở thành đền lễ hội, thợ nâng vò bia. Nhà nghiên cứu đoán: CHO NGÀY LỄ?",
+    you="Vò bia hạ xuống đúng cái bếp mở đầu. Phiến đá BẠN NGHỈ VÌ: để trống, rồi lật về câu đầu video")
 
 
 def main(out):
