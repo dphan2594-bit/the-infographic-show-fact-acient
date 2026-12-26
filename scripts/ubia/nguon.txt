@@ -1,0 +1,42 @@
+========================================
+CHỖ NÀO THẬT, CHỖ NÀO DỰNG
+========================================
+[CHẮC] theo hồ sơ hiện vật EA5634 của Bảo tàng Anh
+- Phiến đá ghi năm 40 đời Ramses II, khoảng 1250 TCN: 40 người thợ, 280 ngày, chỉ khoảng 70 ngày trông như làm đủ công.
+- Ngày viết mực đen, lý do nghỉ viết mực đỏ ở trên.
+- Ốm là lý do nhiều nhất, hơn một trăm lần. Có cả bọ cạp chích.
+- Lý do thứ nhì là đi làm việc riêng cho cấp trên. Không cấm, miễn là vừa phải.
+- Có mục ủ bia, có mục khiêng đá cho thư ký, có người đi uống với Khonsu.
+- Tên thư ký Qenherkhepshef xuất hiện trong một dòng mực đỏ.
+
+[KHÁ CHẮC]
+- Khonsu nghỉ vì tiệc nhà mình. Lấy từ bản chép lại trên mạng, chưa đối chiếu được với bản công bố gốc.
+
+[ĐOÁN]
+- Ủ bia là để chuẩn bị ngày lễ. Đây là cách hiểu của nhà Ai Cập học Janssen, mình đọc qua bài thuật lại. Lời đọc nói rõ "Giới nghiên cứu đoán".
+
+[ĐÙA, DỰNG CHO VUI]
+- Quản đốc gật đầu, hai câu đối thoại, nhà vua đứng chờ, "Thôi, cái này thì cho nghỉ".
+- Thứ tự ba lý do đầu. Trong sổ chúng không nằm ở ba ngày liền nhau.
+- Ký hiệu ngoằn ngoèo trên phiến đá là trang trí, không phải chữ Ai Cập thật.
+
+========================================
+NGUỒN
+========================================
+Máy mình không mở được trọn các trang này, chỉ đọc qua phần trích khi tra cứu. Nên mở lại trang Bảo tàng Anh trước khi đăng.
+
+- Bảo tàng Anh, EA5634
+  https://www.britishmuseum.org/collection/object/Y_EA5634
+- Bản chép lại từng dòng trên phiến đá (người yêu cổ học làm)
+  https://xy2.org/lenka/BMabsenceostrakon.html
+- J. J. Janssen, Absence from Work by the Necropolis Workmen of Thebes, 1980
+  https://teachtorah.org/shemot/Janssen%20Article.pdf
+- Bài thuật lại Janssen về chuyện ủ bia và ngày lễ
+  https://note.com/ofuro_dojo/n/nd51b3cb0cfdf?hl=en
+
+========================================
+GHI CÔNG
+========================================
+- Giọng đọc: Supertonic 3, © 2026 Supertone Inc. (OpenRAIL-M, dùng thương mại được, cần ghi tên).
+- Phông chữ: Baloo 2 (SIL Open Font License).
+- Hình, nhạc, hiệu ứng: tự dựng bằng mã trong repo này.

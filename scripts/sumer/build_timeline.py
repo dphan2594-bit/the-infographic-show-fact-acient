@@ -13,10 +13,12 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import butter, resample_poly, sosfilt, sosfiltfilt
 
+import script_text
 from script_text import GAP_AFTER, LEAD_IN, LINES
 
 SR = 48000
 HERE = os.path.dirname(os.path.abspath(__file__))
+SPOKEN = getattr(script_text, "SPOKEN", {"Sumer": 2, "Babylon": 3})      # chữ nào đọc thành nhiều âm tiết
 OUT_JSON = os.path.join(HERE, "..", "..", "src", "sumer", "timeline.json")
 
 
@@ -79,7 +81,7 @@ def main(takes, voice_path):
         for c in chunks:
             k = 0
             for tok in c.split():
-                k += {"Sumer": 2, "Babylon": 3}.get(tok.strip(".,:?!"), 1)
+                k += SPOKEN.get(tok.strip(".,:?!“”"), 1)
             spans.append((c, w[i][1], w[min(i + k, len(w)) - 1][2]))
             i += k
         assert i == len(w), (lid, i, len(w))

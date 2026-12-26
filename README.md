@@ -192,6 +192,25 @@ Nhịp nhạc tự co giãn để cao trào rơi đúng phách 68; sửa lời n
 Ghi công khi đăng: giọng đọc Supertonic 3, © 2026 Supertone Inc. (OpenRAIL-M). Phông
 Baloo 2 theo giấy phép SIL OFL.
 
+## Short `UBia`
+
+Short dọc 53,9 giây "Vua chờ lăng, thợ nghỉ ủ bia", cùng cách làm với `SumerSalt`: hình ở
+`src/ubia/`, tiếng ở `scripts/ubia/`, phần tổng hợp tiếng và trộn dùng chung `scripts/sumer/`.
+Điểm cắt của cả hình lẫn tiếng nằm trong `src/ubia/cuts.json`.
+
+```console
+npx remotion render UBia out/u-bia.mp4 --image-format=png --pixel-format=yuv420p --color-space=bt709 --crf=15
+npx remotion still UBiaThumb out/u-bia-bia-1.png --props='{"cover":"bia"}'    # bia, vua, da
+python3 scripts/ubia/export_text.py out
+
+python3 scripts/ubia/run.py voice models/supertonic models/whisper-small s03   # đọc lại một câu
+python3 scripts/ubia/run.py timeline out/voice.wav
+python3 scripts/ubia/run.py mix out/voice.wav out/audio --render
+ffmpeg -y -i out/audio/soundtrack.wav -b:a 192k public/ubia/soundtrack.mp3
+```
+
+Bộ tiêu đề, mô tả, thẻ tag: `content/u-bia-dong-goi.txt`.
+
 ## Commands
 
 **Cài dependencies**
