@@ -92,11 +92,11 @@ export const Haze: React.FC<{ y: number; h: number; c: string; o?: number }> = (
 };
 
 /** Luồng sáng xiên, nhạt dần về cuối */
-export const Beam: React.FC<{ x: number; y: number; w0: number; w1: number; h: number; a?: number; c: string; o?: number }> = ({ x, y, w0, w1, h, a = 0, c, o = 0.3 }) => {
+export const Beam: React.FC<{ x: number; y: number; w0: number; w1: number; h: number; a?: number; c: string; o?: number; soft?: boolean }> = ({ x, y, w0, w1, h, a = 0, c, o = 0.3, soft }) => {
   const id = useId();
   return (
     <g transform={`translate(${x} ${y}) rotate(${a.toFixed(2)})`}>
-      <linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={c} stopOpacity={o} /><stop offset="1" stopColor={c} stopOpacity={0} /></linearGradient>
+      <linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={c} stopOpacity={soft ? 0 : o} />{soft ? <stop offset="0.34" stopColor={c} stopOpacity={o} /> : null}<stop offset="1" stopColor={c} stopOpacity={0} /></linearGradient>
       <path d={`M${-w0 / 2} 0H${w0 / 2}L${w1 / 2} ${h}H${-w1 / 2}Z`} fill={`url(#${id})`} />
     </g>
   );

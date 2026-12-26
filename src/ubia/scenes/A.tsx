@@ -48,7 +48,7 @@ export const Room: React.FC<{ t: number; o?: number }> = ({ t }) => {
         </g>
         <path d="M140 1340V560A400 400 0 0 1 940 560V1340" fill="none" stroke="#8C2F45" strokeWidth={74} /><path d="M140 1340V560A400 400 0 0 1 940 560V1340" fill="none" stroke="#FFC65C" strokeWidth={54} />
         <path d="M140 1340V560A400 400 0 0 1 940 560V1340" fill="none" stroke="#128E93" strokeWidth={34} strokeDasharray="46 22" /><path d="M140 1340V560A400 400 0 0 1 940 560V1340" fill="none" stroke="#FFF3D8" strokeWidth={9} strokeDasharray="18 50" strokeDashoffset={-14} />
-        <Beam x={540} y={900} w0={760} w1={1500} h={900} c="#FFE9A8" o={0.3 + 0.03 * wob(t, 0.3)} />
+        <Beam soft x={540} y={900} w0={760} w1={1500} h={900} c="#FFE9A8" o={0.3 + 0.03 * wob(t, 0.3)} />
       </P>
       {/* xà nhà, bó lúa, đèn treo */}
       <P d={0.62}>
@@ -69,18 +69,23 @@ export const Room: React.FC<{ t: number; o?: number }> = ({ t }) => {
   );
 };
 
+/** Viền nắng của cô ủ bia: ấm và đậm hơn trời ngoài cửa sổ để vai và má không chìm vào nền */
+const SUN = "#FFC27D";
+/** Bọt khí bay sau lưng, toả ra hai bên đầu để không đè lên mặt */
+const FIZZ = { n: 26, w: 780, h: 660, s: 1.35, c: "#FFB52E" };
+
 /** Cô ủ bia đứng sau vò, hai tay giơ phiến đá. T chạy liền từ cảnh cuối sang cảnh đầu nên video lặp không thấy vết nối */
 export const Hostess: React.FC<{ T: number; pose: (T: number) => FolkProps; foam?: number; sq?: number; jar?: { x: number; y: number; s: number; r?: number }; slab: { x: number; y: number; r: number; sx: number; h?: number }; children: React.ReactNode }> = ({
   T, pose, foam = 0.62, sq = 1, jar = { x: 540, y: 1500, s: 2.5 }, slab, children,
 }) => {
-  const fix: FolkProps = { t: T, seed: 3, skin: 0, hair: "bob", legs: false, sit: true, collar: K.teal, armL: null, armR: null, light: { side: 1, rim: "#FFF4C2" } };
+  const fix: FolkProps = { t: T, seed: 3, skin: 0, hair: "bob", legs: false, sit: true, collar: K.teal, armL: null, armR: null, light: { side: 1, rim: SUN } };
   const p = { ...fix, ...pose(T) };
   const hand = (k: 1 | -1): V2 => { const [x, y] = rot(k * (286 * Math.abs(slab.sx) + 18), 88, slab.r); return [slab.x + x, slab.y + y]; };
   return (
     <g>
       <Glow x={540} y={760} r={640} color="#FFF3B8" o={0.6} />
+      <Bubbles x={540} y={900} {...FIZZ} t={T + 3} />
       <Act {...fix} pose={pose} />
-      <Bubbles x={540} y={900} t={T + 3} n={14} w={420} h={560} s={1.25} />
       <Jar {...jar} sq={sq} t={T} foam={foam} />
       <g transform={`translate(${slab.x} ${slab.y}) rotate(${slab.r}) scale(${slab.sx.toFixed(4)} 1)`}><Slab x={0} y={0} w={600} h={slab.h ?? 320}>{children}</Slab></g>
       <FreeArm p={p} side={-1} to={hand(-1)} reach={300} bend={1.15} hand={64} />
@@ -601,33 +606,35 @@ export const You: React.FC<S> = ({ t, part }) => {
       headR: Math.sin((x / BEAT) * Math.PI + 0.5) * 3.4 - 5 * q, brow: -8, browY: -4 - 12 * q, mouth: q > 0.4 ? "smirk" : "smile", mouthS: 1.15, look: kv(x + TOTAL, [a, [0, 0.4]], [a + 0.4, [0, 0]], [out + 0.1, [0, 0]], [out + 0.36, [0, 0.1]]), shut: null,
     };
   };
-  const p: FolkProps = { t: T, seed: 3, skin: 0, hair: "bob", collar: K.teal, armL: null, armR: null, light: { side: 1, rim: "#FFF4C2" }, ...pose(T) };
+  const p: FolkProps = { t: T, seed: 3, skin: 0, hair: "bob", collar: K.teal, armL: null, armR: null, light: { side: 1, rim: lerpColor("#FFF4C2", SUN, H.body) }, ...pose(T) };
   const th = flip(t) * Math.PI, c = Math.cos(th), turn = Math.cos(H.slab * Math.PI);
   const S1 = { x: mix(420, 540, H.slab), y: mix(1225, 1210, H.slab) - 90 * Math.sin(H.slab * Math.PI) - 6 * hop(T - 0.05, BEAT).h, w: mix(700, 600, H.slab), h: mix(190, 320, H.slab), sx: H.slab < 1 ? Math.abs(turn) : Math.abs(c) };
   const hand = (k: 1 | -1): V2 => {
     const [x, y] = rot(k * (286 * S1.sx + 18), 88, -2), g = go(t, a - 0.02, 0.36);
     return [mix(540 + k * 124 * mix(1.4, 1.92, H.body), S1.x + x, g), mix(jar.y + 20, S1.y + y, g)];
   };
-  const tip = kv(t, [a + 0.2, [1300, 1180]], [a + 0.62, [720, 1296], E.b, -60], [v, [720, 1296]], [v + 0.16, [704, 1262]], [v + 0.34, [724, 1300]], [out - 0.1, [716, 1290]], [out + 0.02, [690, 1276]], [out + 0.3, [1500, 1240], E.i]);
+  /** bàn tay kẻ dòng để trống, rồi nhấp nhổm chờ ở cuối dòng */
+  const line = go(t, a + 0.5, 0.34);
+  const tip = kv(t, [a + 0.16, [1300, 1180]], [a + 0.5, [470, 1304], E.o, -60], [a + 0.84, [756, 1296]], [v + 0.06, [768, 1290]], [v + 0.22, [750, 1258]], [v + 0.4, [764, 1294]], [out - 0.1, [758, 1284]], [out + 0.02, [730, 1272]], [out + 0.3, [1500, 1240], E.i]);
   const [hx, hy] = rot(0, -196, 32);
   const back = <><Room t={T} /><P><Glow x={540} y={760} r={640} color="#FFF3B8" o={0.6} /></P></>;
   const front = (
     <P>
-      <Act t={T} seed={3} skin={0} hair="bob" collar={K.teal} armL={null} armR={null} legs={H.body < 0.9} sit={H.body >= 0.9} shadow={H.body < 0.5} light={{ side: 1, rim: "#FFF4C2" }} pose={pose} />
-      <Bubbles x={540} y={jar.y - 600 * H.body - 300 * (1 - H.body)} t={T + 3} n={14} w={420} h={560} s={1.25} />
+      <g opacity={H.body}><Bubbles x={540} y={jar.y - 600 * H.body - 300 * (1 - H.body)} {...FIZZ} t={T + 3} /></g>
+      <Act t={T} seed={3} skin={0} hair="bob" collar={K.teal} armL={null} armR={null} legs={H.body < 0.9} sit={H.body >= 0.9} shadow={H.body < 0.5} light={p.light} pose={pose} />
       <Jar {...jar} t={T} foam={mix(1, 0.62, H.jar)} sq={kf(t, [land - 0.02, 1], [land + 0.05, 0.9, E.o], [land + 0.18, 1.05], [land + 0.32, 1])} />
       <Spray x={540} y={960} t={t - land} n={18} v={1000} a0={-165} a1={-15} g={2800} r={20} c={["#FFFFFF", "#FFF0CE"]} life={0.65} spread={260} seed={4} />
       <g transform={`translate(${S1.x} ${S1.y}) rotate(-2) scale(${S1.sx.toFixed(4)} 1)`}>
         <Slab x={0} y={0} w={S1.w} h={S1.h}>
           {H.slab < 0.5 ? <Red x={0} y={44} size={104}>CHO NGÀY LỄ?</Red> : c < 0 ? <Hook /> : (
-            <><Txt x={0} y={-30} size={92} fill={K.ink}>BẠN NGHỈ VÌ:</Txt><path d={`M-214 102H${mix(-214, 214, go(t, a + 0.5, 0.4))}`} stroke={K.red} strokeWidth={13} strokeDasharray="30 22" strokeLinecap="round" opacity={0.6 + 0.4 * Math.sin(T * 9)} /></>
+            <><Txt x={-232} y={-34} size={106} fill={K.ink} anchor="start">BẠN NGHỈ</Txt><Txt x={-232} y={98} size={106} fill={K.ink} anchor="start">VÌ</Txt><path d={`M-74 96H${mix(-74, 214, line)}`} stroke={line > 0 ? K.red : "none"} strokeWidth={13} strokeDasharray="30 22" strokeLinecap="round" opacity={0.6 + 0.4 * Math.sin(T * 9)} /></>
           )}
         </Slab>
       </g>
       <FreeArm p={p} side={-1} to={hand(-1)} reach={300} bend={1.15 * go(t, a, 0.34)} hand={64} />
       <FreeArm p={p} side={1} to={hand(1)} reach={300} bend={1.15 * go(t, a, 0.34)} hand={-64} />
       {/* bàn tay người xem được mời cầm cọ */}
-      {t > a + 0.18 && t < out + 0.34 ? (
+      {t > a + 0.16 && t < out + 0.34 ? (
         <g>
           <Brush x={tip[0]} y={tip[1]} r={32} s={1.16} />
           <path d={`M${tip[0] + hx + 24} ${tip[1] + hy - 6}Q${tip[0] + hx + 220} ${tip[1] + hy - 90} ${tip[0] + hx + 620} ${tip[1] + hy + 30}`} fill="none" stroke="#B4653D" strokeWidth={84} strokeLinecap="round" />

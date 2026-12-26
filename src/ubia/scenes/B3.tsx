@@ -1,5 +1,5 @@
 // Đoạn 2c: gọi cửa, tảng đá của thư ký, thư phòng đêm, chồng đá quá tay (33 → 41 giây)
-import React from "react";
+import React, { useId } from "react";
 import { at, CUT, L } from "../beats";
 import { E, follow, go, kf, kv, lip, mod, ring, zoom } from "../anim";
 import { Act, Door, FolkProps, Fore, K, Lamp, Red, Rock, Scrawl, Slab } from "../kit";
@@ -36,7 +36,7 @@ const Leaf: React.FC<{ k: 1 | -1; p: number; t: number }> = ({ k, p, t }) => {
 /** Mặt tiền nhà thợ ban đêm: tường gạch bùn, mái phơi đồ, con mèo ngồi ngó xuống */
 const Facade: React.FC<{ t: number; r: number }> = ({ t, r }) => (
   <g transform={`translate(${r * 3} 0)`}>
-    <Palm x={452} y={1300} s={2.1} t={t} flat="#0B3D62" seed={5} />
+    <Palm x={52} y={1310} s={2.5} t={t} flat="#0B3D62" seed={5} />
     <path d="M488 1316V470Q490 440 520 440H2400V1316Z" fill="#1A5C82" /><path d="M488 1316V470Q490 440 520 440H566V1316Z" fill="#2F8CA6" />
     {range(9).map((y) => range(7).map((x) => (rnd(y * 5 + x * 3) > 0.52 ? <rect key={`${y}${x}`} x={586 + x * 118 + (y % 2) * 52} y={474 + y * 92} width={100} height={66} rx={12} fill={rnd(y + x * 7) > 0.5 ? "#2A7A9A" : "#134868"} opacity={0.55} /> : null)))}
     <rect x={462} y={404} width={1900} height={52} rx={16} fill="#3FA3B4" /><rect x={462} y={438} width={1900} height={20} rx={10} fill="#134868" />
@@ -151,7 +151,7 @@ const Clerk: React.FC<{ t: number }> = ({ t }) => <Act t={t} seed={90} skin={2} 
 const ScrollEnd: React.FC<{ x: number; y: number; r: number; k: number }> = ({ x, y, r, k }) => <g><circle cx={x} cy={y} r={r} fill={["#F2C987", "#E0A65E", "#FFDDA0"][k % 3]} /><path d={`M${x + r * 0.5} ${y}A${r * 0.5} ${r * 0.5} 0 1 0 ${x} ${y + r * 0.5}A${r * 0.26} ${r * 0.26} 0 1 0 ${x - r * 0.06} ${y}`} fill="none" stroke="#9A5B2C" strokeWidth={r * 0.13} strokeLinecap="round" /></g>;
 /** Tường thư phòng: cửa sổ vòm nhìn ra trăng, kệ cuộn giấy, tượng cò Thoth và con mèo */
 export const Study: React.FC<{ t: number }> = ({ t }) => {
-  const shake = ring(t, THUD, 5, 12, 9), arch = "M246 1000V620A314 314 0 0 1 874 620V1000Z";
+  const id = useId(), shake = ring(t, THUD, 5, 12, 9), arch = "M246 1000V620A314 314 0 0 1 874 620V1000Z";
   return (
     <g>
       <P d={0.1}><Bg stops={[["#0C1660", 0], ["#1D3FA8", 0.34], ["#2F8AC9", 0.5], ["#0C1660", 1]]} /><Stars t={t} n={50} h={900} seed={12} /><Orb x={650} y={520} r={150} core="#FFF8DC" halo="#A8D8FF" moon="#E9D9A8" t={t} n={4} o={0.24} step={0.4} /><Wisps t={t} y={640} h={200} n={4} c="#6FC4F2" o={0.45} seed={5} v={16} /></P>
@@ -159,9 +159,10 @@ export const Study: React.FC<{ t: number }> = ({ t }) => {
       <P d={0.35}>
         <path d={`M-900 -900H1980V2800H-900Z${arch}`} fillRule="evenodd" fill="#3B1F8C" />
         {range(12).map((r) => range(9).map((i) => (rnd(r * 7 + i * 3) > 0.55 && !(i > 1 && i < 6 && r > 2 && r < 10) ? <rect key={`${r}${i}`} x={i * 160 - 180 + (r % 2) * 80} y={-20 + r * 112} width={140} height={86} rx={16} fill={rnd(r + i * 5) > 0.5 ? "#5530B4" : "#2C1570"} opacity={0.6} /> : null)))}
-        <Glow x={140} y={1080} r={860} color="#FF9A3C" o={0.72} />
+        <clipPath id={`${id}w`}><path d={`M-900 -900H1980V2800H-900Z${arch}`} clipRule="evenodd" /></clipPath>
+        <g clipPath={`url(#${id}w)`}><Glow x={140} y={1080} r={860} color="#FF9A3C" o={0.72} /></g>
         <path d="M246 1000V620A314 314 0 0 1 874 620V1000" fill="none" stroke="#231060" strokeWidth={70} /><path d="M246 1000V620A314 314 0 0 1 874 620V1000" fill="none" stroke="#F0A04B" strokeWidth={46} /><path d="M246 1000V620A314 314 0 0 1 874 620V1000" fill="none" stroke="#17A79E" strokeWidth={24} strokeDasharray="40 20" />
-        <Beam x={650} y={560} w0={260} w1={760} h={900} a={12} c="#CFE8FF" o={0.4} />
+        <Beam soft x={650} y={560} w0={260} w1={760} h={900} a={12} c="#CFE8FF" o={0.4} />
         <Frieze t={t} y={150} s={0.94} bg="#2C1570" line="#F0A04B" c="#8A5BE0" glow="#FFE08A" seed={15} />
       </P>
       <P d={0.5}>

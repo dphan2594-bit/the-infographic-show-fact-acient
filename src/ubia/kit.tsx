@@ -36,6 +36,8 @@ export type Light = { side: 1 | -1; rim: string; shade?: number };
 export const HEAD = "M-98 -432C-98 -508 -56 -536 0 -536C56 -536 98 -508 98 -432C98 -362 58 -318 0 -318C-58 -318 -98 -362 -98 -432Z";
 export const TORSO = "M-72 -308Q-96 -300 -92 -260L-66 -178H66L92 -260Q96 -300 72 -308Q0 -330 -72 -308Z";
 export const KILT = "M-70 -196H70Q92 -130 102 -66Q50 -46 0 -46Q-50 -46 -102 -66Q-92 -130 -70 -196Z";
+/** váy dài cho cảnh cận, liền một mảnh từ thắt lưng tới quá đáy khung */
+const ROBE = "M-70 -196H70Q92 -130 102 -66C118 40 160 480 200 900H-200C-160 480 -118 40 -102 -66Q-92 -130 -70 -196Z";
 const SHO: V2 = [76, -276];
 
 /** Viền sáng: vẽ lại đường biên, đẩy lệch về phía tối để chỉ mép hứng sáng còn lộ ra */
@@ -148,6 +150,7 @@ export const Folk: React.FC<FolkProps> = ({
   const hang = `translate(0 -470) skewX(${swing.toFixed(2)}) scale(1 ${(1 + puff).toFixed(3)}) translate(0 470)`;
   const skirt = `translate(0 -196) skewX(${drag.toFixed(2)}) translate(0 196)`;
   const [fx, fy] = [T * 22, N * 14];
+  const long = !legs && !sit, dress = long ? ROBE : KILT;
   return (
     <g transform={`translate(${x} ${y}) rotate(${r}) scale(${flip ? -s : s} ${s})`} style={dim ? { filter: `brightness(${1 - dim})` } : undefined}>
       {shadow && legs ? <ellipse cx={0} cy={2 + air / s} rx={122 * (2 - sq) * clamp(1 - air / 800, 0.35, 1)} ry={18 * clamp(1 - air / 800, 0.35, 1)} fill="#12062E" opacity={0.28} /> : null}
@@ -159,19 +162,13 @@ export const Folk: React.FC<FolkProps> = ({
           {aL ? <Hand x={aL[1][0]} y={aL[1][1]} r={handL} c={d} d={c} flip open={openL} /> : null}
         </g>
         <g transform={`translate(${(sw * 1.4).toFixed(2)} ${(br * 0.5 + bob).toFixed(2)}) ${skirt}`}>
-          {legs || sit ? null : (
-            <g>
-              <path d="M-104 -90L-200 900H200L104 -90Z" fill={kilt} />
-              {[-1, 1].map((k) => range(3).map((i) => <path key={`${k}${i}`} d={`M${k * (40 + i * 18)} -90L${k * (74 + i * 44)} 900`} stroke={kiltD} strokeWidth={6} />))}
-            </g>
-          )}
-          <path d={KILT} fill={kilt} />
-          <clipPath id={`${id}k`}><path d={KILT} /></clipPath>
-          <g clipPath={`url(#${id}k)`}>
-            {range(7).map((i) => <path key={i} d={`M${-46 + i * 15} -200L${-75 + i * 25} -40`} stroke={kiltD} strokeWidth={6} />)}
-            <path d={lt.side < 0 ? "M34 -210Q66 -120 62 -20H140V-210Z" : "M-34 -210Q-66 -120 -62 -20H-140V-210Z"} fill={kiltD} opacity={0.75} />
-            <path d="M-22 -200L-32 -40H32L22 -200Z" fill={kilt} />
-            <path d="M-22 -200L-32 -40M22 -200L32 -40" stroke={kiltD} strokeWidth={5} />
+          <path d={dress} fill={kilt} />
+          <clipPath id={`${id}k`}><path d={dress} /></clipPath>
+          <g clipPath={`url(#${id}k)`} fill="none">
+            {range(7).map((i) => <path key={i} d={`M${-46 + i * 15} -200` + (long ? `Q${-75 + i * 25} -40 ${-162 + i * 54} 900` : `L${-75 + i * 25} -40`)} stroke={kiltD} strokeWidth={6} />)}
+            <path transform={lt.side < 0 ? undefined : "scale(-1 1)"} d={long ? "M34 -210Q66 -120 72 -20C84 200 110 600 122 900H300V-210Z" : "M34 -210Q66 -120 62 -20H140V-210Z"} fill={kiltD} opacity={0.75} />
+            <path d={long ? "M-22 -200Q-32 -40 -62 900H62Q32 -40 22 -200Z" : "M-22 -200L-32 -40H32L22 -200Z"} fill={kilt} />
+            <path d={long ? "M-22 -200Q-32 -40 -62 900M22 -200Q32 -40 62 900" : "M-22 -200L-32 -40M22 -200L32 -40"} stroke={kiltD} strokeWidth={5} />
           </g>
         </g>
         <g transform={up}>

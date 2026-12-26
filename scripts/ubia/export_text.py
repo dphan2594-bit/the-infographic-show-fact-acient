@@ -48,7 +48,7 @@ SCENES = dict(
     days="Đá vỡ thành 280 ô, bay vào tường, lật đỏ dần, còn 70 ô vàng",
     king="Ô lịch rơi xuống chân vua. Ngày đêm chạy vèo, cây cọ mọc cao, nhện giăng cửa lăng, XONG CHƯA?",
     feast="Mặt trời nở thành đền lễ hội, thợ nâng vò bia. Nhà nghiên cứu đoán: CHO NGÀY LỄ?",
-    you="Vò bia hạ xuống đúng cái bếp mở đầu. Phiến đá BẠN NGHỈ VÌ: để trống, rồi lật về câu đầu video")
+    you="Vò bia hạ xuống đúng cái bếp mở đầu. Một bàn tay kẻ dòng trống trên phiến đá BẠN NGHỈ VÌ, rồi phiến đá lật về câu đầu video")
 
 
 def main(out):
