@@ -8,3 +8,6 @@ out
 
 # Python
 __pycache__
+
+# Voice models fetched by scripts/sumer/fetch_models.py
+/models

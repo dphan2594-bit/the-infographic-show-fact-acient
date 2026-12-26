@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
 import { CUT, FPS } from "./beats";
 import { Captions } from "./Captions";
 import { loadFonts } from "./fonts";
@@ -19,6 +19,7 @@ export const SumerVideo: React.FC = () => {
   const storyIn = io(t, CUT.god - 0.08, CUT.god + 0.34);
   return (
     <AbsoluteFill style={{ backgroundColor: "#12083C" }}>
+      <Audio src={staticFile("sumer/soundtrack.mp3")} />
       <svg viewBox="0 0 1080 1920" width="100%" height="100%">
         {t < CUT.kitchen ? <Wall t={t} /> : null}
         {t >= CUT.kitchen && t < CUT.desert ? <Kitchen t={t} /> : null}

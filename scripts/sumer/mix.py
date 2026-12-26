@@ -5,6 +5,7 @@
 --render: tổng hợp lại nhạc và hiệu ứng (bỏ qua thì dùng lại hai file đã có trong thư mục ra).
 Ra: soundtrack.wav (bản hoàn chỉnh) và ba lớp rời voice/music/sfx.wav, cộng ba lớp = bản hoàn chỉnh.
 """
+import json
 import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -12,7 +13,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import soundfile as sf
 from scipy.ndimage import maximum_filter1d, minimum_filter1d
-from scipy.signal import lfilter, resample_poly
+from scipy.signal import butter, lfilter, resample_poly, sosfiltfilt
 
 import music
 import sfx
@@ -28,7 +29,7 @@ LIN = lambda d: 10 ** (d / 20)
 VOICE_RMS = LIN(-17.0)      # độ to của giọng trong lúc đang nói
 MUSIC_UNDER = -15.5         # nhạc so với giọng khi đang nói (dB)
 MUSIC_LIFT = 5.0            # nhạc nhô lên bấy nhiêu khi giọng nghỉ
-SFX_GAIN = -1.0
+SFX_GAIN = 0.5
 TARGET_LUFS = -14.0
 CEILING = LIN(-1.2)
 
@@ -79,8 +80,17 @@ def voice_chain(v):
     e = DB(follow(slow(v), 0.004, 0.09))
     top = np.percentile(e, 95)
     cut = np.maximum(0, e - (top - 9)) * (1 - 1 / 2.4)      # nén nhẹ: câu nào cũng rõ như nhau
-    v = v * fast(LIN(-cut))
+    v = deess(v * fast(LIN(-cut)))
     return v * (VOICE_RMS / spoken_rms(v))
+
+
+def deess(v, under=-12.5, ratio=6.0):
+    """Dịu các âm s, x, kh: dải trên 4,5 kHz không được to hơn mức giọng trung bình trừ `under` dB"""
+    hi = sosfiltfilt(butter(4, 4500, "high", fs=SR, output="sos"), v)      # lọc không lệch pha nên phần còn lại = v - hi
+    e = DB(follow(slow(hi), 0.0008, 0.03))
+    over = np.maximum(0, e - (DB(spoken_rms(v)) + under))
+    cut = np.roll(over * (1 - 1 / ratio), -2)                              # mở sớm 2 ms để không lọt đầu âm
+    return v - hi + hi * fast(LIN(-cut))
 
 
 def talking(v):
@@ -130,7 +140,7 @@ def limit(x, ceil):
 
 
 def _part(which):
-    return music.render() if which == "music" else sfx.render()
+    return (music.render(), None) if which == "music" else (sfx.render(), sorted(sfx.LOG))
 
 
 def main(voice_path, out, render):
@@ -138,14 +148,17 @@ def main(voice_path, out, render):
     raw = {k: os.path.join(out, f"_{k}_raw.wav") for k in ("music", "sfx")}
     if render or not all(map(os.path.exists, raw.values())):
         with ProcessPoolExecutor(2) as ex:
-            for k, y in zip(raw, ex.map(_part, raw)):
+            for k, (y, cues) in zip(raw, ex.map(_part, raw)):
                 sf.write(raw[k], y, SR, subtype="FLOAT")
+                if cues:
+                    json.dump(cues, open(os.path.join(out, "cues.json"), "w"), ensure_ascii=False)
     m, x = sf.read(raw["music"])[0][:N], sf.read(raw["sfx"])[0][:N]
     v = sf.read(voice_path)[0]
     v = np.pad(v, (0, max(0, N - len(v))))[:N]
 
     v = voice_chain(v)
     talk = fast(talking(v))
+    v = v * limit(v[:, None], VOICE_RMS * LIN(14))            # gọt phụ âm bật ngay trên lớp giọng, để nhạc không bị thụt theo
 
     # nhạc: bớt ù, nhường chỗ cho giọng cả về độ to lẫn dải 1-4 kHz
     m = shelf(m, 110, -3.0, high=False)

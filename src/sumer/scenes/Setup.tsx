@@ -23,8 +23,9 @@ export const Hoe: React.FC<{ r?: number }> = ({ r = 0 }) => (
 
 export const Desert: React.FC<{ t: number }> = ({ t }) => {
   const a = CUT.desert;
-  const spin = out(t, a + 0.12, a + 1.25);
-  const ang = ((-90 - 702 * spin) * Math.PI) / 180;
+  // đúng MỘT đêm trôi qua: tua nhanh hơn thì trời chớp sáng tối gắt mắt
+  const spin = io(t, a + 0.1, a + 1.34);
+  const ang = ((-90 - 342 * spin) * Math.PI) / 180;
   const cx = 540;
   const cy = 1230;
   const R = 850;

@@ -1,9 +1,9 @@
 """Ghép các câu đã đọc thành một dải giọng + xuất mốc thời gian cho phần hình.
 
-    python scripts/sumer/build_timeline.py <thư mục takes>
+    python build_timeline.py <thư mục takes> <voice.wav>
 
-Thư mục takes chứa s01.wav ... s15.wav (44,1 kHz mono) và words.json (mốc từng chữ).
-Kết quả: <takes>/voice.wav (48 kHz) và src/sumer/timeline.json.
+Thư mục takes chứa s01.flac ... s15.flac (44,1 kHz mono) và words.json (mốc từng chữ), do voice.py ghi ra.
+Kết quả: <voice.wav> (48 kHz) và src/sumer/timeline.json.
 """
 import json
 import os
@@ -60,11 +60,11 @@ def polish(x):
     return x
 
 
-def main(takes):
+def main(takes, voice_path):
     words = json.load(open(os.path.join(takes, "words.json"), encoding="utf-8"))
     t, parts, lines, caps = LEAD_IN, [], [], []
     for lid, cap, _ in LINES:
-        a, sr = sf.read(os.path.join(takes, lid + ".wav"), dtype="float64")
+        a, sr = sf.read(os.path.join(takes, lid + ".flac"), dtype="float64")
         a = resample_poly(a, 160, 147) if sr == 44100 else a
         a = polish(a)
         dur = len(a) / SR
@@ -94,7 +94,8 @@ def main(takes):
     for s, a in parts:
         i = int(s * SR)
         v[i:i + len(a)] += a
-    sf.write(os.path.join(takes, "voice.wav"), v.astype(np.float32), SR, subtype="FLOAT")
+    os.makedirs(os.path.dirname(os.path.abspath(voice_path)), exist_ok=True)
+    sf.write(voice_path, v.astype(np.float32), SR, subtype="FLOAT")
     frames = int(round(total * 30))
     data = dict(fps=30, durationInFrames=frames, total=total, lines=lines, captions=caps)
     json.dump(data, open(OUT_JSON, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -104,4 +105,4 @@ def main(takes):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2])

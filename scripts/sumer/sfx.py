@@ -14,6 +14,10 @@ N = int(round(TOTAL * SR))
 TAIL = 3 * SR
 LOG = []  # (giây, tên) để thống kê mật độ và ghi vào shot list
 
+# Bù theo loại, chỉnh sau khi đo lớp nào bị giọng đọc che mất
+GAIN = dict(tick=1.7, stylus=1.8, step=2.0, blip=1.7, gab=2.2, wings=1.8, lift=1.6, eye=1.9, wilt=1.6, line=1.8, whimper=1.5, aww=1.6,
+            buzz=1.5, gasp=1.4, yay=1.3, squeak=1.3, shh=2.4, slurp=2.0, brick=1.4, grow=1.4, glug=1.25, whoosh=1.2, pop=1.12, bell=1.4, tock=1.3)
+
 
 def rnd(k):
     x = np.sin(k * 127.1 + 311.7) * 43758.5453123
@@ -40,6 +44,7 @@ class Board:
         self.bed = np.zeros((N + TAIL, 2))    # tiếng nền không gian
 
     def __call__(self, t, x, v=0.2, pan=0.0, rev=0.25, name=""):
+        v = v * GAIN.get(name, 1.0)
         S.put(self.dry, x, t, v, pan)
         if rev:
             S.put(self.verb, x, t, v * rev, pan)
@@ -294,8 +299,8 @@ def cues(X):
     X(at("s11", "mất") - 0.04, S.glide(980, 260, 0.36, harm=0.25), 0.10, 0.4, 0.25, "fall")
     X(IMPACT - 0.62, S.riser(0.62, 400, 6500), 0.17, 0, 0.1, "riser")
     # ▼▼▼ CÚ TRẦM DUY NHẤT ▼▼▼
-    X(IMPACT, S.impact(), 0.98, 0, 0.16, "IMPACT")
-    X(IMPACT, S.slap(), 0.42, 0, 0.35, "slap")
+    X(IMPACT, S.impact(), 0.66, 0, 0.16, "IMPACT")
+    X(IMPACT, S.slap(), 0.36, 0, 0.35, "slap")
     X(IMPACT + 0.01, S.crack(0.3, 30, grow=0.8), 0.24, 0, 0.35, "crack")
     X(IMPACT + 0.03, S.grains(0.9, 700, shape=lambda u: (1 - u) ** 1.3), 0.22, 0, 0.35, "grains")
     X(IMPACT + 0.42, S.grains(SHATTER - IMPACT - 0.38, 420, shape=lambda u: 0.5 + 0.5 * u), 0.12, 0, 0.25, "grains")    # muối rỉ từ khe nứt
@@ -345,7 +350,7 @@ def cues(X):
             X(t + 0.03, S.tock(1500), 0.05, 0.3, 0.15, "tick")
 
     a = CUT["god"]
-    X.cut(a + 0.14, 0.66, (300, 1700, 500), peak=0.5, v=0.28, pan=(0.4, 0), bw=0.75)   # phiến đất sét mở ra thành truyện
+    X.cut(a + 0.10, 0.66, (380, 2500, 700), peak=0.5, v=0.36, pan=(0.4, 0), bw=0.75)   # phiến đất sét mở ra thành truyện
     X.bed_(a, S.wind(CUT["delta"] - a - 0.3, lo=140, hi=460), 0.070)
     X(a + 0.12, S.whoosh(1.0, 160, 420, 300, peak=0.6, bw=0.6), 0.16, 0, 0.4, "rise")
     for k in (0, 1):

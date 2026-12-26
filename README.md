@@ -141,6 +141,57 @@ Hầu hết overlay nhận thêm `entrance` (`"pop" \| "slideLeft" \| "slideRigh
 stagger nhiều overlay trong cùng 1 scene (vd 2 `dataBadge` với
 `entrance: "slideLeft"` / `"slideRight"` cùng lúc = so sánh đối xứng).
 
+## Short dựng hoàn toàn bằng mã: `SumerSalt`
+
+Short dọc 58,9 giây "Thứ Người Sumer Sợ Nhất Không Phải Quân Thù". Hình là SVG vẽ bằng
+mã, không dùng ảnh AI hay clip. Tiếng gồm giọng máy cùng nhạc và hiệu ứng tự tổng hợp.
+Hình, phụ đề và âm thanh cùng chạy theo `src/sumer/timeline.json`, nên đổi lời đọc thì
+cả ba tự dời theo.
+
+```
+src/sumer/
+  timeline.json        # mốc từng câu, từng chữ, từng cụm phụ đề (tự sinh, đừng sửa tay)
+  beats.ts             # mốc cảnh tính từ timeline.json, phải khớp scripts/sumer/marks.py
+  Video.tsx            # xếp cảnh, chuyển cảnh, phụ đề, âm thanh
+  scenes/              # 20 cảnh, chia sáu tệp theo mạch truyện
+  characters.tsx       # nhân vật dùng lại được: khối muối, giọt nước, người, thần
+  Thumb.tsx            # ảnh bìa (still SumerThumb)
+scripts/sumer/
+  script_text.py       # lời thoại, chỗ ngắt phụ đề, khoảng nghỉ
+  takes/               # từng câu đã đọc và mốc từng chữ
+  fetch_models.py      # tải mô hình giọng và mô hình nghe kiểm tra
+  voice.py             # đọc lời bằng Supertonic 3, tự chấm bằng Whisper
+  build_timeline.py    # ghép các câu thành một dải giọng và timeline.json
+  music.py sfx.py      # nhạc và hiệu ứng, tổng hợp bằng numpy (synth.py)
+  mix.py               # trộn ba lớp, ra −14 LUFS
+  export_text.py       # phụ đề .srt và hồ sơ kịch bản .txt
+```
+
+**Xuất video, ảnh bìa, phụ đề**
+
+```console
+npx remotion render SumerSalt out/sumer-salt.mp4 --image-format=png --pixel-format=yuv420p --color-space=bt709 --crf=15
+npx remotion still SumerThumb out/sumer-salt-bia.png
+python3 scripts/sumer/export_text.py out
+```
+
+**Sửa lời một câu** (ví dụ câu `s03`, sau khi sửa trong `script_text.py`)
+
+```console
+pip install numpy scipy soundfile sherpa-onnx faster-whisper
+python3 scripts/sumer/fetch_models.py models
+python3 scripts/sumer/voice.py models/supertonic models/whisper-small scripts/sumer/takes s03
+python3 scripts/sumer/build_timeline.py scripts/sumer/takes out/voice.wav
+python3 scripts/sumer/mix.py out/voice.wav out/audio --render
+ffmpeg -y -i out/audio/soundtrack.wav -b:a 192k public/sumer/soundtrack.mp3
+```
+
+Chỉ chỉnh nhạc, hiệu ứng hay cân bằng âm lượng thì chạy từ `build_timeline.py` trở xuống.
+Nhịp nhạc tự co giãn để cao trào rơi đúng phách 68; sửa lời nhiều thì nên nghe lại nhạc.
+
+Ghi công khi đăng: giọng đọc Supertonic 3, © 2026 Supertone Inc. (OpenRAIL-M). Phông
+Baloo 2 theo giấy phép SIL OFL.
+
 ## Commands
 
 **Cài dependencies**
@@ -174,7 +225,7 @@ Sandbox này chặn tải Chrome headless mặc định của Remotion
 đã cài sẵn của Playwright bằng cách set biến môi trường trước khi render:
 
 ```console
-export REMOTION_BROWSER_EXECUTABLE=/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell
+export REMOTION_BROWSER_EXECUTABLE=/opt/pw-browsers/chromium_headless_shell
 npx remotion render Infographic out/video.mp4
 ```
 
