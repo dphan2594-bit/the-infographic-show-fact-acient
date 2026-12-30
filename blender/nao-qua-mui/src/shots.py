@@ -70,17 +70,20 @@ class S34(SecBase):
         a=ease(t,7.35,8.0); b=ease(t,8.7,10.3); c=ease(t,10.3,13.4); loc=lerp((.52,.80,1.175),(.30,.835,1.170),a); tg=lerp((0,.797,1.125),(0,.822,1.112),a); loc=lerp(loc,(.80,.87,1.225),b); tg=lerp(tg,(0,.850,1.062),b); loc=lerp(loc,(.62,.99,1.20),c); tg=lerp(tg,(0,.853,1.060),c)
         q=shake(t,T0,.0022); tg=tuple(x+y for x,y in zip(tg,q)); look(s.c,loc,tg,lens=72)
 class S5(Chamb):
+    def clear(s,T,X,c): # keep the hand on top of the rolling body, never inside it
+        if c<=0: return T
+        X=np.array(X); q=s.vq@X[:3,:3].T+X[:3,3]; m=(abs(q[:,1]-T[1])<.07)&(abs(q[:,0]+.03)<.10); need=q[m,2].max()+.040; T=T.copy(); T[2]+=max(0,need-T[2])*c; return T
     def build(s):
         s.base(False,hr=False,emb=(-.56,.36,.819)); s.root=empty('b'); z=zup(s.pv); s.C=np.array([0,0,-.012])
         for o in(s.dead,s.loin): o.matrix_world=Matrix(((1,0,0,0),(0,0,1,0),(0,-1,0,0),(0,0,0,1)))
-        s.m0=s.dead.matrix_world.copy(); h1=.112; Xe=Matrix.Translation((.06,0,TABLE+h1))@Matrix.Rotation(math.pi,4,'Y')@Matrix.Translation((0,0,-.012))@s.m0; q=z[np.unique(np.concatenate([np.array(f) for f in FBODY]))]; E=np.array(Xe)[:3,:3]@q.T; s.fin=E.T+np.array(Xe)[:3,3]
+        s.m0=s.dead.matrix_world.copy(); h1=.112; Xe=Matrix.Translation((.06,0,TABLE+h1))@Matrix.Rotation(math.pi,4,'Y')@Matrix.Translation((0,0,-.012))@s.m0; q=z[np.unique(np.concatenate([np.array(f) for f in FBODY]))]; E=np.array(Xe)[:3,:3]@q.T; s.fin=E.T+np.array(Xe)[:3,3]; s.vq=np.array([v.co for v in s.dead.data.vertices])
     def frame(s,t):
         s.flick(t); u=ease(t,13.55,15.15); u=u+.012*math.sin(min(1,max(0,(t-15.1)/.3))*math.pi); A=math.pi*u; a,b=.235,.112; h=math.sqrt((a*math.sin(A))**2+(b*math.cos(A))**2); zc=TABLE+h; X=Matrix.Translation((.05*math.sin(A)*0+.06*u,0,zc))@Matrix.Rotation(A,4,'Y')@Matrix.Translation((0,0,-.012))@s.m0
         s.dead.matrix_world=X; s.loin.matrix_world=X; pt=lambda p:np.array(X@Vector(p))
         n=np.array([-math.cos(A),0,math.sin(A)]); k=ease(t,13.3,13.6); rel=ease(t,14.65,15.2); sh=pt((-.225,-.01,.52)); hp=pt((-.215,-.01,.05)); off=lambda p,q:p+n*.028+q
-        P={}; bend(P,lerp(24,16,rel),30); fn=np.array([math.sin(A)*.9+.25,0,math.cos(A)*.9+.15]); r2=ease(t,14.7,15.25)
+        P={}; bend(P,lerp(24,16,rel),30); fn=np.array([math.sin(A)*.9+.25,0,math.cos(A)*.9+.15]); r2=ease(t,14.7,15.25); ro=ease(t,14.58,14.92)
         for hnd,p,yy in(('L',sh,.0),('R',hp,.0)):
-            T=off(p,np.zeros(3))+np.array([-.05,0,-.045*(1-k)-.05]); yy=.40 if hnd=='L' else .10; m=(abs(s.fin[:,1]-yy)<.07)&(abs(s.fin[:,0]+.03)<.10); T2=np.array([-.17,yy,s.fin[m,2].max()+.040+.05*math.sin(math.pi*r2)]); T=T*(1-r2)+T2*r2; s.e.flat(P,hnd,T,fn*(1-r2)+np.array([1,.10,-.06])*r2,-n*(1-r2)+np.array([.05,0,-1])*r2,(-.3,.5 if hnd=='L' else -.5,-.6),lerp(14,7,r2))
+            T=off(p,np.zeros(3))+np.array([-.05,0,-.045*(1-k)-.05]); yy=.40 if hnd=='L' else .10; m=(abs(s.fin[:,1]-yy)<.07)&(abs(s.fin[:,0]+.03)<.10); T2=np.array([-.17,yy,s.fin[m,2].max()+.040+.05*math.sin(math.pi*r2)]); T=T*(1-r2)+T2*r2; T=s.clear(T,X,ease(t,14.58,14.80)); s.e.flat(P,hnd,T,fn*(1-ro)+np.array([1,.10,-.06])*ro,-n*(1-ro)+np.array([.05,0,-1])*ro,(-.3,.5 if hnd=='L' else -.5,-.6),lerp(14,7,ro))
         s.emb(P); w=ease(t,13.2,15.6); loc=lerp((1.55,.10,1.72),(1.15,.62,1.52),w); tg=lerp((-.05,.42,1.14),(0,.58,1.12),w); look(s.c,loc,tg,lens=46); s.focus((0,.6,1.05),3.2)
 class S6(SecBase):
     def build(s):
