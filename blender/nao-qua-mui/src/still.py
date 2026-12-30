@@ -1,0 +1,3 @@
+# python still.py file SHOT w,h,spp out f1 f2 ...
+import sys,importlib; mod=importlib.import_module(sys.argv[1]); n=sys.argv[2]; w,h,spp=map(int,sys.argv[3].split(',')); s=mod.SH[n][0](); s.build(); mod.setup(w,h,spp,threads=1,exposure=getattr(s,'exp',.25))
+for f in sys.argv[5:]: s.frame(float(f)); mod.render(f'../work/{sys.argv[4]}_{f}.png')
