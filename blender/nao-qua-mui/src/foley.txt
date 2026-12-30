@@ -1,0 +1,25 @@
+# tên file trong audio/lib/ = mã âm thanh trong thư viện vidIQ
+airy boom-airy-logo-sting-13193
+body1 foley-body-falling-11951
+body2 foley-body-falling-11952
+boomfall boom-deep-space-pitch-fall-3880
+cloth1 foley-cloth-rustle-12317
+cloth2 foley-cloth-rustle-12318
+crack1 fun-stylized-bone-crack-12389
+crack2 fun-stylized-bone-crack-12390
+fire2 nature-fire-crackling-7320
+gurg1 foley-large-gurgling-liquid-pour-16050
+gurg2 foley-large-gurgling-liquid-pour-16051
+hb2 horror-heartbeat-11770
+pdown glitch-electronic-power-down-7361
+pour1 foley-pouring-liquid-into-liquid-16073
+riser boom-glassy-tension-riser-12061
+slime foley-slime-squelch-16317
+spark1 ding-appearance-sparkle-0012
+squish1 fun-wet-squish-12169
+twinkle ding-crystal-twinkle-0013
+wh_cave whoosh-cave-rush-transition-0144
+wh_cloth2 whoosh-fast-cloth-swish-12014
+wh_feather whoosh-soft-feather-pass-0118
+wh_paper whoosh-paper-fan-transition-0120
+wh_powder whoosh-powder-puff-transition-0112

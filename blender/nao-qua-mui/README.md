@@ -15,7 +15,7 @@ Chạy mọi lệnh trong thư mục `src/`.
 3. Tạo dữ liệu: `mkdir -p ../data ../work ../out`, rồi chạy `build_section.py`, `facetex.py`, `build2.py torso`, `build2.py resin`, `build2.py mummy`
 4. Xem nháp: `bash prev.sh "S1 S2" 20` hoặc `bash prev.sh "S8 S9" 14 shots2.py`
 5. Render thật: chạy song song `bash final.sh 0`, `1`, `2`, `3`
-6. Âm thanh: `voice.py`, `sfx.py`, rồi `bash mix.sh 6`
+6. Âm thanh: `voice.py`, `foley.py`, rồi `bash mix.sh 6`. `foley.py` cần các file WAV trong `../audio/lib/`, tải miễn phí từ thư viện vidIQ theo mã ở `src/foley.txt`. Không có các file này thì chạy `sfx.py` để dùng tiếng tổng hợp.
 7. Ghép: `python assemble.py ../out/nao-qua-mui.mp4`
 
 ## Các cảnh
@@ -38,3 +38,4 @@ Chạy mọi lệnh trong thư mục `src/`.
 - Giải phẫu: BodyParts3D, © The Database Center for Life Science, CC BY 4.0. **Phải ghi nguồn trong phần mô tả video.**
 - Cơ thể người: MakeHuman, CC0.
 - Chữ tượng hình: Noto Sans Egyptian Hieroglyphs, SIL OFL.
+- Hiệu ứng âm thanh: thư viện vidIQ. File gốc không lưu trong repo.
