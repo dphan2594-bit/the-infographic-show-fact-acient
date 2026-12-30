@@ -18,6 +18,12 @@ Chạy mọi lệnh trong thư mục `src/`.
 6. Âm thanh: `voice.py`, `foley.py`, rồi `bash mix.sh 6`. `foley.py` cần các file WAV trong `../audio/lib/`, tải miễn phí từ thư viện vidIQ theo mã ở `src/foley.txt`. Không có các file này thì chạy `sfx.py` để dùng tiếng tổng hợp.
 7. Ghép: `python assemble.py ../out/nao-qua-mui.mp4`
 
+## Đóng gói
+
+- `dong-goi.txt`: tiêu đề, mô tả, bình luận ghim, câu trả lời sẵn.
+- `bia/`: ba ảnh bìa 1080×1920.
+- Dựng lại bìa: tải `@fontsource/anton@6.0.1` và `@fontsource/be-vietnam-pro@6.0.1` vào `../dl/pf/anton/` và `../dl/pf/be-vietnam-pro/`, tạo `../work/cov/`. Với mỗi bìa A, B, C: chạy `covers.py A 1080,1920,24 ../work/cov/f_A.png` và `covers.py A 1080,1920,6 ../work/cov/m_A.png stick`. Cuối cùng chạy `cover_text.py f` (cần Playwright cho Node).
+
 ## Các cảnh
 
 | Mã | Giây | Nội dung | File |
