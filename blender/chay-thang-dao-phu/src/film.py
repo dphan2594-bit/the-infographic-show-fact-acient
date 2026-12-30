@@ -227,7 +227,7 @@ class S15(Room):
     def cush(s,t): return lerp3((1.2,2.98,1.05),(1.2,2.33,.545),ease(t,.3,.98))
     def optsfor(s,w): return dict(ground=.1)
     def build(s): from places import cushion; s.rset(chair=True); s.cu=cushion('cu3','#b3202a',.25)
-    def frame(s,t): s.doorL(1-ease(t,0.,.25)); s.doorR(ease(t,.0,.34)); s.cu.location=tuple(s.cush(t)); u=t/2.05; return mono(t,[(0,(.10,.35,1.45)),(2.05,(.62,.62,1.34))]),mono(t,[(0,(1.0,2.9,1.15)),(2.05,(1.15,2.4,.98))]),-1.5+2.5*u,30
+    def frame(s,t): s.doorL(1-ease(t,0.,.25)); s.doorR(ease(t,-.21,.15)); s.cu.location=tuple(s.cush(t)); u=t/2.05; return mono(t,[(0,(.10,.35,1.45)),(2.05,(.62,.62,1.34))]),mono(t,[(0,(1.0,2.9,1.15)),(2.05,(1.15,2.4,.98))]),-1.5+2.5*u,30
 @shot(32.1,36.15)
 class S16(Room):
     def act(s,w,t):

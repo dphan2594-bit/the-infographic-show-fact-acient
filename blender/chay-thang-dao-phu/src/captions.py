@@ -10,6 +10,8 @@ def ts(t): t=max(0,t); return f'{int(t//3600)}:{int(t//60)%60:02}:{t%60:05.2f}'
 def bgr(c): return '&H00'+c[5:7]+c[3:5]+c[1:3]+'&'
 Y=int(sys.argv[1]) if len(sys.argv)>1 else 1392
 L=['[Script Info]','ScriptType: v4.00+','PlayResX: 1080','PlayResY: 1920','ScaledBorderAndShadow: yes','WrapStyle: 2','','[V4+ Styles]','Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding','Style: C,Be Vietnam Pro ExtraBold,86,&H00FFFFFF,&H00FFFFFF,&H00141014,&H90000000,0,0,0,0,100,100,0,0,1,8,3,5,60,60,0,1','','[Events]','Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text']
+# lines that move away from writing or faces in the picture
+YS={0:1232,1:1232,2:1232,44:1500,45:1500,55:1440,56:1262}
 END=1315/24; S=[]
 for gi,g in enumerate(G):
     t0=max(0,g[0]['a']-.04); nx=G[gi+1][0]['a']-.04 if gi+1<len(G) else END; t1=min(nx,g[-1]['b']+.35); S.append((t0,t1,' '.join(o['w'] for o in g)))
@@ -17,7 +19,7 @@ for gi,g in enumerate(G):
         a=t0 if k==0 else o['a']-.02; b=g[k+1]['a']-.02 if k+1<len(g) else t1
         tx=' '.join((r'{\c'+bgr(COL[o['who']])+r'\fscx106\fscy106}'+q['w']+r'{\c&H00FFFFFF&\fscx100\fscy100}') if j==k else q['w'] for j,q in enumerate(g))
         pop=r'\fscx88\fscy88\t(0,90,\fscx100\fscy100)' if k==0 else ''
-        L.append(f'Dialogue: 0,{ts(a)},{ts(b)},C,,0,0,0,,{{\\pos(540,{Y}){pop}}}{tx}')
+        L.append(f'Dialogue: 0,{ts(a)},{ts(b)},C,,0,0,0,,{{\\pos(540,{YS.get(gi,Y)}){pop}}}{tx}')
 open(DP+'data/captions.ass','w').write('\n'.join(L)+'\n')
 f=lambda t:f'{int(t//3600):02}:{int(t//60)%60:02}:{int(t)%60:02},{int(round(t%1*1000))%1000:03}'
 # srt: whole phrases
