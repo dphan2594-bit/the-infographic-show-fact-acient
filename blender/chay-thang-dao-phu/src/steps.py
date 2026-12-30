@@ -1,8 +1,8 @@
 # foot contact times of every running / walking shot -> data/steps.json (seconds in the film)
 import json; from film import *
 out={}
-for n,ws in dict(S04=['salih'],S05=['salih','ke'],S06=['salih','ke'],S07=['ke'],S08=['salih','ke'],S12=['ke#legs'],S14=['salih'],S21=['ke','ke#legs']).items():
-    s=SHOTS[n](); s.hq=0
+for n,ws in dict(A01=['salih','ke'],A03=['salih','ke'],A05=['salih','ke'],A07=['salih','ke'],B03=['salih'],B04=['ke']).items():
+    s=SHOTS[n]()
     for w in ws:
         r=s.R[w]; t=np.arange(-.1,s.t1-s.t0+.1,1/96); Z={h:[] for h in 'LR'}
         for u in t:

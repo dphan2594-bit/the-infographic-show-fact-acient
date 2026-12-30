@@ -1,6 +1,6 @@
 # foley of the film: recorded sounds (vidIQ library, ids in audio/foley.txt) + synthesized lows -> audio/fx.wav ; python sound.py
 import sys,json,subprocess; sys.path.insert(0,'../../nao-qua-mui/src'); import numpy as np, sfx
-sfx.DUR=1315/24; sfx.N=int(sfx.SR*sfx.DUR); sfx.mix=np.zeros((sfx.N,2)); from sfx import *
+sfx.DUR=1210/24; sfx.N=int(sfx.SR*sfx.DUR); sfx.mix=np.zeros((sfx.N,2)); from sfx import *
 D='../audio/lib/'; ST=json.load(open('../data/steps.json')); R=np.random.default_rng(5)
 def lib(name,a=0,b=None,rate=1.,lo=40,hi=16000,fi=.004,fo=.05):
     x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{D}{name}.wav','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,'f4').astype(float); x=x[int(a*SR):None if b is None else int(b*SR)]
@@ -22,65 +22,61 @@ def step(t,rms,surf,pan=0):
     elif surf=='wood': a=[(1.86,2.1),(3.17,3.42),(5.63,5.88),(8.24,8.5)][int(R.integers(4))]; x=lib('runboot',*a,R.uniform(.85,.98),lo=60,hi=6000)
     hit(t,x,rms+R.uniform(-1.5,1.5),pan,.05,.5)
     if surf=='dirt': put(t,thud(.18,70),rms-7)
-# ---- beds, one per place; each changes on the cut
-SEA=(('waves',),); bed('waves',0,7.5,-39,hi=7000); lay(.5,lib('gull1',hi=9000),-39,-.5,.3); lay(5.0,lib('gull2',hi=9000),-42,.5,.35)
-bed('birds',7.5,17.95,-40,lo=600); bed('waves',17.9,20.75,-34,hi=8000); lay(18.7,lib('gull1'),-36,.4,.25)
-for a,b in((20.75,23.05),(24.85,38.35),(42.95,45.0),(50.0,52.05)): bed('waves',a,b,-41,lo=60,hi=1500,rate=.9)
-bed('birds',23.05,24.85,-39,lo=600,a=3); bed('waves',38.35,39.75,-47,hi=800); bed('waves',39.75,41.0,-40,hi=7000,fade=.3); bed('birds',45.0,47.8,-39,lo=600,a=5); bed('waves',47.8,50.,-39,hi=7000); lay(48.1,lib('gull2'),-41,-.4,.3); bed('waves',52.05,sfx.DUR,-39,hi=7000,a=2); bed('waves',42.6,43.6,-39,hi=7000,fade=.3)
-# ---- S01 the jump
-for i in range(4): lay(.03+.48*i,lib('cloth2',.2,.95,1.25+.1*i,lo=250),-30,.2*(-1)**i)
-lay(1.72,lib('wh_cloth2',rate=1.25),-26); hit(2.25,lib('slam',lo=50,rate=.72),-17,0,.12); put(2.24,boom(1.5,46),-13); hit(2.27,lib('impact',0,1.2,1.1,hi=5000,fo=.6),-24,0,.1); lay(2.43,lib('boing2',rate=.8),-25); lay(2.5,lib('cloth2',.2,.95,1.4,lo=250),-33); hit(3.29,lib('slam',lo=50,rate=.85),-25,0,.08); put(3.28,thud(.5,58),-19)
-# S02 the cap still rings; S03 heads up
-lay(3.46,lib('boing2',rate=.62,hi=3500),-34); lay(3.55,lib('cloth1',rate=1.1),-35); lay(5.50,lib('wh_paper',rate=1.1),-31,.3); lay(6.28,lib('cloth1',rate=1.0),-33); 
-# ---- the race
-lay(7.36,lib('wh_powder',rate=.85),-24)
-for k,rms,p in(('S04_salih',-24,0),('S05_salih',-25,.3),('S05_ke',-27,-.3),('S06_salih',-30,.1),('S06_ke',-31,-.1),('S07_ke',-25,0),('S08_salih',-25,-.2),('S08_ke',-29,.3)):
-    for t in ST[k]: step(t,rms,'dirt',p)
-for t in np.arange(7.6,15.1,.367): lay(t+.1,lib('cloth1',.18,.55,1.2+R.uniform(-.1,.1),lo=500),-38,R.uniform(-.3,.3))
-lay(9.17,lib('wh_cloth2',rate=1.3),-28,.4); lay(11.12,lib('wh_cave',.35,1.6,1.3),-30); lay(12.40,lib('wh_feather',rate=1.15),-25,.6); lay(12.78,lib('boing1'),-33,.2); lay(13.72,lib('wh_paper',rate=1.2),-28,-.3)
-# S09 one strike, one radish
-lay(15.27,lib('wh_powder',rate=1.2),-27); hit(15.51,lib('dig1',0,.9),-19,.1); put(15.51,thud(.4,64),-18); hit(15.95,lib('dig2',rate=.8),-27,.2); hit(16.16,lib('pop',0,.6,1.0,fo=.2),-23,.2); lay(16.2,lib('cloth1',rate=1.1),-35)
-# S10 over the wall, down to the water
-lay(17.72,lib('wh_cave',rate=.95),-23,0,.1); lay(18.85,lib('cloth2',.1,1.3,1.0,lo=200),-29,0,.1); lay(19.25,lib('splash',rate=.75),-28,.1,.1); lay(19.6,lib('creak1',.4,1.8,.8,hi=3500),-35,.1,.1); lay(20.15,lib('splash',rate=.6,hi=5000),-33,0,.1)
-# S11 sign turns over, wall falls away
-lay(20.84,lib('creak2',.05,.55,1.25),-27); hit(21.22,lib('slam',lo=80,rate=1.15),-25,0,.06); lay(21.52,lib('creak1',.45,1.2,.9),-26); hit(21.95,lib('slam',lo=40,rate=.62),-16,0,.14); put(21.95,boom(1.4,48),-14); lay(21.97,lib('wh_powder',.15,None,.7),-28)
-# S12 the order runs
-lay(22.93,lib('wh_paper',rate=.9),-24); lay(23.07,lib('unroll',1.7,3.4,1.25,lo=300),-31); lay(23.1,lib('crun',rate=1.02,hi=9000),-29,0,.05)
-for t in ST['S12_ke#legs']: step(t,-27,'dirt')
-# S13 seasick
-for t,r,p in((24.95,.72,-.3),(26.2,.66,.3),(27.35,.6,-.2)): lay(t,lib('creak1',.35,1.5,r,hi=2800),-36,p,.12)
-lay(26.55,lib('splash',rate=.5,hi=2500),-37,.3,.2); lay(26.75,np.concatenate([lib('fall1',0,.3,.6,hi=600)]),-34) ; lay(26.7,lp(liquid(1.0,240,16,.2),900)*env(int(1.0*SR),.1,.4),-27)
-# S14 left door: the boat
-hit(28.04,lib('latch',2.8,3.3),-26,-.4); lay(28.04,lib('creak1',.45,1.1,1.3),-30,-.4)
-for t in ST['S14_salih']: step(t,-30,'wood',-.3)
-lay(29.2,lib('splash',rate=.7),-32,-.2,.1); lay(28.9,lib('gull2',hi=8000),-38,-.5,.3)
-# S15 right door: the cushion
-hit(30.27,lib('slam',rate=.9),-22,-.5,.1); lay(30.1,lib('creak2',.05,.8,1.0),-29,.4); lay(30.45,lib('cloth2',.2,.9,1.1),-31,.3); hit(31.03,lib('fall1',rate=.8,hi=2500),-23,.2); put(31.03,thud(.35,70),-25); lay(31.25,lib('cloth1'),-33,.2)
-# S16 both doors shut; the hand that keeps him seated
-hit(32.24,lib('slam',rate=.95),-22,-.6,.1); hit(32.28,lib('slam',rate=1.05),-22,.6,.1); lay(34.85,lib('creak1',.45,.95,1.35),-32,.3); lay(34.9,lib('cloth1'),-32,.3); hit(35.40,lib('slap',rate=.7,hi=3500),-25,.2); lay(35.42,lib('cloth1',rate=.9),-31,.2); hit(35.76,lib('fall1',rate=.9,hi=3000),-24,.3); put(35.76,thud(.35,74),-25)
-# S17 to the lens
-lay(36.02,lib('wh_cloth2',rate=1.2),-26); lay(36.92,lib('wh_feather',rate=1.2),-29,-.6); lay(37.22,lib('boing1',rate=.85),-34,-.5)
-# S18 the book says nothing
-lay(38.0,lib('page',.6,1.6,1.1),-25); hit(38.66,lib('tap',.1,.26,.8),-25); hit(38.94,lib('tap',.1,.26,.78),-26); lay(39.22,lib('cricket'),-33,.3,.15)
-# S19 the button of the hasty sultan has no spring under it
-for k in(1,2,3,4):
-    t=39.75+k/1.62; g=0 if k<2 else -4; m=16000 if k<2 else 900; hit(t,lib('slam',rate=.8,lo=45,hi=m),-21+g,0,.1); put(t,thud(.5,56),-18+(3 if k>1 else 0)); lay(t+.03,lib('boing2',rate=.8+.05*k,hi=m),-31+g)
-    if k>1: hit(t+.02,lib('clank',rate=.8,hi=5000),-31,0,.25,.8); lay(t+.05,lib('dig2',rate=.7),-34,R.uniform(-.4,.4),.1)
-lay(40.62,lib('wh_cave',rate=.8,hi=2500),-23,0,.15); d=1.7; put(41.0,norm(lp(nz(d),130))*env(int(d*SR),.3,.4),-26)
-# S20 the roof is the button
-hit(43.13,lib('slam',lo=40,rate=.66),-17,0,.12); put(43.13,boom(1.2,50),-15); hit(43.2,lib('gear2',.2,1.2,1.0),-26,-.2,.1)
-for t,r,g in((43.18,1.0,-27),(43.75,1.1,-31),(43.98,1.15,-27),(44.55,.85,-29)): lay(t,lib('gear3',rate=r),g,-.2,.12)
-hit(43.95,lib('slam',lo=50,rate=.85),-22,0,.1); lay(43.95,lib('creak2',.05,.6,1.2),-29,-.5,.1); lay(43.5,lib('wh_cave',.3,1.5,1.1),-28); hit(44.72,lib('latch',2.8,3.3),-25,-.5,.1)
-# S21 the relay he loses
-lay(44.86,lib('wh_powder',rate=.9),-25); lay(45.1,lib('crun',rate=1.0,hi=9000),-31,-.3,.05); lay(46.2,lib('unroll',1.7,2.9,1.35,lo=300),-33,-.3)
-for t in ST['S21_ke#legs']: step(t,-29,'dirt',-.35)
-for t in(45.2,45.567,45.94,46.306,46.67,46.931): step(t,-26,'dirt',.25)
-lay(46.62,lib('wh_cloth2',rate=1.35),-26,-.6); hit(46.99,lib('fall1',rate=1.2),-22,.2); hit(47.42,lib('fall2',.6,None,1.0),-18,.1); put(47.42,thud(.5,58),-15); hit(47.68,lib('clank',rate=.9),-29,.3,.1); lay(47.45,lib('wh_powder',.1,None,.75),-32)
-# S22 the bill
-lay(47.85,lib('cloth1'),-33); lay(48.50,lib('cloth2',.2,.8,1.3),-31,-.2)
-# S23 the ledger he has been sitting on
-lay(50.93,lib('cloth2',.2,.8,1.2),-28,.1); hit(51.30,lib('bell',0,1.2,1.0,lo=300,fo=.7),-33,0,.2); hit(51.28,lib('slam',rate=.8,hi=4000),-26)
-# S24 the shoe over the button, and up again
-lay(52.2,lib('cloth1',rate=.9),-34); lay(52.65,lib('creak1',.45,1.0,1.5,hi=5000),-36); lay(53.15,lib('cloth1',rate=1.1),-34); hit(53.70,lib('slam',rate=.95,lo=50),-24,0,.08); put(53.7,thud(.45,60),-20); lay(53.76,lib('boing2',rate=.85),-26); lay(53.8,lib('wh_cloth2',rate=1.1),-26)
-for i in range(2): lay(54.1+.38*i,lib('cloth2',.2,.7,1.25,lo=250),-31,.2*(-1)**i)
+# ---- beds, one per place
+bed('birds',0,17.2,-40,lo=600); bed('waves',16.9,19.0,-35,hi=8000); bed('birds',19.0,20.3,-41,lo=600,a=3); bed('waves',20.3,22.6,-36,hi=8000); lay(18.35,lib('gull1'),-37,.4,.25)
+bed('birds',22.6,28.1,-45,lo=500,hi=2500,a=6); bed('waves',28.1,29.4,-37,hi=8000); bed('waves',29.3,31.1,-41,lo=60,hi=1600,rate=.9); bed('waves',31.1,33.1,-35,hi=8000); bed('birds',33.1,35.5,-40,lo=600,a=5); bed('waves',33.1,44.5,-41,lo=60,hi=1600,rate=.9); bed('waves',44.4,47.65,-34,hi=8000,a=2); bed('waves',47.6,48.7,-40,lo=60,hi=1800); bed('birds',48.65,sfx.DUR,-39,lo=600)
+# ---- joins (zoom, slide, flip each have their own air)
+W_=lambda t,k,r,g,p=0: lay(t,lib(k,rate=r),g,p)
+for t in(2.48,15.80,32.88): W_(t,'wh_powder',1.05,-25)
+for t in(5.78,20.13,41.33): W_(t,'wh_cloth2',.95,-24)
+lay(18.80,lib('page',.6,1.6,1.25),-25); W_(18.84,'wh_paper',1.1,-27); lay(22.42,lib('page',.6,1.6,1.1),-23); W_(30.84,'wh_powder',1.1,-26); W_(47.44,'wh_cloth2',1.1,-25); W_(48.52,'wh_powder',1.1,-25); hit(48.74,lib('slam',rate=1.1),-23,0,.08)
+# ---- running feet and flapping coats
+for k,rms,p in(('A01_salih',-24,.1),('A01_ke',-28,-.2),('A03_salih',-25,.2),('A03_ke',-26,-.2),('A05_salih',-28,-.1),('A05_ke',-26,.2)):
+    for t in ST[k]:
+        if t<17.05 or not k.startswith('A05'): step(t,rms,'dirt',p)
+for t in ST['A01_salih']+ST['A01_ke']:
+    if t<1.7: step(48.65+t,-29,'dirt')
+for k,p in(('A07_salih',.1),('A07_ke',-.2)):
+    for t in ST[k]: step(t,-26,'wood',p)
+for t in ST['B03_salih'][::1]: step(t,-30,'wood',-.2)
+for t in(33.35,33.80,34.25,34.72): step(t,-24,'wood',.35)
+for a,b in((.1,2.5),(6.0,10.3)):
+    for t in np.arange(a,b,.367): lay(t,lib('cloth1',.18,.55,1.2+R.uniform(-.1,.1),lo=500),-37,R.uniform(-.3,.3))
+# ---- labels: one soft pop each
+for t in(.42,1.48,3.34,12.26,13.62): hit(t+.06,lib('pop',0,.6,1.25,fo=.2),-33)
+# A01 caught by the shoulder
+hit(1.66,lib('slap',rate=.75,hi=5000),-21,-.1); lay(1.66,lib('cloth2',.2,.9,1.2,lo=250),-28); put(1.99,boom(1.1,48),-17); hit(2.02,lib('impact',0,1.2,1.1,hi=5000,fo=.6),-26,0,.1)
+# A02 one strike, one radish, one shadow
+lay(2.66,lib('wh_powder',rate=1.3),-29); hit(2.88,lib('dig1',0,.9),-19,.1); put(2.88,thud(.4,64),-18); hit(3.22,lib('pop',0,.6,1.0,fo=.2),-24,.2); lay(3.35,lib('cloth1',rate=1.1),-34); lay(4.60,lib('wh_metal2',rate=1.0),-24,.2,.2); put(4.98,boom(1.0,46),-17)
+# A03
+lay(8.10,lib('cloth1',rate=1.1),-33,-.2); lay(9.12,lib('wh_feather',rate=1.2),-29,-.3); lay(9.55,lib('wh_cloth2',rate=1.35),-27,.4)
+# A04 the crane, the sultan
+lay(10.42,lib('wh_cave',rate=.8),-25,0,.1); put(10.66,boom(1.4,50),-18); lay(12.95,lib('wh_cloth1',rate=1.1),-28,.1); lay(13.42,lib('cloth2',.2,1.0,1.1,lo=250),-31,-.2); lay(14.70,lib('cloth1',rate=1.2),-33); hit(14.96,lib('pop',0,.6,.9,fo=.2),-27); lay(14.92,lib('wh_cloth1',rate=1.2),-31)
+# A05 over the wall, down to the boat
+lay(16.55,lib('wh_cave',rate=.95),-23,0,.1); lay(17.45,lib('cloth2',.1,1.3,1.0,lo=200),-29,0,.1); lay(17.98,lib('twinkle',rate=1.0,lo=300),-28,0,.1); lay(18.05,lib('splash',rate=.7),-31,.1,.1); lay(18.2,lib('creak1',.4,1.2,.8,hi=3500),-36,.1,.1)
+# A06 the shadow
+put(19.10,thud(.5,58),-18); lay(19.08,lib('wh_metal2',rate=.9),-22,-.2,.2); put(19.48,boom(1.1,44),-15); lay(19.46,lib('gasp'),-29,.2)
+# A07 first under the flag
+lay(21.50,lib('cloth2',.2,.95,1.2,lo=250),-27); lay(21.60,lib('twinkle',rate=1.12,lo=300),-27,0,.1); hit(21.62,lib('dig2',rate=.9),-30,-.3); lay(21.0,lib('cloth2',.1,1.0,1.0,lo=200),-33,.2)
+# B01 the history book
+lay(22.92,lib('page',.6,1.5,1.2),-28); hit(24.48,lib('slam',lo=60,rate=1.0),-19,0,.08); put(24.48,thud(.4,62),-18); lay(25.10,lib('cloth1',rate=1.0),-31); lay(26.55,lib('cricket'),-34,.3,.15); lay(27.12,lib('page',.6,1.6,1.0),-22); lay(27.50,lib('wh_cave',rate=1.1),-24,0,.1)
+# B02 the wall comes down
+lay(28.82,lib('creak2',.05,.55,1.25),-27); hit(29.35,lib('slam',lo=40,rate=.62),-17,0,.14); put(29.35,boom(1.3,48),-15); lay(29.38,lib('wh_powder',.15,None,.7),-29)
+for t in np.arange(29.95,30.9,.12): hit(t,lib('tap',.1,.26,.8),-36,-.1)
+# B03 left door, boat
+hit(31.02,lib('latch',2.8,3.3),-26,-.4); lay(31.04,lib('creak1',.45,1.1,1.3),-31,-.4); lay(31.14,lib('twinkle',rate=1.0,lo=300),-31,0,.1); lay(31.95,lib('splash',rate=.7),-30,-.3,.1); lay(31.55,lib('gull2',hi=8000),-38,-.5,.3)
+# B04 right door, executioner
+hit(33.10,lib('latch',2.8,3.3),-26,.4); lay(33.12,lib('creak1',.35,1.3,.8),-28,.4); put(33.24,thud(.5,56),-18); put(34.08,boom(1.3,44),-15); lay(33.62,lib('gasp',rate=1.05),-31,-.4)
+# B05 both wait
+lay(35.55,lib('cloth1'),-34,-.2); lay(36.62,lib('creak1',.45,.95,1.35),-35,.2); lay(37.05,lib('cloth1'),-35,.3)
+t=39.62; g=.19
+while t<40.9: hit(t,lib('tap',.1,.26,1.15),-25,0,.05); t+=g; g=max(.075,g*.88)
+lay(39.6,lib('wh_feather',rate=.7),-29); lay(40.52,lp(liquid(1.0,240,16,.2),900)*env(int(1.0*SR),.1,.4),-24); lay(40.6,lib('boing2',rate=.6,hi=3000),-33)
+# B06 the order
+lay(41.88,lib('unroll',1.7,2.6,1.5,lo=300),-24,.1); hit(42.34,lib('fall1',rate=1.0,hi=3000),-25,.1); put(42.34,thud(.45,60),-18); lay(43.50,lib('wh_feather',rate=1.0),-29,-.1); lay(43.60,lib('twinkle',rate=1.0,lo=300),-28,0,.1)
+# B07 rowing off
+for t,r in((44.55,.7),(45.75,.6),(46.85,.65)): lay(t,lib('splash',rate=r,hi=7000),-29,.2,.1)
+lay(44.9,lib('gull1'),-37,-.4,.3); lay(45.3,lib('creak1',.4,1.3,.75,hi=2800),-36,.1,.1); lay(46.45,lib('gull2'),-38,.5,.3); lay(46.2,lib('cloth1',rate=1.1),-35)
+# C01, C02
+lay(47.64,lib('cloth2',.2,.9,1.2),-30); hit(47.93,lib('pop',0,.6,.85,fo=.2),-27); hit(48.80,lib('pop',0,.6,1.1,fo=.2),-25,-.1); hit(49.65,lib('pop',0,.6,.9,fo=.2),-25,.1); hit(50.02,lib('bell',0,1.2,1.0,lo=300,fo=.4),-30,0,.1)
 x=sfx.mix; x=np.stack([hp(x[:,c],30) for c in(0,1)],1); print('peak %.1f'%(20*np.log10(np.abs(x).max()))); x=np.tanh(x*1.0); n=int(.012*SR); x[-n:]*=np.linspace(1,0,n)[:,None]; wavfile.write('../audio/fx.wav',SR,(x*32767).clip(-32767,32767).astype('int16'))

@@ -1,10 +1,10 @@
 # word times by DTW against an espeak-ng reading made syllable by syllable
 import numpy as np,librosa,subprocess,json,os,tempfile,soundfile as sf
-T=[(0,3.76,'k','Vua giết tể tướng, hai tiếng sau đòi bấm thu hồi.'),(3.76,2.32,'o','Ta hơi vội. Tha ông ấy đi.'),
-(6.08,8.96,'k','Dạ... tha kiểu gì ạ? Đời vua khác, người ta kể, tể tướng chạy đua với đao phủ. Thắng thì sống. Đao phủ là tôi.'),(15.04,1.52,'t','Đao phủ gì mà cầm cuốc?'),
-(16.56,18.24,'k','Dạ, nghề tay trái thôi. Tôi làm vườn. Đích ở bến thuyền. Thua thì khỏi cần thuyền. Nhưng sách sử ghi: ông ngồi chờ. Kẻ phải chạy là lệnh tha. Ngồi phòng chờ sát biển mấy tiếng, mặt xanh hơn biển. Lệnh tới thì ông xuống thuyền đi đày. Không tới thì bên tôi xuống tay.'),
-(34.8,1.6,'t','Sao ngươi cứ ngồi không thế?'),(36.4,15.28,'k','Dạ, tôi ngồi không là ngài còn sống. Chắc bạn đang nghĩ: bắt chờ làm gì? Hỏi sách, sách im. Nhưng bạn nhớ ông vua không chờ, rồi hối chứ? Phòng chờ là nút thu hồi của vua. Còn ông ngồi chờ? Lệnh tha chạy thắng tôi.'),
-(51.68,2.4,'v','Tha rồi. Sổ bán rau năm nay đâu?'),(54.08,4.88,'k','Dạ... hôm nay tôi bận ngồi. Vua chừa đường sống, hay thích hành người?')]
+T=[(0,6.4,'k','Chạy thua ông làm vườn này, tể tướng mất mạng. Vì ông ta là sếp làm vườn của vua, kiêm luôn đao phủ.'),(6.4,1.6,'t','Đao phủ gì mà cầm cuốc?'),(8.0,2.8,'g','Dạ, sáng trồng rau, chiều xử tội.'),
+(10.8,10.16,'k','Người ta kể, hai trăm năm trước, vua Thổ Nhĩ Kỳ đuổi việc tể tướng Salih, rồi cho ông một cơ hội: chạy đua với đao phủ ra bến thuyền. Thắng thì sống. Thua thì chết.'),
+(20.96,2.48,'k','Salih chạy thắng, và được sống.'),(23.44,4.48,'k','Nhưng mở sách sử ra, chẳng có cuộc đua nào. Vậy ông thoát chết kiểu gì?'),
+(27.92,8.88,'k','Sách ghi: ông bị đưa vào một căn phòng sát biển, ngồi chờ lệnh vua. Vua tha thì lên thuyền, đi đày. Không tha thì đao phủ bước vào.'),(36.8,1.2,'t','Vua tha ta chưa?'),(38.0,1.68,'g','Dạ chưa. Tôi cũng đang chờ.'),
+(39.68,5.8,'k','Salih ngồi đó mấy tiếng, sợ xanh mặt. Cuối cùng lệnh tới: đi đày. Ông sống.'),(45.48,6.08,'k','Vậy là ông thoát đao phủ thật, mà chẳng chạy bước nào. Là bạn, bạn chọn chạy đua, hay ngồi chờ?')]
 y,sr=librosa.load('../audio/raw16.wav',sr=16000); H=160
 def feat(x):
     m=librosa.feature.mfcc(y=x,sr=sr,n_mfcc=20,hop_length=H,n_fft=512,n_mels=40); e=librosa.feature.rms(y=x,hop_length=H,frame_length=512)[0]; e=20*np.log10(e+1e-5); return m[1:],e

@@ -1,7 +1,7 @@
 from sets import *
 def scatter(meshes,pts,r,s=(.85,1.15)): 
     for p in pts: put(meshes[r.integers(len(meshes))],tuple(p),r.random()*6.28,r.uniform(*s))
-def garden(look='gold',near=(-10,42),dens=1.,xmax=11,gate=True,beyond=True,pend=56.6):
+def garden(look='gold',near=(-10,42),dens=1.,xmax=11,gate=True,beyond=True,pend=56.6,sides=(-1,1),wall=True):
     """rows along y, path in the middle, wall+pier+sea at the far end"""
     r=RNG(11); soil=mat('soil','#7a5233',col2='#573721',nscale=2.6,rough=1,bump=1.,bscale=22,detail=9); 
     gs=mat('ground','#7f9a4a',col2='#a88f5c',nscale=.55,rough=1,bump=.8,bscale=14,detail=9,contrast=(.42,.60)); pathm=mat('path','#d9b98a',col2='#bb9564',nscale=1.4,rough=1,bump=.9,bscale=30,detail=9)
@@ -18,9 +18,9 @@ def garden(look='gold',near=(-10,42),dens=1.,xmax=11,gate=True,beyond=True,pend=
                 if kd==1: put(br,(q[0]+.15,q[1]+.3,.10),r.random()*6,1.2)
     cy=[cypress(i,h) for i,h in((1,6.8),(2,5.6),(3,7.6))]; tr=[tree(i) for i in(1,2)]
     for y in np.arange(y0+1,42,5.2):
-        for sg in(-1,1): put(cy[r.integers(3)],(sg*(xmax+1.2+r.normal(0,.3)),y+r.normal(0,.5),0),r.random()*6,r.uniform(.85,1.1)); put(tr[r.integers(2)],(sg*(xmax+4.6+r.normal(0,.5)),y+2.4,0),r.random()*6,r.uniform(1.1,1.5))
+        for sg in sides: put(cy[r.integers(3)],(sg*(xmax+1.2+r.normal(0,.3)),y+r.normal(0,.5),0),r.random()*6,r.uniform(.85,1.1)); put(tr[r.integers(2)],(sg*(xmax+4.6+r.normal(0,.5)),y+2.4,0),r.random()*6,r.uniform(1.1,1.5))
     if gate: trellis(-1.0)
-    seatwall(42); 
+    if wall: seatwall(42)
     if beyond: quay_(pend=pend)
 def _recol(me,name,a,b): m2=me.copy(); m2.materials[0]=leafmat(name,a,b,sc=14); return m2
 def trellis(y,W=1.55,H_=2.75,rose=True):

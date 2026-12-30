@@ -11,183 +11,173 @@ Style: C,Be Vietnam Pro ExtraBold,86,&H00FFFFFF,&H00FFFFFF,&H00141014,&H90000000
 
 [Events]
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
-Dialogue: 0,0:00:00.00,0:00:00.34,C,,0,0,0,,{\pos(540,1232)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Vua{\c&H00FFFFFF&\fscx100\fscy100} giết tể tướng,
-Dialogue: 0,0:00:00.34,0:00:00.58,C,,0,0,0,,{\pos(540,1232)}Vua {\c&H003FD2FF&\fscx106\fscy106}giết{\c&H00FFFFFF&\fscx100\fscy100} tể tướng,
-Dialogue: 0,0:00:00.58,0:00:00.78,C,,0,0,0,,{\pos(540,1232)}Vua giết {\c&H003FD2FF&\fscx106\fscy106}tể{\c&H00FFFFFF&\fscx100\fscy100} tướng,
-Dialogue: 0,0:00:00.78,0:00:01.36,C,,0,0,0,,{\pos(540,1232)}Vua giết tể {\c&H003FD2FF&\fscx106\fscy106}tướng,{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:01.36,0:00:01.64,C,,0,0,0,,{\pos(540,1232)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}hai{\c&H00FFFFFF&\fscx100\fscy100} tiếng sau
-Dialogue: 0,0:00:01.64,0:00:01.85,C,,0,0,0,,{\pos(540,1232)}hai {\c&H003FD2FF&\fscx106\fscy106}tiếng{\c&H00FFFFFF&\fscx100\fscy100} sau
-Dialogue: 0,0:00:01.85,0:00:01.98,C,,0,0,0,,{\pos(540,1232)}hai tiếng {\c&H003FD2FF&\fscx106\fscy106}sau{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:01.98,0:00:02.23,C,,0,0,0,,{\pos(540,1232)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}đòi{\c&H00FFFFFF&\fscx100\fscy100} bấm thu hồi.
-Dialogue: 0,0:00:02.23,0:00:02.55,C,,0,0,0,,{\pos(540,1232)}đòi {\c&H003FD2FF&\fscx106\fscy106}bấm{\c&H00FFFFFF&\fscx100\fscy100} thu hồi.
-Dialogue: 0,0:00:02.55,0:00:02.80,C,,0,0,0,,{\pos(540,1232)}đòi bấm {\c&H003FD2FF&\fscx106\fscy106}thu{\c&H00FFFFFF&\fscx100\fscy100} hồi.
-Dialogue: 0,0:00:02.80,0:00:03.49,C,,0,0,0,,{\pos(540,1232)}đòi bấm thu {\c&H003FD2FF&\fscx106\fscy106}hồi.{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:03.49,0:00:03.68,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H00667AFF&\fscx106\fscy106}Ta{\c&H00FFFFFF&\fscx100\fscy100} hơi vội.
-Dialogue: 0,0:00:03.68,0:00:03.88,C,,0,0,0,,{\pos(540,1392)}Ta {\c&H00667AFF&\fscx106\fscy106}hơi{\c&H00FFFFFF&\fscx100\fscy100} vội.
-Dialogue: 0,0:00:03.88,0:00:04.58,C,,0,0,0,,{\pos(540,1392)}Ta hơi {\c&H00667AFF&\fscx106\fscy106}vội.{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:04.58,0:00:04.85,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H00667AFF&\fscx106\fscy106}Tha{\c&H00FFFFFF&\fscx100\fscy100} ông ấy đi.
-Dialogue: 0,0:00:04.85,0:00:04.98,C,,0,0,0,,{\pos(540,1392)}Tha {\c&H00667AFF&\fscx106\fscy106}ông{\c&H00FFFFFF&\fscx100\fscy100} ấy đi.
-Dialogue: 0,0:00:04.98,0:00:05.13,C,,0,0,0,,{\pos(540,1392)}Tha ông {\c&H00667AFF&\fscx106\fscy106}ấy{\c&H00FFFFFF&\fscx100\fscy100} đi.
-Dialogue: 0,0:00:05.13,0:00:05.62,C,,0,0,0,,{\pos(540,1392)}Tha ông ấy {\c&H00667AFF&\fscx106\fscy106}đi.{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:05.62,0:00:06.47,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Dạ...{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:06.47,0:00:06.74,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}tha{\c&H00FFFFFF&\fscx100\fscy100} kiểu gì ạ?
-Dialogue: 0,0:00:06.74,0:00:06.89,C,,0,0,0,,{\pos(540,1392)}tha {\c&H003FD2FF&\fscx106\fscy106}kiểu{\c&H00FFFFFF&\fscx100\fscy100} gì ạ?
-Dialogue: 0,0:00:06.89,0:00:07.14,C,,0,0,0,,{\pos(540,1392)}tha kiểu {\c&H003FD2FF&\fscx106\fscy106}gì{\c&H00FFFFFF&\fscx100\fscy100} ạ?
-Dialogue: 0,0:00:07.14,0:00:07.65,C,,0,0,0,,{\pos(540,1392)}tha kiểu gì {\c&H003FD2FF&\fscx106\fscy106}ạ?{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:07.65,0:00:07.92,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Đời{\c&H00FFFFFF&\fscx100\fscy100} vua khác,
-Dialogue: 0,0:00:07.92,0:00:08.16,C,,0,0,0,,{\pos(540,1392)}Đời {\c&H003FD2FF&\fscx106\fscy106}vua{\c&H00FFFFFF&\fscx100\fscy100} khác,
-Dialogue: 0,0:00:08.16,0:00:08.58,C,,0,0,0,,{\pos(540,1392)}Đời vua {\c&H003FD2FF&\fscx106\fscy106}khác,{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:08.58,0:00:08.75,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}người{\c&H00FFFFFF&\fscx100\fscy100} ta kể,
-Dialogue: 0,0:00:08.75,0:00:08.91,C,,0,0,0,,{\pos(540,1392)}người {\c&H003FD2FF&\fscx106\fscy106}ta{\c&H00FFFFFF&\fscx100\fscy100} kể,
-Dialogue: 0,0:00:08.91,0:00:09.44,C,,0,0,0,,{\pos(540,1392)}người ta {\c&H003FD2FF&\fscx106\fscy106}kể,{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:09.44,0:00:09.70,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}tể{\c&H00FFFFFF&\fscx100\fscy100} tướng chạy đua
-Dialogue: 0,0:00:09.70,0:00:09.97,C,,0,0,0,,{\pos(540,1392)}tể {\c&H003FD2FF&\fscx106\fscy106}tướng{\c&H00FFFFFF&\fscx100\fscy100} chạy đua
-Dialogue: 0,0:00:09.97,0:00:10.18,C,,0,0,0,,{\pos(540,1392)}tể tướng {\c&H003FD2FF&\fscx106\fscy106}chạy{\c&H00FFFFFF&\fscx100\fscy100} đua
-Dialogue: 0,0:00:10.18,0:00:10.38,C,,0,0,0,,{\pos(540,1392)}tể tướng chạy {\c&H003FD2FF&\fscx106\fscy106}đua{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:10.38,0:00:10.54,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}với{\c&H00FFFFFF&\fscx100\fscy100} đao phủ.
-Dialogue: 0,0:00:10.54,0:00:10.73,C,,0,0,0,,{\pos(540,1392)}với {\c&H003FD2FF&\fscx106\fscy106}đao{\c&H00FFFFFF&\fscx100\fscy100} phủ.
-Dialogue: 0,0:00:10.73,0:00:11.28,C,,0,0,0,,{\pos(540,1392)}với đao {\c&H003FD2FF&\fscx106\fscy106}phủ.{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:11.28,0:00:11.67,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Thắng{\c&H00FFFFFF&\fscx100\fscy100} thì sống.
-Dialogue: 0,0:00:11.67,0:00:11.84,C,,0,0,0,,{\pos(540,1392)}Thắng {\c&H003FD2FF&\fscx106\fscy106}thì{\c&H00FFFFFF&\fscx100\fscy100} sống.
-Dialogue: 0,0:00:11.84,0:00:12.46,C,,0,0,0,,{\pos(540,1392)}Thắng thì {\c&H003FD2FF&\fscx106\fscy106}sống.{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:12.46,0:00:12.71,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Đao{\c&H00FFFFFF&\fscx100\fscy100} phủ là tôi.
-Dialogue: 0,0:00:12.71,0:00:13.12,C,,0,0,0,,{\pos(540,1392)}Đao {\c&H003FD2FF&\fscx106\fscy106}phủ{\c&H00FFFFFF&\fscx100\fscy100} là tôi.
-Dialogue: 0,0:00:13.12,0:00:13.32,C,,0,0,0,,{\pos(540,1392)}Đao phủ {\c&H003FD2FF&\fscx106\fscy106}là{\c&H00FFFFFF&\fscx100\fscy100} tôi.
-Dialogue: 0,0:00:13.32,0:00:13.91,C,,0,0,0,,{\pos(540,1392)}Đao phủ là {\c&H003FD2FF&\fscx106\fscy106}tôi.{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:13.91,0:00:14.14,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H008FE05F&\fscx106\fscy106}Đao{\c&H00FFFFFF&\fscx100\fscy100} phủ gì
-Dialogue: 0,0:00:14.14,0:00:14.37,C,,0,0,0,,{\pos(540,1392)}Đao {\c&H008FE05F&\fscx106\fscy106}phủ{\c&H00FFFFFF&\fscx100\fscy100} gì
-Dialogue: 0,0:00:14.37,0:00:14.55,C,,0,0,0,,{\pos(540,1392)}Đao phủ {\c&H008FE05F&\fscx106\fscy106}gì{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:14.55,0:00:14.67,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H008FE05F&\fscx106\fscy106}mà{\c&H00FFFFFF&\fscx100\fscy100} cầm cuốc?
-Dialogue: 0,0:00:14.67,0:00:14.87,C,,0,0,0,,{\pos(540,1392)}mà {\c&H008FE05F&\fscx106\fscy106}cầm{\c&H00FFFFFF&\fscx100\fscy100} cuốc?
-Dialogue: 0,0:00:14.87,0:00:15.32,C,,0,0,0,,{\pos(540,1392)}mà cầm {\c&H008FE05F&\fscx106\fscy106}cuốc?{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:15.32,0:00:15.85,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Dạ,{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:15.85,0:00:16.09,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}nghề{\c&H00FFFFFF&\fscx100\fscy100} tay trái thôi.
-Dialogue: 0,0:00:16.09,0:00:16.24,C,,0,0,0,,{\pos(540,1392)}nghề {\c&H003FD2FF&\fscx106\fscy106}tay{\c&H00FFFFFF&\fscx100\fscy100} trái thôi.
-Dialogue: 0,0:00:16.24,0:00:16.53,C,,0,0,0,,{\pos(540,1392)}nghề tay {\c&H003FD2FF&\fscx106\fscy106}trái{\c&H00FFFFFF&\fscx100\fscy100} thôi.
-Dialogue: 0,0:00:16.53,0:00:17.13,C,,0,0,0,,{\pos(540,1392)}nghề tay trái {\c&H003FD2FF&\fscx106\fscy106}thôi.{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:17.13,0:00:17.50,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Tôi{\c&H00FFFFFF&\fscx100\fscy100} làm vườn.
-Dialogue: 0,0:00:17.50,0:00:18.04,C,,0,0,0,,{\pos(540,1392)}Tôi {\c&H003FD2FF&\fscx106\fscy106}làm{\c&H00FFFFFF&\fscx100\fscy100} vườn.
-Dialogue: 0,0:00:18.04,0:00:18.22,C,,0,0,0,,{\pos(540,1392)}Tôi làm {\c&H003FD2FF&\fscx106\fscy106}vườn.{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:18.22,0:00:18.30,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Đích{\c&H00FFFFFF&\fscx100\fscy100} ở bến thuyền.
-Dialogue: 0,0:00:18.30,0:00:18.45,C,,0,0,0,,{\pos(540,1392)}Đích {\c&H003FD2FF&\fscx106\fscy106}ở{\c&H00FFFFFF&\fscx100\fscy100} bến thuyền.
-Dialogue: 0,0:00:18.45,0:00:18.60,C,,0,0,0,,{\pos(540,1392)}Đích ở {\c&H003FD2FF&\fscx106\fscy106}bến{\c&H00FFFFFF&\fscx100\fscy100} thuyền.
-Dialogue: 0,0:00:18.60,0:00:19.19,C,,0,0,0,,{\pos(540,1392)}Đích ở bến {\c&H003FD2FF&\fscx106\fscy106}thuyền.{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:19.19,0:00:19.60,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Thua{\c&H00FFFFFF&\fscx100\fscy100} thì
-Dialogue: 0,0:00:19.60,0:00:19.73,C,,0,0,0,,{\pos(540,1392)}Thua {\c&H003FD2FF&\fscx106\fscy106}thì{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:19.73,0:00:20.04,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}khỏi{\c&H00FFFFFF&\fscx100\fscy100} cần thuyền.
-Dialogue: 0,0:00:20.04,0:00:20.21,C,,0,0,0,,{\pos(540,1392)}khỏi {\c&H003FD2FF&\fscx106\fscy106}cần{\c&H00FFFFFF&\fscx100\fscy100} thuyền.
-Dialogue: 0,0:00:20.21,0:00:20.82,C,,0,0,0,,{\pos(540,1392)}khỏi cần {\c&H003FD2FF&\fscx106\fscy106}thuyền.{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:20.82,0:00:21.15,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Nhưng{\c&H00FFFFFF&\fscx100\fscy100} sách sử ghi:
-Dialogue: 0,0:00:21.15,0:00:21.29,C,,0,0,0,,{\pos(540,1392)}Nhưng {\c&H003FD2FF&\fscx106\fscy106}sách{\c&H00FFFFFF&\fscx100\fscy100} sử ghi:
-Dialogue: 0,0:00:21.29,0:00:21.54,C,,0,0,0,,{\pos(540,1392)}Nhưng sách {\c&H003FD2FF&\fscx106\fscy106}sử{\c&H00FFFFFF&\fscx100\fscy100} ghi:
-Dialogue: 0,0:00:21.54,0:00:22.10,C,,0,0,0,,{\pos(540,1392)}Nhưng sách sử {\c&H003FD2FF&\fscx106\fscy106}ghi:{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:22.10,0:00:22.36,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}ông{\c&H00FFFFFF&\fscx100\fscy100} ngồi chờ.
-Dialogue: 0,0:00:22.36,0:00:22.55,C,,0,0,0,,{\pos(540,1392)}ông {\c&H003FD2FF&\fscx106\fscy106}ngồi{\c&H00FFFFFF&\fscx100\fscy100} chờ.
-Dialogue: 0,0:00:22.55,0:00:23.15,C,,0,0,0,,{\pos(540,1392)}ông ngồi {\c&H003FD2FF&\fscx106\fscy106}chờ.{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:23.15,0:00:23.37,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Kẻ{\c&H00FFFFFF&\fscx100\fscy100} phải chạy
-Dialogue: 0,0:00:23.37,0:00:23.51,C,,0,0,0,,{\pos(540,1392)}Kẻ {\c&H003FD2FF&\fscx106\fscy106}phải{\c&H00FFFFFF&\fscx100\fscy100} chạy
-Dialogue: 0,0:00:23.51,0:00:23.91,C,,0,0,0,,{\pos(540,1392)}Kẻ phải {\c&H003FD2FF&\fscx106\fscy106}chạy{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:23.91,0:00:24.09,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}là{\c&H00FFFFFF&\fscx100\fscy100} lệnh tha.
-Dialogue: 0,0:00:24.09,0:00:24.29,C,,0,0,0,,{\pos(540,1392)}là {\c&H003FD2FF&\fscx106\fscy106}lệnh{\c&H00FFFFFF&\fscx100\fscy100} tha.
-Dialogue: 0,0:00:24.29,0:00:24.91,C,,0,0,0,,{\pos(540,1392)}là lệnh {\c&H003FD2FF&\fscx106\fscy106}tha.{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:24.91,0:00:25.12,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Ngồi{\c&H00FFFFFF&\fscx100\fscy100} phòng chờ
-Dialogue: 0,0:00:25.12,0:00:25.32,C,,0,0,0,,{\pos(540,1392)}Ngồi {\c&H003FD2FF&\fscx106\fscy106}phòng{\c&H00FFFFFF&\fscx100\fscy100} chờ
-Dialogue: 0,0:00:25.32,0:00:25.51,C,,0,0,0,,{\pos(540,1392)}Ngồi phòng {\c&H003FD2FF&\fscx106\fscy106}chờ{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:25.51,0:00:25.70,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}sát{\c&H00FFFFFF&\fscx100\fscy100} biển mấy tiếng,
-Dialogue: 0,0:00:25.70,0:00:25.94,C,,0,0,0,,{\pos(540,1392)}sát {\c&H003FD2FF&\fscx106\fscy106}biển{\c&H00FFFFFF&\fscx100\fscy100} mấy tiếng,
-Dialogue: 0,0:00:25.94,0:00:26.20,C,,0,0,0,,{\pos(540,1392)}sát biển {\c&H003FD2FF&\fscx106\fscy106}mấy{\c&H00FFFFFF&\fscx100\fscy100} tiếng,
-Dialogue: 0,0:00:26.20,0:00:26.68,C,,0,0,0,,{\pos(540,1392)}sát biển mấy {\c&H003FD2FF&\fscx106\fscy106}tiếng,{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:26.68,0:00:26.94,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}mặt{\c&H00FFFFFF&\fscx100\fscy100} xanh hơn biển.
-Dialogue: 0,0:00:26.94,0:00:27.30,C,,0,0,0,,{\pos(540,1392)}mặt {\c&H003FD2FF&\fscx106\fscy106}xanh{\c&H00FFFFFF&\fscx100\fscy100} hơn biển.
-Dialogue: 0,0:00:27.30,0:00:27.45,C,,0,0,0,,{\pos(540,1392)}mặt xanh {\c&H003FD2FF&\fscx106\fscy106}hơn{\c&H00FFFFFF&\fscx100\fscy100} biển.
-Dialogue: 0,0:00:27.45,0:00:28.01,C,,0,0,0,,{\pos(540,1392)}mặt xanh hơn {\c&H003FD2FF&\fscx106\fscy106}biển.{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:28.01,0:00:28.28,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Lệnh{\c&H00FFFFFF&\fscx100\fscy100} tới thì ông
-Dialogue: 0,0:00:28.28,0:00:28.62,C,,0,0,0,,{\pos(540,1392)}Lệnh {\c&H003FD2FF&\fscx106\fscy106}tới{\c&H00FFFFFF&\fscx100\fscy100} thì ông
-Dialogue: 0,0:00:28.62,0:00:28.78,C,,0,0,0,,{\pos(540,1392)}Lệnh tới {\c&H003FD2FF&\fscx106\fscy106}thì{\c&H00FFFFFF&\fscx100\fscy100} ông
-Dialogue: 0,0:00:28.78,0:00:28.92,C,,0,0,0,,{\pos(540,1392)}Lệnh tới thì {\c&H003FD2FF&\fscx106\fscy106}ông{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:28.92,0:00:29.18,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}xuống{\c&H00FFFFFF&\fscx100\fscy100} thuyền đi đày.
-Dialogue: 0,0:00:29.18,0:00:29.39,C,,0,0,0,,{\pos(540,1392)}xuống {\c&H003FD2FF&\fscx106\fscy106}thuyền{\c&H00FFFFFF&\fscx100\fscy100} đi đày.
-Dialogue: 0,0:00:29.39,0:00:29.60,C,,0,0,0,,{\pos(540,1392)}xuống thuyền {\c&H003FD2FF&\fscx106\fscy106}đi{\c&H00FFFFFF&\fscx100\fscy100} đày.
-Dialogue: 0,0:00:29.60,0:00:30.06,C,,0,0,0,,{\pos(540,1392)}xuống thuyền đi {\c&H003FD2FF&\fscx106\fscy106}đày.{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:30.06,0:00:30.35,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Không{\c&H00FFFFFF&\fscx100\fscy100} tới thì
-Dialogue: 0,0:00:30.35,0:00:30.77,C,,0,0,0,,{\pos(540,1392)}Không {\c&H003FD2FF&\fscx106\fscy106}tới{\c&H00FFFFFF&\fscx100\fscy100} thì
-Dialogue: 0,0:00:30.77,0:00:30.93,C,,0,0,0,,{\pos(540,1392)}Không tới {\c&H003FD2FF&\fscx106\fscy106}thì{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:30.93,0:00:31.15,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}bên{\c&H00FFFFFF&\fscx100\fscy100} tôi xuống tay.
-Dialogue: 0,0:00:31.15,0:00:31.39,C,,0,0,0,,{\pos(540,1392)}bên {\c&H003FD2FF&\fscx106\fscy106}tôi{\c&H00FFFFFF&\fscx100\fscy100} xuống tay.
-Dialogue: 0,0:00:31.39,0:00:31.68,C,,0,0,0,,{\pos(540,1392)}bên tôi {\c&H003FD2FF&\fscx106\fscy106}xuống{\c&H00FFFFFF&\fscx100\fscy100} tay.
-Dialogue: 0,0:00:31.68,0:00:32.21,C,,0,0,0,,{\pos(540,1392)}bên tôi xuống {\c&H003FD2FF&\fscx106\fscy106}tay.{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:32.21,0:00:32.43,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H008FE05F&\fscx106\fscy106}Sao{\c&H00FFFFFF&\fscx100\fscy100} ngươi cứ
-Dialogue: 0,0:00:32.43,0:00:32.65,C,,0,0,0,,{\pos(540,1392)}Sao {\c&H008FE05F&\fscx106\fscy106}ngươi{\c&H00FFFFFF&\fscx100\fscy100} cứ
-Dialogue: 0,0:00:32.65,0:00:32.79,C,,0,0,0,,{\pos(540,1392)}Sao ngươi {\c&H008FE05F&\fscx106\fscy106}cứ{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:32.79,0:00:32.98,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H008FE05F&\fscx106\fscy106}ngồi{\c&H00FFFFFF&\fscx100\fscy100} không thế?
-Dialogue: 0,0:00:32.98,0:00:33.22,C,,0,0,0,,{\pos(540,1392)}ngồi {\c&H008FE05F&\fscx106\fscy106}không{\c&H00FFFFFF&\fscx100\fscy100} thế?
-Dialogue: 0,0:00:33.22,0:00:33.69,C,,0,0,0,,{\pos(540,1392)}ngồi không {\c&H008FE05F&\fscx106\fscy106}thế?{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:33.69,0:00:34.28,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Dạ,{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:34.28,0:00:34.47,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}tôi{\c&H00FFFFFF&\fscx100\fscy100} ngồi không
-Dialogue: 0,0:00:34.47,0:00:34.67,C,,0,0,0,,{\pos(540,1392)}tôi {\c&H003FD2FF&\fscx106\fscy106}ngồi{\c&H00FFFFFF&\fscx100\fscy100} không
-Dialogue: 0,0:00:34.67,0:00:35.01,C,,0,0,0,,{\pos(540,1392)}tôi ngồi {\c&H003FD2FF&\fscx106\fscy106}không{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:35.01,0:00:35.16,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}là{\c&H00FFFFFF&\fscx100\fscy100} ngài còn sống.
-Dialogue: 0,0:00:35.16,0:00:35.36,C,,0,0,0,,{\pos(540,1392)}là {\c&H003FD2FF&\fscx106\fscy106}ngài{\c&H00FFFFFF&\fscx100\fscy100} còn sống.
-Dialogue: 0,0:00:35.36,0:00:35.51,C,,0,0,0,,{\pos(540,1392)}là ngài {\c&H003FD2FF&\fscx106\fscy106}còn{\c&H00FFFFFF&\fscx100\fscy100} sống.
-Dialogue: 0,0:00:35.51,0:00:36.19,C,,0,0,0,,{\pos(540,1392)}là ngài còn {\c&H003FD2FF&\fscx106\fscy106}sống.{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:36.19,0:00:36.37,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Chắc{\c&H00FFFFFF&\fscx100\fscy100} bạn đang nghĩ:
-Dialogue: 0,0:00:36.37,0:00:36.59,C,,0,0,0,,{\pos(540,1392)}Chắc {\c&H003FD2FF&\fscx106\fscy106}bạn{\c&H00FFFFFF&\fscx100\fscy100} đang nghĩ:
-Dialogue: 0,0:00:36.59,0:00:36.76,C,,0,0,0,,{\pos(540,1392)}Chắc bạn {\c&H003FD2FF&\fscx106\fscy106}đang{\c&H00FFFFFF&\fscx100\fscy100} nghĩ:
-Dialogue: 0,0:00:36.76,0:00:37.24,C,,0,0,0,,{\pos(540,1392)}Chắc bạn đang {\c&H003FD2FF&\fscx106\fscy106}nghĩ:{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:37.24,0:00:37.46,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}bắt{\c&H00FFFFFF&\fscx100\fscy100} chờ làm gì?
-Dialogue: 0,0:00:37.46,0:00:37.69,C,,0,0,0,,{\pos(540,1392)}bắt {\c&H003FD2FF&\fscx106\fscy106}chờ{\c&H00FFFFFF&\fscx100\fscy100} làm gì?
-Dialogue: 0,0:00:37.69,0:00:37.85,C,,0,0,0,,{\pos(540,1392)}bắt chờ {\c&H003FD2FF&\fscx106\fscy106}làm{\c&H00FFFFFF&\fscx100\fscy100} gì?
-Dialogue: 0,0:00:37.85,0:00:38.37,C,,0,0,0,,{\pos(540,1392)}bắt chờ làm {\c&H003FD2FF&\fscx106\fscy106}gì?{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:38.37,0:00:38.60,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Hỏi{\c&H00FFFFFF&\fscx100\fscy100} sách,
-Dialogue: 0,0:00:38.60,0:00:38.94,C,,0,0,0,,{\pos(540,1392)}Hỏi {\c&H003FD2FF&\fscx106\fscy106}sách,{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:38.94,0:00:39.22,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}sách{\c&H00FFFFFF&\fscx100\fscy100} im.
-Dialogue: 0,0:00:39.22,0:00:39.79,C,,0,0,0,,{\pos(540,1392)}sách {\c&H003FD2FF&\fscx106\fscy106}im.{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:39.79,0:00:39.97,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Nhưng{\c&H00FFFFFF&\fscx100\fscy100} bạn nhớ
-Dialogue: 0,0:00:39.97,0:00:40.15,C,,0,0,0,,{\pos(540,1392)}Nhưng {\c&H003FD2FF&\fscx106\fscy106}bạn{\c&H00FFFFFF&\fscx100\fscy100} nhớ
-Dialogue: 0,0:00:40.15,0:00:40.67,C,,0,0,0,,{\pos(540,1392)}Nhưng bạn {\c&H003FD2FF&\fscx106\fscy106}nhớ{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:40.67,0:00:40.92,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}ông{\c&H00FFFFFF&\fscx100\fscy100} vua không chờ,
-Dialogue: 0,0:00:40.92,0:00:41.16,C,,0,0,0,,{\pos(540,1392)}ông {\c&H003FD2FF&\fscx106\fscy106}vua{\c&H00FFFFFF&\fscx100\fscy100} không chờ,
-Dialogue: 0,0:00:41.16,0:00:41.39,C,,0,0,0,,{\pos(540,1392)}ông vua {\c&H003FD2FF&\fscx106\fscy106}không{\c&H00FFFFFF&\fscx100\fscy100} chờ,
-Dialogue: 0,0:00:41.39,0:00:41.82,C,,0,0,0,,{\pos(540,1392)}ông vua không {\c&H003FD2FF&\fscx106\fscy106}chờ,{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:41.82,0:00:42.07,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}rồi{\c&H00FFFFFF&\fscx100\fscy100} hối chứ?
-Dialogue: 0,0:00:42.07,0:00:42.31,C,,0,0,0,,{\pos(540,1392)}rồi {\c&H003FD2FF&\fscx106\fscy106}hối{\c&H00FFFFFF&\fscx100\fscy100} chứ?
-Dialogue: 0,0:00:42.31,0:00:42.83,C,,0,0,0,,{\pos(540,1392)}rồi hối {\c&H003FD2FF&\fscx106\fscy106}chứ?{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:42.83,0:00:43.09,C,,0,0,0,,{\pos(540,1500)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Phòng{\c&H00FFFFFF&\fscx100\fscy100} chờ là
-Dialogue: 0,0:00:43.09,0:00:43.39,C,,0,0,0,,{\pos(540,1500)}Phòng {\c&H003FD2FF&\fscx106\fscy106}chờ{\c&H00FFFFFF&\fscx100\fscy100} là
-Dialogue: 0,0:00:43.39,0:00:43.49,C,,0,0,0,,{\pos(540,1500)}Phòng chờ {\c&H003FD2FF&\fscx106\fscy106}là{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:43.49,0:00:43.67,C,,0,0,0,,{\pos(540,1500)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}nút{\c&H00FFFFFF&\fscx100\fscy100} thu hồi của vua.
-Dialogue: 0,0:00:43.67,0:00:43.94,C,,0,0,0,,{\pos(540,1500)}nút {\c&H003FD2FF&\fscx106\fscy106}thu{\c&H00FFFFFF&\fscx100\fscy100} hồi của vua.
-Dialogue: 0,0:00:43.94,0:00:44.18,C,,0,0,0,,{\pos(540,1500)}nút thu {\c&H003FD2FF&\fscx106\fscy106}hồi{\c&H00FFFFFF&\fscx100\fscy100} của vua.
-Dialogue: 0,0:00:44.18,0:00:44.33,C,,0,0,0,,{\pos(540,1500)}nút thu hồi {\c&H003FD2FF&\fscx106\fscy106}của{\c&H00FFFFFF&\fscx100\fscy100} vua.
-Dialogue: 0,0:00:44.33,0:00:44.93,C,,0,0,0,,{\pos(540,1500)}nút thu hồi của {\c&H003FD2FF&\fscx106\fscy106}vua.{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:44.93,0:00:45.14,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Còn{\c&H00FFFFFF&\fscx100\fscy100} ông ngồi chờ?
-Dialogue: 0,0:00:45.14,0:00:45.32,C,,0,0,0,,{\pos(540,1392)}Còn {\c&H003FD2FF&\fscx106\fscy106}ông{\c&H00FFFFFF&\fscx100\fscy100} ngồi chờ?
-Dialogue: 0,0:00:45.32,0:00:45.50,C,,0,0,0,,{\pos(540,1392)}Còn ông {\c&H003FD2FF&\fscx106\fscy106}ngồi{\c&H00FFFFFF&\fscx100\fscy100} chờ?
-Dialogue: 0,0:00:45.50,0:00:46.07,C,,0,0,0,,{\pos(540,1392)}Còn ông ngồi {\c&H003FD2FF&\fscx106\fscy106}chờ?{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:46.07,0:00:46.27,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Lệnh{\c&H00FFFFFF&\fscx100\fscy100} tha
-Dialogue: 0,0:00:46.27,0:00:46.76,C,,0,0,0,,{\pos(540,1392)}Lệnh {\c&H003FD2FF&\fscx106\fscy106}tha{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:46.76,0:00:47.03,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}chạy{\c&H00FFFFFF&\fscx100\fscy100} thắng tôi.
-Dialogue: 0,0:00:47.03,0:00:47.30,C,,0,0,0,,{\pos(540,1392)}chạy {\c&H003FD2FF&\fscx106\fscy106}thắng{\c&H00FFFFFF&\fscx100\fscy100} tôi.
-Dialogue: 0,0:00:47.30,0:00:47.84,C,,0,0,0,,{\pos(540,1392)}chạy thắng {\c&H003FD2FF&\fscx106\fscy106}tôi.{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:47.84,0:00:48.07,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H00FFBE79&\fscx106\fscy106}Tha{\c&H00FFFFFF&\fscx100\fscy100} rồi.
-Dialogue: 0,0:00:48.07,0:00:48.67,C,,0,0,0,,{\pos(540,1392)}Tha {\c&H00FFBE79&\fscx106\fscy106}rồi.{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:48.67,0:00:48.92,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H00FFBE79&\fscx106\fscy106}Sổ{\c&H00FFFFFF&\fscx100\fscy100} bán rau
-Dialogue: 0,0:00:48.92,0:00:49.07,C,,0,0,0,,{\pos(540,1392)}Sổ {\c&H00FFBE79&\fscx106\fscy106}bán{\c&H00FFFFFF&\fscx100\fscy100} rau
-Dialogue: 0,0:00:49.07,0:00:49.22,C,,0,0,0,,{\pos(540,1392)}Sổ bán {\c&H00FFBE79&\fscx106\fscy106}rau{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:49.22,0:00:49.41,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H00FFBE79&\fscx106\fscy106}năm{\c&H00FFFFFF&\fscx100\fscy100} nay đâu?
-Dialogue: 0,0:00:49.41,0:00:49.58,C,,0,0,0,,{\pos(540,1392)}năm {\c&H00FFBE79&\fscx106\fscy106}nay{\c&H00FFFFFF&\fscx100\fscy100} đâu?
-Dialogue: 0,0:00:49.58,0:00:50.06,C,,0,0,0,,{\pos(540,1392)}năm nay {\c&H00FFBE79&\fscx106\fscy106}đâu?{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:50.06,0:00:50.65,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Dạ...{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:50.65,0:00:50.94,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}hôm{\c&H00FFFFFF&\fscx100\fscy100} nay
-Dialogue: 0,0:00:50.94,0:00:51.14,C,,0,0,0,,{\pos(540,1392)}hôm {\c&H003FD2FF&\fscx106\fscy106}nay{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:51.14,0:00:51.39,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}tôi{\c&H00FFFFFF&\fscx100\fscy100} bận ngồi.
-Dialogue: 0,0:00:51.39,0:00:51.54,C,,0,0,0,,{\pos(540,1392)}tôi {\c&H003FD2FF&\fscx106\fscy106}bận{\c&H00FFFFFF&\fscx100\fscy100} ngồi.
-Dialogue: 0,0:00:51.54,0:00:52.13,C,,0,0,0,,{\pos(540,1392)}tôi bận {\c&H003FD2FF&\fscx106\fscy106}ngồi.{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:52.13,0:00:52.42,C,,0,0,0,,{\pos(540,1440)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Vua{\c&H00FFFFFF&\fscx100\fscy100} chừa đường sống,
-Dialogue: 0,0:00:52.42,0:00:52.67,C,,0,0,0,,{\pos(540,1440)}Vua {\c&H003FD2FF&\fscx106\fscy106}chừa{\c&H00FFFFFF&\fscx100\fscy100} đường sống,
-Dialogue: 0,0:00:52.67,0:00:52.88,C,,0,0,0,,{\pos(540,1440)}Vua chừa {\c&H003FD2FF&\fscx106\fscy106}đường{\c&H00FFFFFF&\fscx100\fscy100} sống,
-Dialogue: 0,0:00:52.88,0:00:53.40,C,,0,0,0,,{\pos(540,1440)}Vua chừa đường {\c&H003FD2FF&\fscx106\fscy106}sống,{\c&H00FFFFFF&\fscx100\fscy100}
-Dialogue: 0,0:00:53.40,0:00:53.70,C,,0,0,0,,{\pos(540,1262)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}hay{\c&H00FFFFFF&\fscx100\fscy100} thích hành người?
-Dialogue: 0,0:00:53.70,0:00:53.82,C,,0,0,0,,{\pos(540,1262)}hay {\c&H003FD2FF&\fscx106\fscy106}thích{\c&H00FFFFFF&\fscx100\fscy100} hành người?
-Dialogue: 0,0:00:53.82,0:00:54.05,C,,0,0,0,,{\pos(540,1262)}hay thích {\c&H003FD2FF&\fscx106\fscy106}hành{\c&H00FFFFFF&\fscx100\fscy100} người?
-Dialogue: 0,0:00:54.05,0:00:54.74,C,,0,0,0,,{\pos(540,1262)}hay thích hành {\c&H003FD2FF&\fscx106\fscy106}người?{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:00.00,0:00:00.19,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Chạy{\c&H00FFFFFF&\fscx100\fscy100} thua ông
+Dialogue: 0,0:00:00.19,0:00:00.43,C,,0,0,0,,{\pos(540,1392)}Chạy {\c&H003FD2FF&\fscx106\fscy106}thua{\c&H00FFFFFF&\fscx100\fscy100} ông
+Dialogue: 0,0:00:00.43,0:00:00.56,C,,0,0,0,,{\pos(540,1392)}Chạy thua {\c&H003FD2FF&\fscx106\fscy106}ông{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:00.56,0:00:00.73,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}làm{\c&H00FFFFFF&\fscx100\fscy100} vườn này,
+Dialogue: 0,0:00:00.73,0:00:00.99,C,,0,0,0,,{\pos(540,1392)}làm {\c&H003FD2FF&\fscx106\fscy106}vườn{\c&H00FFFFFF&\fscx100\fscy100} này,
+Dialogue: 0,0:00:00.99,0:00:01.46,C,,0,0,0,,{\pos(540,1392)}làm vườn {\c&H003FD2FF&\fscx106\fscy106}này,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:01.46,0:00:01.74,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}tể{\c&H00FFFFFF&\fscx100\fscy100} tướng mất mạng.
+Dialogue: 0,0:00:01.74,0:00:01.96,C,,0,0,0,,{\pos(540,1392)}tể {\c&H003FD2FF&\fscx106\fscy106}tướng{\c&H00FFFFFF&\fscx100\fscy100} mất mạng.
+Dialogue: 0,0:00:01.96,0:00:02.15,C,,0,0,0,,{\pos(540,1392)}tể tướng {\c&H003FD2FF&\fscx106\fscy106}mất{\c&H00FFFFFF&\fscx100\fscy100} mạng.
+Dialogue: 0,0:00:02.15,0:00:02.69,C,,0,0,0,,{\pos(540,1392)}tể tướng mất {\c&H003FD2FF&\fscx106\fscy106}mạng.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:02.69,0:00:02.88,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Vì{\c&H00FFFFFF&\fscx100\fscy100} ông ta là sếp
+Dialogue: 0,0:00:02.88,0:00:03.02,C,,0,0,0,,{\pos(540,1392)}Vì {\c&H003FD2FF&\fscx106\fscy106}ông{\c&H00FFFFFF&\fscx100\fscy100} ta là sếp
+Dialogue: 0,0:00:03.02,0:00:03.22,C,,0,0,0,,{\pos(540,1392)}Vì ông {\c&H003FD2FF&\fscx106\fscy106}ta{\c&H00FFFFFF&\fscx100\fscy100} là sếp
+Dialogue: 0,0:00:03.22,0:00:03.35,C,,0,0,0,,{\pos(540,1392)}Vì ông ta {\c&H003FD2FF&\fscx106\fscy106}là{\c&H00FFFFFF&\fscx100\fscy100} sếp
+Dialogue: 0,0:00:03.35,0:00:03.57,C,,0,0,0,,{\pos(540,1392)}Vì ông ta là {\c&H003FD2FF&\fscx106\fscy106}sếp{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:03.57,0:00:03.83,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}làm{\c&H00FFFFFF&\fscx100\fscy100} vườn của vua,
+Dialogue: 0,0:00:03.83,0:00:04.04,C,,0,0,0,,{\pos(540,1392)}làm {\c&H003FD2FF&\fscx106\fscy106}vườn{\c&H00FFFFFF&\fscx100\fscy100} của vua,
+Dialogue: 0,0:00:04.04,0:00:04.17,C,,0,0,0,,{\pos(540,1392)}làm vườn {\c&H003FD2FF&\fscx106\fscy106}của{\c&H00FFFFFF&\fscx100\fscy100} vua,
+Dialogue: 0,0:00:04.17,0:00:04.65,C,,0,0,0,,{\pos(540,1392)}làm vườn của {\c&H003FD2FF&\fscx106\fscy106}vua,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:04.65,0:00:04.92,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}kiêm{\c&H00FFFFFF&\fscx100\fscy100} luôn đao phủ.
+Dialogue: 0,0:00:04.92,0:00:05.21,C,,0,0,0,,{\pos(540,1392)}kiêm {\c&H003FD2FF&\fscx106\fscy106}luôn{\c&H00FFFFFF&\fscx100\fscy100} đao phủ.
+Dialogue: 0,0:00:05.21,0:00:05.35,C,,0,0,0,,{\pos(540,1392)}kiêm luôn {\c&H003FD2FF&\fscx106\fscy106}đao{\c&H00FFFFFF&\fscx100\fscy100} phủ.
+Dialogue: 0,0:00:05.35,0:00:06.02,C,,0,0,0,,{\pos(540,1392)}kiêm luôn đao {\c&H003FD2FF&\fscx106\fscy106}phủ.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:06.02,0:00:06.28,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H0094E56B&\fscx106\fscy106}Đao{\c&H00FFFFFF&\fscx100\fscy100} phủ gì
+Dialogue: 0,0:00:06.28,0:00:06.53,C,,0,0,0,,{\pos(540,1392)}Đao {\c&H0094E56B&\fscx106\fscy106}phủ{\c&H00FFFFFF&\fscx100\fscy100} gì
+Dialogue: 0,0:00:06.53,0:00:06.71,C,,0,0,0,,{\pos(540,1392)}Đao phủ {\c&H0094E56B&\fscx106\fscy106}gì{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:06.71,0:00:06.84,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H0094E56B&\fscx106\fscy106}mà{\c&H00FFFFFF&\fscx100\fscy100} cầm cuốc?
+Dialogue: 0,0:00:06.84,0:00:07.04,C,,0,0,0,,{\pos(540,1392)}mà {\c&H0094E56B&\fscx106\fscy106}cầm{\c&H00FFFFFF&\fscx100\fscy100} cuốc?
+Dialogue: 0,0:00:07.04,0:00:07.63,C,,0,0,0,,{\pos(540,1392)}mà cầm {\c&H0094E56B&\fscx106\fscy106}cuốc?{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:07.63,0:00:08.20,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H006E8AFF&\fscx106\fscy106}Dạ,{\c&H00FFFFFF&\fscx100\fscy100} sáng trồng rau,
+Dialogue: 0,0:00:08.20,0:00:08.52,C,,0,0,0,,{\pos(540,1392)}Dạ, {\c&H006E8AFF&\fscx106\fscy106}sáng{\c&H00FFFFFF&\fscx100\fscy100} trồng rau,
+Dialogue: 0,0:00:08.52,0:00:08.73,C,,0,0,0,,{\pos(540,1392)}Dạ, sáng {\c&H006E8AFF&\fscx106\fscy106}trồng{\c&H00FFFFFF&\fscx100\fscy100} rau,
+Dialogue: 0,0:00:08.73,0:00:09.13,C,,0,0,0,,{\pos(540,1392)}Dạ, sáng trồng {\c&H006E8AFF&\fscx106\fscy106}rau,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:09.13,0:00:09.40,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H006E8AFF&\fscx106\fscy106}chiều{\c&H00FFFFFF&\fscx100\fscy100} xử tội.
+Dialogue: 0,0:00:09.40,0:00:09.61,C,,0,0,0,,{\pos(540,1392)}chiều {\c&H006E8AFF&\fscx106\fscy106}xử{\c&H00FFFFFF&\fscx100\fscy100} tội.
+Dialogue: 0,0:00:09.61,0:00:10.28,C,,0,0,0,,{\pos(540,1392)}chiều xử {\c&H006E8AFF&\fscx106\fscy106}tội.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:10.48,0:00:10.60,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Người{\c&H00FFFFFF&\fscx100\fscy100} ta kể,
+Dialogue: 0,0:00:10.60,0:00:10.75,C,,0,0,0,,{\pos(540,1392)}Người {\c&H003FD2FF&\fscx106\fscy106}ta{\c&H00FFFFFF&\fscx100\fscy100} kể,
+Dialogue: 0,0:00:10.75,0:00:11.23,C,,0,0,0,,{\pos(540,1392)}Người ta {\c&H003FD2FF&\fscx106\fscy106}kể,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:11.23,0:00:11.47,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}hai{\c&H00FFFFFF&\fscx100\fscy100} trăm năm trước,
+Dialogue: 0,0:00:11.47,0:00:11.64,C,,0,0,0,,{\pos(540,1392)}hai {\c&H003FD2FF&\fscx106\fscy106}trăm{\c&H00FFFFFF&\fscx100\fscy100} năm trước,
+Dialogue: 0,0:00:11.64,0:00:11.80,C,,0,0,0,,{\pos(540,1392)}hai trăm {\c&H003FD2FF&\fscx106\fscy106}năm{\c&H00FFFFFF&\fscx100\fscy100} trước,
+Dialogue: 0,0:00:11.80,0:00:12.19,C,,0,0,0,,{\pos(540,1392)}hai trăm năm {\c&H003FD2FF&\fscx106\fscy106}trước,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:12.19,0:00:12.43,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}vua{\c&H00FFFFFF&\fscx100\fscy100} Thổ Nhĩ Kỳ
+Dialogue: 0,0:00:12.43,0:00:12.61,C,,0,0,0,,{\pos(540,1392)}vua {\c&H003FD2FF&\fscx106\fscy106}Thổ{\c&H00FFFFFF&\fscx100\fscy100} Nhĩ Kỳ
+Dialogue: 0,0:00:12.61,0:00:12.79,C,,0,0,0,,{\pos(540,1392)}vua Thổ {\c&H003FD2FF&\fscx106\fscy106}Nhĩ{\c&H00FFFFFF&\fscx100\fscy100} Kỳ
+Dialogue: 0,0:00:12.79,0:00:13.09,C,,0,0,0,,{\pos(540,1392)}vua Thổ Nhĩ {\c&H003FD2FF&\fscx106\fscy106}Kỳ{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:13.09,0:00:13.34,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}đuổi{\c&H00FFFFFF&\fscx100\fscy100} việc
+Dialogue: 0,0:00:13.34,0:00:13.54,C,,0,0,0,,{\pos(540,1392)}đuổi {\c&H003FD2FF&\fscx106\fscy106}việc{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:13.54,0:00:13.77,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}tể{\c&H00FFFFFF&\fscx100\fscy100} tướng Salih,
+Dialogue: 0,0:00:13.77,0:00:14.00,C,,0,0,0,,{\pos(540,1392)}tể {\c&H003FD2FF&\fscx106\fscy106}tướng{\c&H00FFFFFF&\fscx100\fscy100} Salih,
+Dialogue: 0,0:00:14.00,0:00:14.66,C,,0,0,0,,{\pos(540,1392)}tể tướng {\c&H003FD2FF&\fscx106\fscy106}Salih,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:14.66,0:00:14.96,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}rồi{\c&H00FFFFFF&\fscx100\fscy100} cho ông
+Dialogue: 0,0:00:14.96,0:00:15.11,C,,0,0,0,,{\pos(540,1392)}rồi {\c&H003FD2FF&\fscx106\fscy106}cho{\c&H00FFFFFF&\fscx100\fscy100} ông
+Dialogue: 0,0:00:15.11,0:00:15.23,C,,0,0,0,,{\pos(540,1392)}rồi cho {\c&H003FD2FF&\fscx106\fscy106}ông{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:15.23,0:00:15.40,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}một{\c&H00FFFFFF&\fscx100\fscy100} cơ hội:
+Dialogue: 0,0:00:15.40,0:00:15.56,C,,0,0,0,,{\pos(540,1392)}một {\c&H003FD2FF&\fscx106\fscy106}cơ{\c&H00FFFFFF&\fscx100\fscy100} hội:
+Dialogue: 0,0:00:15.56,0:00:15.99,C,,0,0,0,,{\pos(540,1392)}một cơ {\c&H003FD2FF&\fscx106\fscy106}hội:{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:15.99,0:00:16.22,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}chạy{\c&H00FFFFFF&\fscx100\fscy100} đua với đao phủ
+Dialogue: 0,0:00:16.22,0:00:16.47,C,,0,0,0,,{\pos(540,1392)}chạy {\c&H003FD2FF&\fscx106\fscy106}đua{\c&H00FFFFFF&\fscx100\fscy100} với đao phủ
+Dialogue: 0,0:00:16.47,0:00:16.62,C,,0,0,0,,{\pos(540,1392)}chạy đua {\c&H003FD2FF&\fscx106\fscy106}với{\c&H00FFFFFF&\fscx100\fscy100} đao phủ
+Dialogue: 0,0:00:16.62,0:00:16.79,C,,0,0,0,,{\pos(540,1392)}chạy đua với {\c&H003FD2FF&\fscx106\fscy106}đao{\c&H00FFFFFF&\fscx100\fscy100} phủ
+Dialogue: 0,0:00:16.79,0:00:17.02,C,,0,0,0,,{\pos(540,1392)}chạy đua với đao {\c&H003FD2FF&\fscx106\fscy106}phủ{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:17.02,0:00:17.25,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}ra{\c&H00FFFFFF&\fscx100\fscy100} bến thuyền.
+Dialogue: 0,0:00:17.25,0:00:17.40,C,,0,0,0,,{\pos(540,1392)}ra {\c&H003FD2FF&\fscx106\fscy106}bến{\c&H00FFFFFF&\fscx100\fscy100} thuyền.
+Dialogue: 0,0:00:17.40,0:00:17.93,C,,0,0,0,,{\pos(540,1392)}ra bến {\c&H003FD2FF&\fscx106\fscy106}thuyền.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:17.93,0:00:18.34,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Thắng{\c&H00FFFFFF&\fscx100\fscy100} thì sống.
+Dialogue: 0,0:00:18.34,0:00:18.53,C,,0,0,0,,{\pos(540,1392)}Thắng {\c&H003FD2FF&\fscx106\fscy106}thì{\c&H00FFFFFF&\fscx100\fscy100} sống.
+Dialogue: 0,0:00:18.53,0:00:19.02,C,,0,0,0,,{\pos(540,1392)}Thắng thì {\c&H003FD2FF&\fscx106\fscy106}sống.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:19.02,0:00:19.41,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Thua{\c&H00FFFFFF&\fscx100\fscy100} thì chết.
+Dialogue: 0,0:00:19.41,0:00:19.58,C,,0,0,0,,{\pos(540,1392)}Thua {\c&H003FD2FF&\fscx106\fscy106}thì{\c&H00FFFFFF&\fscx100\fscy100} chết.
+Dialogue: 0,0:00:19.58,0:00:20.20,C,,0,0,0,,{\pos(540,1392)}Thua thì {\c&H003FD2FF&\fscx106\fscy106}chết.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:20.39,0:00:20.78,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Salih{\c&H00FFFFFF&\fscx100\fscy100} chạy thắng,
+Dialogue: 0,0:00:20.78,0:00:20.99,C,,0,0,0,,{\pos(540,1392)}Salih {\c&H003FD2FF&\fscx106\fscy106}chạy{\c&H00FFFFFF&\fscx100\fscy100} thắng,
+Dialogue: 0,0:00:20.99,0:00:21.43,C,,0,0,0,,{\pos(540,1392)}Salih chạy {\c&H003FD2FF&\fscx106\fscy106}thắng,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:21.43,0:00:21.63,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}và{\c&H00FFFFFF&\fscx100\fscy100} được sống.
+Dialogue: 0,0:00:21.63,0:00:21.73,C,,0,0,0,,{\pos(540,1392)}và {\c&H003FD2FF&\fscx106\fscy106}được{\c&H00FFFFFF&\fscx100\fscy100} sống.
+Dialogue: 0,0:00:21.73,0:00:22.49,C,,0,0,0,,{\pos(540,1392)}và được {\c&H003FD2FF&\fscx106\fscy106}sống.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:22.66,0:00:22.88,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Nhưng{\c&H00FFFFFF&\fscx100\fscy100} mở sách sử ra,
+Dialogue: 0,0:00:22.88,0:00:23.19,C,,0,0,0,,{\pos(540,1392)}Nhưng {\c&H003FD2FF&\fscx106\fscy106}mở{\c&H00FFFFFF&\fscx100\fscy100} sách sử ra,
+Dialogue: 0,0:00:23.19,0:00:23.31,C,,0,0,0,,{\pos(540,1392)}Nhưng mở {\c&H003FD2FF&\fscx106\fscy106}sách{\c&H00FFFFFF&\fscx100\fscy100} sử ra,
+Dialogue: 0,0:00:23.31,0:00:23.57,C,,0,0,0,,{\pos(540,1392)}Nhưng mở sách {\c&H003FD2FF&\fscx106\fscy106}sử{\c&H00FFFFFF&\fscx100\fscy100} ra,
+Dialogue: 0,0:00:23.57,0:00:24.02,C,,0,0,0,,{\pos(540,1392)}Nhưng mở sách sử {\c&H003FD2FF&\fscx106\fscy106}ra,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:24.02,0:00:24.28,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}chẳng{\c&H00FFFFFF&\fscx100\fscy100} có
+Dialogue: 0,0:00:24.28,0:00:24.38,C,,0,0,0,,{\pos(540,1392)}chẳng {\c&H003FD2FF&\fscx106\fscy106}có{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:24.38,0:00:24.55,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}cuộc{\c&H00FFFFFF&\fscx100\fscy100} đua nào.
+Dialogue: 0,0:00:24.55,0:00:24.77,C,,0,0,0,,{\pos(540,1392)}cuộc {\c&H003FD2FF&\fscx106\fscy106}đua{\c&H00FFFFFF&\fscx100\fscy100} nào.
+Dialogue: 0,0:00:24.77,0:00:25.24,C,,0,0,0,,{\pos(540,1392)}cuộc đua {\c&H003FD2FF&\fscx106\fscy106}nào.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:25.24,0:00:25.73,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Vậy{\c&H00FFFFFF&\fscx100\fscy100} ông thoát chết
+Dialogue: 0,0:00:25.73,0:00:25.87,C,,0,0,0,,{\pos(540,1392)}Vậy {\c&H003FD2FF&\fscx106\fscy106}ông{\c&H00FFFFFF&\fscx100\fscy100} thoát chết
+Dialogue: 0,0:00:25.87,0:00:26.02,C,,0,0,0,,{\pos(540,1392)}Vậy ông {\c&H003FD2FF&\fscx106\fscy106}thoát{\c&H00FFFFFF&\fscx100\fscy100} chết
+Dialogue: 0,0:00:26.02,0:00:26.19,C,,0,0,0,,{\pos(540,1392)}Vậy ông thoát {\c&H003FD2FF&\fscx106\fscy106}chết{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:26.19,0:00:26.34,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}kiểu{\c&H00FFFFFF&\fscx100\fscy100} gì?
+Dialogue: 0,0:00:26.34,0:00:27.01,C,,0,0,0,,{\pos(540,1392)}kiểu {\c&H003FD2FF&\fscx106\fscy106}gì?{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:27.16,0:00:27.41,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Sách{\c&H00FFFFFF&\fscx100\fscy100} ghi:
+Dialogue: 0,0:00:27.41,0:00:27.96,C,,0,0,0,,{\pos(540,1392)}Sách {\c&H003FD2FF&\fscx106\fscy106}ghi:{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:27.96,0:00:28.12,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}ông{\c&H00FFFFFF&\fscx100\fscy100} bị đưa vào
+Dialogue: 0,0:00:28.12,0:00:28.25,C,,0,0,0,,{\pos(540,1392)}ông {\c&H003FD2FF&\fscx106\fscy106}bị{\c&H00FFFFFF&\fscx100\fscy100} đưa vào
+Dialogue: 0,0:00:28.25,0:00:28.45,C,,0,0,0,,{\pos(540,1392)}ông bị {\c&H003FD2FF&\fscx106\fscy106}đưa{\c&H00FFFFFF&\fscx100\fscy100} vào
+Dialogue: 0,0:00:28.45,0:00:28.60,C,,0,0,0,,{\pos(540,1392)}ông bị đưa {\c&H003FD2FF&\fscx106\fscy106}vào{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:28.60,0:00:28.72,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}một{\c&H00FFFFFF&\fscx100\fscy100} căn phòng
+Dialogue: 0,0:00:28.72,0:00:28.92,C,,0,0,0,,{\pos(540,1392)}một {\c&H003FD2FF&\fscx106\fscy106}căn{\c&H00FFFFFF&\fscx100\fscy100} phòng
+Dialogue: 0,0:00:28.92,0:00:29.12,C,,0,0,0,,{\pos(540,1392)}một căn {\c&H003FD2FF&\fscx106\fscy106}phòng{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:29.12,0:00:29.36,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}sát{\c&H00FFFFFF&\fscx100\fscy100} biển,
+Dialogue: 0,0:00:29.36,0:00:29.81,C,,0,0,0,,{\pos(540,1392)}sát {\c&H003FD2FF&\fscx106\fscy106}biển,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:29.81,0:00:30.11,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}ngồi{\c&H00FFFFFF&\fscx100\fscy100} chờ lệnh vua.
+Dialogue: 0,0:00:30.11,0:00:30.34,C,,0,0,0,,{\pos(540,1392)}ngồi {\c&H003FD2FF&\fscx106\fscy106}chờ{\c&H00FFFFFF&\fscx100\fscy100} lệnh vua.
+Dialogue: 0,0:00:30.34,0:00:30.51,C,,0,0,0,,{\pos(540,1392)}ngồi chờ {\c&H003FD2FF&\fscx106\fscy106}lệnh{\c&H00FFFFFF&\fscx100\fscy100} vua.
+Dialogue: 0,0:00:30.51,0:00:31.04,C,,0,0,0,,{\pos(540,1392)}ngồi chờ lệnh {\c&H003FD2FF&\fscx106\fscy106}vua.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:31.04,0:00:31.26,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Vua{\c&H00FFFFFF&\fscx100\fscy100} tha thì
+Dialogue: 0,0:00:31.26,0:00:31.69,C,,0,0,0,,{\pos(540,1392)}Vua {\c&H003FD2FF&\fscx106\fscy106}tha{\c&H00FFFFFF&\fscx100\fscy100} thì
+Dialogue: 0,0:00:31.69,0:00:31.81,C,,0,0,0,,{\pos(540,1392)}Vua tha {\c&H003FD2FF&\fscx106\fscy106}thì{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:31.81,0:00:32.03,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}lên{\c&H00FFFFFF&\fscx100\fscy100} thuyền, đi đày.
+Dialogue: 0,0:00:32.03,0:00:32.48,C,,0,0,0,,{\pos(540,1392)}lên {\c&H003FD2FF&\fscx106\fscy106}thuyền,{\c&H00FFFFFF&\fscx100\fscy100} đi đày.
+Dialogue: 0,0:00:32.48,0:00:32.69,C,,0,0,0,,{\pos(540,1392)}lên thuyền, {\c&H003FD2FF&\fscx106\fscy106}đi{\c&H00FFFFFF&\fscx100\fscy100} đày.
+Dialogue: 0,0:00:32.69,0:00:33.14,C,,0,0,0,,{\pos(540,1392)}lên thuyền, đi {\c&H003FD2FF&\fscx106\fscy106}đày.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:33.14,0:00:33.41,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Không{\c&H00FFFFFF&\fscx100\fscy100} tha thì
+Dialogue: 0,0:00:33.41,0:00:33.84,C,,0,0,0,,{\pos(540,1392)}Không {\c&H003FD2FF&\fscx106\fscy106}tha{\c&H00FFFFFF&\fscx100\fscy100} thì
+Dialogue: 0,0:00:33.84,0:00:34.03,C,,0,0,0,,{\pos(540,1392)}Không tha {\c&H003FD2FF&\fscx106\fscy106}thì{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:34.03,0:00:34.28,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}đao{\c&H00FFFFFF&\fscx100\fscy100} phủ bước vào.
+Dialogue: 0,0:00:34.28,0:00:34.51,C,,0,0,0,,{\pos(540,1392)}đao {\c&H003FD2FF&\fscx106\fscy106}phủ{\c&H00FFFFFF&\fscx100\fscy100} bước vào.
+Dialogue: 0,0:00:34.51,0:00:34.71,C,,0,0,0,,{\pos(540,1392)}đao phủ {\c&H003FD2FF&\fscx106\fscy106}bước{\c&H00FFFFFF&\fscx100\fscy100} vào.
+Dialogue: 0,0:00:34.71,0:00:35.44,C,,0,0,0,,{\pos(540,1392)}đao phủ bước {\c&H003FD2FF&\fscx106\fscy106}vào.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:35.62,0:00:35.84,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H0094E56B&\fscx106\fscy106}Vua{\c&H00FFFFFF&\fscx100\fscy100} tha ta chưa?
+Dialogue: 0,0:00:35.84,0:00:36.05,C,,0,0,0,,{\pos(540,1392)}Vua {\c&H0094E56B&\fscx106\fscy106}tha{\c&H00FFFFFF&\fscx100\fscy100} ta chưa?
+Dialogue: 0,0:00:36.05,0:00:36.21,C,,0,0,0,,{\pos(540,1392)}Vua tha {\c&H0094E56B&\fscx106\fscy106}ta{\c&H00FFFFFF&\fscx100\fscy100} chưa?
+Dialogue: 0,0:00:36.21,0:00:36.87,C,,0,0,0,,{\pos(540,1392)}Vua tha ta {\c&H0094E56B&\fscx106\fscy106}chưa?{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:36.95,0:00:37.11,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H006E8AFF&\fscx106\fscy106}Dạ{\c&H00FFFFFF&\fscx100\fscy100} chưa.
+Dialogue: 0,0:00:37.11,0:00:37.66,C,,0,0,0,,{\pos(540,1392)}Dạ {\c&H006E8AFF&\fscx106\fscy106}chưa.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:37.66,0:00:37.88,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H006E8AFF&\fscx106\fscy106}Tôi{\c&H00FFFFFF&\fscx100\fscy100} cũng đang chờ.
+Dialogue: 0,0:00:37.88,0:00:38.02,C,,0,0,0,,{\pos(540,1392)}Tôi {\c&H006E8AFF&\fscx106\fscy106}cũng{\c&H00FFFFFF&\fscx100\fscy100} đang chờ.
+Dialogue: 0,0:00:38.02,0:00:38.18,C,,0,0,0,,{\pos(540,1392)}Tôi cũng {\c&H006E8AFF&\fscx106\fscy106}đang{\c&H00FFFFFF&\fscx100\fscy100} chờ.
+Dialogue: 0,0:00:38.18,0:00:38.87,C,,0,0,0,,{\pos(540,1392)}Tôi cũng đang {\c&H006E8AFF&\fscx106\fscy106}chờ.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:39.18,0:00:39.59,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Salih{\c&H00FFFFFF&\fscx100\fscy100} ngồi đó
+Dialogue: 0,0:00:39.59,0:00:39.77,C,,0,0,0,,{\pos(540,1392)}Salih {\c&H003FD2FF&\fscx106\fscy106}ngồi{\c&H00FFFFFF&\fscx100\fscy100} đó
+Dialogue: 0,0:00:39.77,0:00:39.89,C,,0,0,0,,{\pos(540,1392)}Salih ngồi {\c&H003FD2FF&\fscx106\fscy106}đó{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:39.89,0:00:40.16,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}mấy{\c&H00FFFFFF&\fscx100\fscy100} tiếng,
+Dialogue: 0,0:00:40.16,0:00:40.58,C,,0,0,0,,{\pos(540,1392)}mấy {\c&H003FD2FF&\fscx106\fscy106}tiếng,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:40.58,0:00:40.87,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}sợ{\c&H00FFFFFF&\fscx100\fscy100} xanh mặt.
+Dialogue: 0,0:00:40.87,0:00:41.17,C,,0,0,0,,{\pos(540,1392)}sợ {\c&H003FD2FF&\fscx106\fscy106}xanh{\c&H00FFFFFF&\fscx100\fscy100} mặt.
+Dialogue: 0,0:00:41.17,0:00:41.56,C,,0,0,0,,{\pos(540,1392)}sợ xanh {\c&H003FD2FF&\fscx106\fscy106}mặt.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:41.56,0:00:41.77,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Cuối{\c&H00FFFFFF&\fscx100\fscy100} cùng lệnh tới:
+Dialogue: 0,0:00:41.77,0:00:42.07,C,,0,0,0,,{\pos(540,1392)}Cuối {\c&H003FD2FF&\fscx106\fscy106}cùng{\c&H00FFFFFF&\fscx100\fscy100} lệnh tới:
+Dialogue: 0,0:00:42.07,0:00:42.30,C,,0,0,0,,{\pos(540,1392)}Cuối cùng {\c&H003FD2FF&\fscx106\fscy106}lệnh{\c&H00FFFFFF&\fscx100\fscy100} tới:
+Dialogue: 0,0:00:42.30,0:00:42.80,C,,0,0,0,,{\pos(540,1392)}Cuối cùng lệnh {\c&H003FD2FF&\fscx106\fscy106}tới:{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:42.80,0:00:43.03,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}đi{\c&H00FFFFFF&\fscx100\fscy100} đày.
+Dialogue: 0,0:00:43.03,0:00:43.54,C,,0,0,0,,{\pos(540,1392)}đi {\c&H003FD2FF&\fscx106\fscy106}đày.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:43.54,0:00:43.74,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Ông{\c&H00FFFFFF&\fscx100\fscy100} sống.
+Dialogue: 0,0:00:43.74,0:00:44.46,C,,0,0,0,,{\pos(540,1392)}Ông {\c&H003FD2FF&\fscx106\fscy106}sống.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:44.53,0:00:44.75,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Vậy{\c&H00FFFFFF&\fscx100\fscy100} là ông thoát
+Dialogue: 0,0:00:44.75,0:00:45.09,C,,0,0,0,,{\pos(540,1392)}Vậy {\c&H003FD2FF&\fscx106\fscy106}là{\c&H00FFFFFF&\fscx100\fscy100} ông thoát
+Dialogue: 0,0:00:45.09,0:00:45.24,C,,0,0,0,,{\pos(540,1392)}Vậy là {\c&H003FD2FF&\fscx106\fscy106}ông{\c&H00FFFFFF&\fscx100\fscy100} thoát
+Dialogue: 0,0:00:45.24,0:00:45.46,C,,0,0,0,,{\pos(540,1392)}Vậy là ông {\c&H003FD2FF&\fscx106\fscy106}thoát{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:45.46,0:00:45.68,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}đao{\c&H00FFFFFF&\fscx100\fscy100} phủ thật,
+Dialogue: 0,0:00:45.68,0:00:45.86,C,,0,0,0,,{\pos(540,1392)}đao {\c&H003FD2FF&\fscx106\fscy106}phủ{\c&H00FFFFFF&\fscx100\fscy100} thật,
+Dialogue: 0,0:00:45.86,0:00:46.22,C,,0,0,0,,{\pos(540,1392)}đao phủ {\c&H003FD2FF&\fscx106\fscy106}thật,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:46.22,0:00:46.39,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}mà{\c&H00FFFFFF&\fscx100\fscy100} chẳng chạy
+Dialogue: 0,0:00:46.39,0:00:46.62,C,,0,0,0,,{\pos(540,1392)}mà {\c&H003FD2FF&\fscx106\fscy106}chẳng{\c&H00FFFFFF&\fscx100\fscy100} chạy
+Dialogue: 0,0:00:46.62,0:00:46.78,C,,0,0,0,,{\pos(540,1392)}mà chẳng {\c&H003FD2FF&\fscx106\fscy106}chạy{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:46.78,0:00:46.95,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}bước{\c&H00FFFFFF&\fscx100\fscy100} nào.
+Dialogue: 0,0:00:46.95,0:00:47.66,C,,0,0,0,,{\pos(540,1392)}bước {\c&H003FD2FF&\fscx106\fscy106}nào.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:47.66,0:00:47.84,C,,0,0,0,,{\pos(540,1392)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}Là{\c&H00FFFFFF&\fscx100\fscy100} bạn,
+Dialogue: 0,0:00:47.84,0:00:48.23,C,,0,0,0,,{\pos(540,1392)}Là {\c&H003FD2FF&\fscx106\fscy106}bạn,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:48.23,0:00:48.49,C,,0,0,0,,{\pos(540,975)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}bạn{\c&H00FFFFFF&\fscx100\fscy100} chọn chạy đua,
+Dialogue: 0,0:00:48.49,0:00:48.74,C,,0,0,0,,{\pos(540,975)}bạn {\c&H003FD2FF&\fscx106\fscy106}chọn{\c&H00FFFFFF&\fscx100\fscy100} chạy đua,
+Dialogue: 0,0:00:48.74,0:00:48.99,C,,0,0,0,,{\pos(540,975)}bạn chọn {\c&H003FD2FF&\fscx106\fscy106}chạy{\c&H00FFFFFF&\fscx100\fscy100} đua,
+Dialogue: 0,0:00:48.99,0:00:49.39,C,,0,0,0,,{\pos(540,975)}bạn chọn chạy {\c&H003FD2FF&\fscx106\fscy106}đua,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:49.39,0:00:49.59,C,,0,0,0,,{\pos(540,975)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}{\c&H003FD2FF&\fscx106\fscy106}hay{\c&H00FFFFFF&\fscx100\fscy100} ngồi chờ?
+Dialogue: 0,0:00:49.59,0:00:49.76,C,,0,0,0,,{\pos(540,975)}hay {\c&H003FD2FF&\fscx106\fscy106}ngồi{\c&H00FFFFFF&\fscx100\fscy100} chờ?
+Dialogue: 0,0:00:49.76,0:00:50.41,C,,0,0,0,,{\pos(540,975)}hay ngồi {\c&H003FD2FF&\fscx106\fscy106}chờ?{\c&H00FFFFFF&\fscx100\fscy100}

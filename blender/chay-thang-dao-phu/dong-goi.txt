@@ -1,24 +1,22 @@
-CHẠY THẮNG ĐAO PHỦ THÌ ĐƯỢC SỐNG
-Short dọc 9:16, 54,8 giây
+CHẠY THẮNG ĐAO PHỦ THÌ ĐƯỢC SỐNG (bản dựng lại, kịch bản mới)
+Short dọc 9:16, 50,4 giây
 
 TIÊU ĐỀ (chưa chốt, bạn chọn)
 1. Chạy thắng đao phủ thì được sống
-2. Vua có nút thu hồi án chết
-3. Vua giết xong mới đòi thu hồi
-4. Tể tướng chạy đua với ông làm vườn
+2. Tể tướng chạy đua với ông làm vườn
+3. Thua ông làm vườn là mất mạng
+4. Thoát đao phủ mà chẳng cần chạy
 
 MÔ TẢ
-Ottoman Empire, năm 1822: tể tướng Salih bị đưa xuống một phòng chờ sát biển, ngồi mấy tiếng trong sợ hãi. Có lệnh tha thì xuống thuyền đi đày, không có thì chết. Ông được xuống thuyền.
+Người ta kể: vua Thổ Nhĩ Kỳ đuổi việc tể tướng Salih, rồi cho ông chạy đua với đao phủ ra bến thuyền. Thắng thì sống, thua thì chết. Nhưng mở sách sử năm 1822 ra thì không thấy cuộc đua nào. Sách ghi ông bị đưa vào một căn phòng sát biển, ngồi mấy tiếng chờ lệnh vua, rồi được xuống thuyền đi đày.
 
-Chuyện tể tướng chạy đua với đao phủ là người ta kể, sách sử không ghi. Năm 1755, vua Osman III cho giết một tể tướng; sách báo Thổ kể khoảng hai tiếng sau vua hối, kênh chưa tìm được sử gốc. Hai chuyện không dính nhau: phòng chờ có từ trước đời vua đó. Chưa thấy sách nào ghi rõ vì sao phải chờ, "nút thu hồi" là cách ví của kênh.
+Cuộc chạy đua là chuyện người ta kể, sách sử về Salih không ghi. Đội làm vườn của cung vua Ottoman đúng là kiêm luôn việc thi hành án. Các câu đối đáp là kênh dựng cho vui.
 
-Các câu đối đáp là dựng hài, kể cả câu đòi tha người đã chết và câu hỏi sổ bán rau. Cuốn sổ thì có thật: trưởng đội làm vườn phải nộp vua mỗi năm.
-
-Nguồn: bách khoa TDV của Thổ, mục Salih Paşa và Osman III; bài của Ece Yüksel về đao phủ Ottoman; Ekrem Buğra Ekinci; Muzaffer Erdoğan 1958 về vườn Istanbul; Mike Dash, Smithsonian 2012 về chuyện chạy đua.
+Nguồn: bách khoa TDV của Thổ, mục Salih Paşa; bài của Ece Yüksel về đao phủ Ottoman; Muzaffer Erdoğan 1958 về vườn Istanbul; Mike Dash, Smithsonian 2012 về chuyện chạy đua.
 
 Chuyển động nhân vật: The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 
 #lichsu #ottoman #ottomanempire #tetuong #chuyenla
 
 BÌNH LUẬN GHIM
-Bắt tể tướng ngồi chờ mấy tiếng rồi mới tha: vua CHỪA ĐƯỜNG SỐNG, hay THÍCH HÀNH NGƯỜI? Ai tinh mắt thì tìm thêm: cuốn sổ bán rau nằm ở đâu suốt từ giây 23?
+Là bạn, bạn chọn CHẠY ĐUA với đao phủ, hay NGỒI CHỜ lệnh vua? Ghi CHẠY hoặc CHỜ nhé.
