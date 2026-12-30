@@ -99,7 +99,7 @@ class order:
         s.W=W;s.H=H; e=empty('order'); s.e=e; p=DP+'data/tx_order.png'; w,h=1240,1600; im=Image.new('RGB',(w,h),'#f6e9c8'); r=RNG(3); nz=np.array(Image.fromarray((r.random((27,21))*255).astype('u1')).resize((w,h),Image.BICUBIC)).astype(float)/255; a=np.array(im).astype(float)*(.93+.10*nz)[...,None]; im=Image.fromarray(np.clip(a,0,255).astype('u1')); d=ImageDraw.Draw(im)
         for q,c,z in((36,'#b98a2e',12),(62,'#8f1d22',5)): d.rectangle([q,q,w-q,h-q],outline=c,width=z)
         def cen(t,y,sz,c): F=font('Anton',sz); b=d.textbbox((0,0),t,font=F); d.text(((w-b[2]+b[0])/2-b[0],y),t,font=F,fill=c)
-        cen('LỆNH VUA',120,190,'#3a2415'); cen('ĐI',400,430,'#a3161c'); cen('ĐÀY',850,430,'#a3161c'); im.save(p)
+        cen('LỆNH VUA',120,190,'#3a2415'); cen('ĐI',353,400,'#a3161c'); cen('ĐÀY',850,400,'#a3161c'); im.save(p)
         m=mat('orderm','#f6e9c8',rough=.85,spec=.2); nt=m.node_tree; b=nt.nodes['Principled BSDF']; ig=imgnode(nt,p); nt.links.new(ig.outputs[0],b.inputs['Base Color']); n,k=12,50; s.n=n;s.k=k; u,v=np.meshgrid(np.linspace(0,1,n),np.linspace(0,1,k)); s.u=u;s.v=v; i,j=np.meshgrid(np.arange(n-1),np.arange(k-1)); Q=np.stack([j*n+i,j*n+i+1,(j+1)*n+i+1,(j+1)*n+i],-1).reshape(-1,4); s.o=meshuv('osheet',np.zeros((n*k,3)),Q[:,::-1],Q[:,::-1],np.stack([u,1-v],-1).reshape(-1,2),m); s.o.parent=e; q=s.o.modifiers.new('t','SOLIDIFY'); q.thickness=.003
         wd=m_wood('scw','#7a4526','#4d2813',6); g=mat('gold_s','#e6b84c',metal=1,rough=.25); s.r=[]
         for z in(0,1):
