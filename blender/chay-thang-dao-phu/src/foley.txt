@@ -1,0 +1,31 @@
+# file in audio/lib/  <-  vidIQ sound effect id
+step1 foley-footsteps-on-dirt-11429
+runboot foley-running-in-boots-6210
+gear2 ding-mechanical-gear-lock-logo-reveal-13939
+gear3 foley-small-gear-train-spin-0233
+creak1 foley-creaking-door-7311
+creak2 foley-door-creak-11475
+latch foley-wood-door-creak-latch-01
+slam foley-oak-door-slam-and-rebound-1622
+waves nature-ocean-waves-0711
+birds nature-open-meadow-birds-0757
+dig1 foley-digging-with-a-shovel-11670
+dig2 foley-digging-with-a-shovel-7713
+boing1 fun-double-bounce-cartoon-boing-spring-12379
+boing2 fun-comic-spring-recoil-0153
+tap reaction-finger-tap-pattern-0285
+fall1 foley-body-falling-11951
+fall2 foley-body-falling-11952
+unroll foley-unrolling-toilet-paper-14946
+page foley-turning-a-book-page-7070
+clank foley-heavy-metal-rods-clanking-15806
+pop pop-air-popping-from-a-bottle-13009
+splash foley-pond-water-quick-splash-2080
+crun fun-cartoon-run-12631
+slap fun-open-hand-slap-12167
+gull1 nature-seagull-call-0783
+gull2 nature-single-seagull-call-11526
+bell ding-mechanical-alarm-bell-0212
+cricket fun-lone-cricket-chirp-and-stop-1181
+impact boom-cinematic-impact-01
+# wh_*, cloth1, cloth2: see ../../nao-qua-mui/src/foley.txt
